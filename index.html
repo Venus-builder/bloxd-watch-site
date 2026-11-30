@@ -68,14 +68,921 @@ pre{white-space:pre-wrap;word-break:break-word;font:12px/1.55 ui-monospace,Conso
 <p>bloxd.io の更新を自動で見張って、「ゲームの中で何が変わったか」を日本語でまとめます。非公式の個人用ページで、運営とは無関係です。</p><p><a class="rbtn" href="skin-viewer.html">🧍 スキンビューアー(3Dで見る)</a><a class="rbtn" href="ref/">📚 詳しい分析ドキュメント</a><a class="rbtn" href="seedmap/map.html">🗺️ シードマップ(好きな番号)</a><a class="rbtn" href="guide/enchant.html">✨ エンチャント早見表</a> <a class="rbtn" href="guide/enchant-best.html">🏆 エンチャントの最適な組み合わせ</a> <a class="rbtn" href="guide/world.html">🌍 世界の作られ方(鉱石・チェスト)</a></p></div></div>
 <main>
 <section class="status">
-<div class="stat"><b>最後に確認した時刻</b><span id="lc">2026/12/1 00:59</span></div>
-<div class="stat"><b>現在のビルド</b><span>u1vbvt</span></div>
-<div class="stat"><b>検知した更新</b><span>74 回</span></div>
-<div class="stat"><b>最後の更新</b><span>2026/12/1 00:59</span></div>
+<div class="stat"><b>最後に確認した時刻</b><span id="lc">2026/12/1 05:30</span></div>
+<div class="stat"><b>現在のビルド</b><span>qj933q</span></div>
+<div class="stat"><b>検知した更新</b><span>75 回</span></div>
+<div class="stat"><b>最後の更新</b><span>2026/12/1 05:30</span></div>
 </section>
 <h2>✨ 更新と、ゲーム内の変化</h2>
 <article class="upd latest">
-<div class="meta"><span class="new">最新</span><time>2026年12月1日 00:59</time><span class="build">rsoc6a → u1vbvt</span></div>
+<div class="meta"><span class="new">最新</span><time>2026年12月1日 05:30</time><span class="build">u1vbvt → qj933q</span></div>
+<h3>ビルドが u1vbvt から qj933q に更新</h3>
+<div class="chips"></div>
+
+
+
+
+<details class="dev"><summary>🔧 開発者向けの詳細(ふつうは見なくて大丈夫)</summary><dl>
+<dt>ビルド</dt><dd>u1vbvt / 471173eb → qj933q / ae719458</dd>
+<dt>main.js の文字列</dt><dd>追加 4485 / 削除 4226(大型更新(±4000超))。変数名の付け替えで見かけ上の差も大量に出るので、ゲーム内の変化とは別物です。</dd>
+<dt>チャンク(ファイル)</dt><dd>追加 0 / 削除 0 / 変更 715(ビルドが変わると全ファイルの名前が変わるので、「変更」の数に意味はありません)</dd></dl>
+<details><summary>元のレポート</summary><pre># bloxd.io 更新検知 2026-11-30T20:30:46.699Z
+
+- ビルドID: u1vbvt → qj933q
+- main hash: 471173eb → ae719458
+- main.js サイズ: 3137285 → 3203592
+- CSS: static/css/u1vbvt.main.e0bef5bb.css → static/css/qj933q.main.e0bef5bb.css
+- main.js 文字列: 追加 4485 / 削除 4226(大型更新(±4000超))
+- チャンク: 追加 0 / 削除 0 / ハッシュ変更 715
+## ゲーム内の変化
+
+- ゲーム内テキスト: 追加 0 / 変更 0 / 削除 0
+
+
+## 追加された文字列(先頭80件)
+- `t JSON:&quot;,Ds),null}if(&quot;object&quot;!==typeof Qs||null===Qs||!Object.prototype.hasOwnProperty.call(Qs,ws.b))return null;const f`
+- `${ws}`
+- `${Qs.options.indexOf(fs)}`
+- `${Qs.options.indexOf(Ts)}`
+- `${String(Qs)}`
+- `${ss}`
+- `${Qs}`
+- `qj933q`
+- `);xs.g.discord().then((ss=&gt;{null!==ss&amp;&amp;ss.signOut()}))},[Fs.e.CRAZY_GAMES]:()=&gt;{},[Fs.e.APPLE]:()=&gt;{Ff(Fs.e.APPLE)},[Fs.`
+- `,[Fs.e.APPLE]:`
+- `,[Fs.e.MICROSOFT]:`
+- `,[Fs.e.GAME_CENTER]:`
+- `,[Fs.e.PLAY_GAMES]:`
+- `,(()=&gt;{if(0===this.pQueue.sizeBy({priority:Df.SET})&amp;&amp;this.shouldPublishUpdate){var ss,Qs;const fs=null!==(ss=this.userCo`
+- `,ss.getRecentlyPlayedGames()),this.updateCurrentUserContext(ss.type)},switchTo:ss=&gt;{this.updateCurrentUserContext(ss)}},`
+- `):ss()?(console.log(`
+- `),await this.setCurrentUserContextNow(Fs.e.CRAZY_GAMES,!0,XQ.LOGIN,!1,!0),`
+- `),Df.SET)||`
+- `}async setCurrentUserContextNow(ss,Qs,fs,Ts){let ws=arguments.length&gt;4&amp;&amp;void 0!==arguments[4]&amp;&amp;arguments[4];console.log(`
+- `,ss.message),Ys.g.reloadIfScheduled(),this.updateCurrentUserContext(null),ss})).then((ss=&gt;(this.updateCurrentUserContext`
+- `===typeof ss)throw new Error(`
+- `);return ss}));if(ss)return ss;console.warn(`
+- `,Ts,`
+- `);const Ts=await async function(ss,Qs,fs,Ts,ws){const Ds=ss.canSignIn(Qs);if(!fs||!Ds){const fs=await ss.getCurrentUser(`
+- `===typeof(null===fs||void 0===fs?void 0:fs.code)&amp;&amp;(null===fs||void 0===fs?void 0:fs.code.startsWith(`
+- `));let ws,Ds,Ks=Qs||!(0,Xs.isMobileApp)(),ls=`
+- `;return Ts?`
+- `===fs.code||`
+- `===fs.code?(Ks=!1,ws=fs.code,ls=`
+- `):(ws=(0,yQ.z)(fs.code.replace(`
+- `===fs.code?ls=`
+- `:Ds=(0,rQ.w)(fs.code)):ws=`
+- `,new hf(ss,ws,{forceSignOut:!0,showPopup:Ks,failure:ls,providerCode:Ds})}),(()=&gt;new hf(ss,`
+- `,{showPopup:Qs})));if(null===Ts)throw new hf(ss,`
+- `,confirmText:(0,Vs.s)(ws),confirmTooltip:`
+- `});fs=!0===await ss.getResult()}return Qs.setCachedAccessToken(Ts),{accessToken:Ts,preferDiscordName:fs}}(ss);fs=Qs.acce`
+- `:Qs?`
+- `})}return{accessToken:ws,newSession:!0}}(ss);fs=Qs.accessToken,ws=Qs.newSession}const ls=await ss;return await async fun`
+- `);let Ds=null;if((0,bs.isDiscordClient)()){Ds=(await xs.g.discordActivity()).getInstanceId()}const ls=Qs.getMetricsCooki`
+- `,ss),vs=ss instanceof Ks.d&amp;&amp;401===ss.httpCode,{error:(0,JQ.e)(ss)?JQ.d:(0,tQ.n)(ss,`
+- `)})));if(ns)throw new hf(Fs.e.DISCORD,ns,{forceSignOut:Ts===XQ.LINK||ws&amp;&amp;vs,showPopup:!0,failure:`
+- `});if((0,bs.isDiscordClient)()){const Qs=await xs.g.discordActivity();for(const ss of Ms)Qs.registerGuild(ss.id,ss.name)`
+- `);const Ts=await Qs.getUserLocale();null!==Ts&amp;&amp;zs.e.get().setCurrentLanguage(Ts)}console.log(`
+- `),(0,bs.isDiscordClient)()&amp;&amp;sQ.d.holdWebGpuForAccountLoss(ts);return ls[`
+- `);return await rf(Fs.e.CRAZY_GAMES,`
+- `,{crazyGamesToken:ss},Qs)}(fs,ws),ls=Ks.includes(Fs.e.ANONYMOUS),vs=ws.availableUserContextTypes.includes(Fs.e.CRAZY_GAM`
+- `),Hs=!0):ls||vs?(console.log(`
+- `),Hs=!0):(console.log(`
+- `),Hs=await ss.doesUserWantToTieExistingAccount()),!Hs)throw new hf(Fs.e.CRAZY_GAMES,`
+- `});const as=Us&amp;&amp;!ls;return await async function(ss,Qs,fs,Ts){if(!ss)throw new hf(Fs.e.CRAZY_GAMES,`
+- `);return await uf(Fs.e.CRAZY_GAMES,`
+- `,{crazyGamesToken:ss,preferCrazyGamesName:fs,onlyLink:Ts===XQ.LINK},Qs,Ts)}(fs,ws,as,Qs)}case Fs.e.MSN:{const[ss,Ts]=awa`
+- `,ws,Ts)).includes(Fs.e.ANONYMOUS);return await uf(Fs.e.MSN,`
+- `,{...ws,preferMsnName:Rs.f&amp;&amp;!Ks,onlyLink:Qs===XQ.LINK},Ts,Qs)}default:throw new Error('Unknown user context type: ${ss}'`
+- `,Qs.getRecentlyPlayedGames()),this.onFirstUserContext(Qs),Qs))).catch((Qs=&gt;{throw this.userContexts.delete(ss),new Error`
+- `===bs.siteUsed;!function(){if(!(0,Xs.isMobileApp)())return;const ss=ns.k.subscribe(`
+- `,fs.signal))).then((ss=&gt;(Ts.issuedAt=Date.now(),ss))),issuedAt:null,timedOut:!1};Ts.token.catch((ss=&gt;{Ts.timedOut=(0,Is.`
+- `),os=Ts})(sf.hadFreshCodeAtBoot),Of&amp;&amp;queueMicrotask((()=&gt;{af.loadGuestAtBootStart().catch((ss=&gt;{console.error(`
+- `,ss),null)))))&amp;&amp;void 0!==Ts?Ts:null)&amp;&amp;Ds.push(Fs.e.CRAZY_GAMES);const vs=await xs.g.discordActivity();if(null!==vs)Ds.pu`
+- `,ss)})).catch((ss=&gt;{console.error(`
+- `,ss.message),vs.exit(`
+- `,ss)}))}catch(Hs){console.error('Failed to set initial user context to ${Fs}:',Hs)}if(0===Ds.length&amp;&amp;await Bf().attemptA`
+- `,(()=&gt;{Af=!0}));function yf(){return Af}const ef=new Promise((ss=&gt;{ns.k.Py(`
+- `,(()=&gt;{ss()}))}));function nf(){return null===bs.subsiteUsed?{}:{[Ks.E]:bs.subsiteUsed}}async function Nf(ss){let Qs=arg`
+- `)]},Ks={`
+- `:Ds(`
+- `:(0,Ws.e)(),`
+- `)};Ks[`
+- `]===ws[`
+- `]&amp;&amp;(Ks[`
+- `]=(0,Ts.f)((0,qs.e)(ls.d))),(0,Rs.n)(Ks[`
+- `]),Qs||nQ.c.markHomepageLoadEnd(),Af&amp;&amp;(await ef,Af=!1),ns.k.unsubscribe(Mf);const vs=await mf('${is.clientSideServerUrls`
+- `,ss),new Error(`
+- `)})),{name:Us,cosmetics:Hs,ranks:Bs,availableUserContextTypes:Os,`
+- `:As,superRankInfo:Ms,ownedCosmeticPacks:ys,dailyDrop:es,newPlayerDeal:Ns,gifting:cs,personalWorldLobbyName:Gs,recentlyPl`
+- `]=As,new Tf(Fs.e.ANONYMOUS,null,Us,Hs,Bs,Ks,null,Os,ss,Ms,null!==ys&amp;&amp;void 0!==ys?ys:[],null!==es&amp;&amp;void 0!==es?es:null,nu`
+- `;let Cf=0;function kf(){let ss=!0;return Cf++,()=&gt;{ss&amp;&amp;(ss=!1,Cf--)}}class hf extends rQ.b{constructor(ss,Qs){var fs;let`
+- `,Qs,Ts.providerCode)}}function Zf(ss,Qs){const fs=Fs.h[ss];ms.NotificationProvider.showAlertPopup({title:`
+- `,subtitle:Qs,confirmText:`
+- `});return ls}async function df(ss,Qs,fs,Ts){let ws=arguments.length&gt;4&amp;&amp;void 0!==arguments[4]?arguments[4]:{};const{anony`
+
+## 削除された文字列(先頭80件)
+- `t JSON:&quot;,PC),null}if(&quot;object&quot;!==typeof DC||null===DC||!Object.prototype.hasOwnProperty.call(DC,aC.e))return null;const l`
+- `${aC}`
+- `${DC.options.indexOf(lC)}`
+- `${DC.options.indexOf(oC)}`
+- `${String(DC)}`
+- `${CC}`
+- `${DC}`
+- `u1vbvt`
+- `);IC.j.discord().then((CC=&gt;{null!==CC&amp;&amp;CC.signOut()}))},[LC.c.CRAZY_GAMES]:()=&gt;{},[LC.c.APPLE]:()=&gt;{Al(LC.c.APPLE)},[LC.`
+- `,[LC.c.APPLE]:`
+- `,[LC.c.MICROSOFT]:`
+- `,[LC.c.GAME_CENTER]:`
+- `,[LC.c.PLAY_GAMES]:`
+- `,(()=&gt;{if(0===this.pQueue.sizeBy({priority:ol.SET})&amp;&amp;this.shouldPublishUpdate){var CC,DC;const lC=null!==(CC=this.userCo`
+- `,CC.getRecentlyPlayedGames()),this.updateCurrentUserContext(CC.type)},switchTo:CC=&gt;{this.updateCurrentUserContext(CC)}},`
+- `):CC()?(console.log(`
+- `),await this.setCurrentUserContextNow(LC.c.CRAZY_GAMES,!0,fD.LOGIN,!1,!0),`
+- `),ol.SET)||`
+- `}async setCurrentUserContextNow(CC,DC,lC,oC){let aC=arguments.length&gt;4&amp;&amp;void 0!==arguments[4]&amp;&amp;arguments[4];console.log(`
+- `,CC.message),VC.h.reloadIfScheduled(),this.updateCurrentUserContext(null),CC})).then((CC=&gt;(this.updateCurrentUserContext`
+- `===typeof CC)throw new Error(`
+- `);return CC}));if(CC)return CC;console.warn(`
+- `,oC,`
+- `);const oC=await async function(CC,DC,lC,oC,aC){const PC=CC.canSignIn(DC);if(!lC||!PC){const lC=await CC.getCurrentUser(`
+- `===typeof(null===lC||void 0===lC?void 0:lC.code)&amp;&amp;(null===lC||void 0===lC?void 0:lC.code.startsWith(`
+- `));let aC,PC,AC=DC||!(0,fC.isMobileApp)(),KC=`
+- `;return oC?`
+- `===lC.code||`
+- `===lC.code?(AC=!1,aC=lC.code,KC=`
+- `):(aC=(0,rD.w)(lC.code.replace(`
+- `===lC.code?KC=`
+- `:PC=(0,UD.v)(lC.code)):aC=`
+- `,new wl(CC,aC,{forceSignOut:!0,showPopup:AC,failure:KC,providerCode:PC})}),(()=&gt;new wl(CC,`
+- `,{showPopup:DC})));if(null===oC)throw new wl(CC,`
+- `,confirmText:(0,FC.m)(aC),confirmTooltip:`
+- `});lC=!0===await CC.getResult()}return DC.setCachedAccessToken(oC),{accessToken:oC,preferDiscordName:lC}}(CC);lC=DC.acce`
+- `:DC?`
+- `})}return{accessToken:aC,newSession:!0}}(CC);lC=DC.accessToken,aC=DC.newSession}const KC=await CC;return await async fun`
+- `);let PC=null;if((0,WC.isDiscordClient)()){PC=(await IC.j.discordActivity()).getInstanceId()}const KC=DC.getMetricsCooki`
+- `,CC),vC=CC instanceof AC.e&amp;&amp;401===CC.httpCode,{error:(0,ZD.e)(CC)?ZD.d:(0,sD.r)(CC,`
+- `)})));if(RC)throw new wl(LC.c.DISCORD,RC,{forceSignOut:oC===fD.LINK||aC&amp;&amp;vC,showPopup:!0,failure:`
+- `});if((0,WC.isDiscordClient)()){const DC=await IC.j.discordActivity();for(const CC of yC)DC.registerGuild(CC.id,CC.name)`
+- `);const oC=await DC.getUserLocale();null!==oC&amp;&amp;OC.e.get().setCurrentLanguage(oC)}console.log(`
+- `),(0,WC.isDiscordClient)()&amp;&amp;NC.e.holdWebGpuForAccountLoss(ZC);return KC[`
+- `);return await Zl(LC.c.CRAZY_GAMES,`
+- `,{crazyGamesToken:CC},DC)}(lC,aC),KC=AC.includes(LC.c.ANONYMOUS),vC=aC.availableUserContextTypes.includes(LC.c.CRAZY_GAM`
+- `),cC=!0):KC||vC?(console.log(`
+- `),cC=!0):(console.log(`
+- `),cC=await CC.doesUserWantToTieExistingAccount()),!cC)throw new wl(LC.c.CRAZY_GAMES,`
+- `});const hC=bC&amp;&amp;!KC;return await async function(CC,DC,lC,oC){if(!CC)throw new wl(LC.c.CRAZY_GAMES,`
+- `);return await Ul(LC.c.CRAZY_GAMES,`
+- `,{crazyGamesToken:CC,preferCrazyGamesName:lC,onlyLink:oC===fD.LINK},DC,oC)}(lC,aC,hC,DC)}case LC.c.MSN:{const[CC,oC]=awa`
+- `,aC,oC)).includes(LC.c.ANONYMOUS);return await Ul(LC.c.MSN,`
+- `,{...aC,preferMsnName:GC.c&amp;&amp;!AC,onlyLink:DC===fD.LINK},oC,DC)}default:throw new Error('Unknown user context type: ${CC}'`
+- `,DC.getRecentlyPlayedGames()),this.onFirstUserContext(DC),DC))).catch((DC=&gt;{throw this.userContexts.delete(CC),new Error`
+- `===WC.siteUsed;!function(){if(!(0,fC.isMobileApp)())return;const CC=RC.h.subscribe(`
+- `,lC.signal))).then((CC=&gt;(oC.issuedAt=Date.now(),CC))),issuedAt:null,timedOut:!1};oC.token.catch((CC=&gt;{oC.timedOut=(0,dC.`
+- `),zC=oC})(ND.hadFreshCodeAtBoot),hl&amp;&amp;queueMicrotask((()=&gt;{bl.loadGuestAtBootStart().catch((CC=&gt;{console.error(`
+- `,CC),null)))))&amp;&amp;void 0!==oC?oC:null)&amp;&amp;PC.push(LC.c.CRAZY_GAMES);const vC=await IC.j.discordActivity();if(null!==vC)PC.pu`
+- `,CC)})).catch((CC=&gt;{console.error(`
+- `,CC.message),vC.exit(`
+- `,CC)}))}catch(cC){console.error('Failed to set initial user context to ${LC}:',cC)}if(0===PC.length&amp;&amp;await cl().attemptA`
+- `,(()=&gt;{kl=!0}));function rl(){return kl}const yl=new Promise((CC=&gt;{RC.h.yR(`
+- `,(()=&gt;{CC()}))}));function il(){return null===WC.subsiteUsed?{}:{[AC.H]:WC.subsiteUsed}}async function Xl(CC){let DC=arg`
+- `)]},AC={`
+- `:PC(`
+- `:(0,mC.g)(),`
+- `)};AC[`
+- `]===aC[`
+- `]&amp;&amp;(AC[`
+- `]=(0,oC.e)((0,eC.k)(KC.c))),(0,GC.i)(AC[`
+- `]),DC||iD.b.markHomepageLoadEnd(),kl&amp;&amp;(await yl,kl=!1),RC.h.unsubscribe(Ql);const vC=await el('${tC.clientSideServerUrls`
+- `,CC),new Error(`
+- `)})),{name:bC,cosmetics:cC,ranks:kC,availableUserContextTypes:QC,`
+- `:rC,superRankInfo:yC,ownedCosmeticPacks:iC,dailyDrop:XC,newPlayerDeal:EC,gifting:xC,personalWorldLobbyName:nC,recentlyPl`
+- `]=rC,new Dl(LC.c.ANONYMOUS,null,bC,cC,kC,AC,null,QC,CC,yC,null!==iC&amp;&amp;void 0!==iC?iC:[],null!==XC&amp;&amp;void 0!==XC?XC:null,nu`
+- `;let xl=0;function nl(){let CC=!0;return xl++,()=&gt;{CC&amp;&amp;(CC=!1,xl--)}}class wl extends UD.b{constructor(CC,DC){var lC;let`
+- `,DC,oC.providerCode)}}function ul(CC,DC){const lC=LC.f[CC];qC.NotificationProvider.showAlertPopup({title:`
+- `,subtitle:DC,confirmText:`
+- `});return KC}async function Sl(CC,DC,lC,oC){let aC=arguments.length&gt;4&amp;&amp;void 0!==arguments[4]?arguments[4]:{};const{anony`
+
+## チャンク
+- 変更: 86
+- 変更: 87
+- 変更: 88
+- 変更: 89
+- 変更: 90
+- 変更: 91
+- 変更: 92
+- 変更: 93
+- 変更: 94
+- 変更: 95
+- 変更: 96
+- 変更: 97
+- 変更: 98
+- 変更: 99
+- 変更: 100
+- 変更: 101
+- 変更: 102
+- 変更: 103
+- 変更: 104
+- 変更: 105
+- 変更: 106
+- 変更: 107
+- 変更: 108
+- 変更: 109
+- 変更: 110
+- 変更: 111
+- 変更: 112
+- 変更: 113
+- 変更: 114
+- 変更: 115
+- 変更: 116
+- 変更: 117
+- 変更: 118
+- 変更: 119
+- 変更: 120
+- 変更: 121
+- 変更: 122
+- 変更: 123
+- 変更: 124
+- 変更: 125
+- 変更: 126
+- 変更: 127
+- 変更: 128
+- 変更: 129
+- 変更: 130
+- 変更: 131
+- 変更: 132
+- 変更: 133
+- 変更: 134
+- 変更: 135
+- 変更: 136
+- 変更: 137
+- 変更: 138
+- 変更: 139
+- 変更: 140
+- 変更: 141
+- 変更: 142
+- 変更: 143
+- 変更: 144
+- 変更: 145
+- 変更: 146
+- 変更: 147
+- 変更: 148
+- 変更: 149
+- 変更: 150
+- 変更: 151
+- 変更: 152
+- 変更: 153
+- 変更: 154
+- 変更: 155
+- 変更: 156
+- 変更: 157
+- 変更: 158
+- 変更: 159
+- 変更: 160
+- 変更: 161
+- 変更: 162
+- 変更: 163
+- 変更: 164
+- 変更: 165
+- 変更: 166
+- 変更: 167
+- 変更: 168
+- 変更: 169
+- 変更: 170
+- 変更: 171
+- 変更: 172
+- 変更: 173
+- 変更: 174
+- 変更: 175
+- 変更: 176
+- 変更: 177
+- 変更: 178
+- 変更: 179
+- 変更: 180
+- 変更: 181
+- 変更: 182
+- 変更: 183
+- 変更: 184
+- 変更: 185
+- 変更: 186
+- 変更: 187
+- 変更: 188
+- 変更: 189
+- 変更: 190
+- 変更: 191
+- 変更: 192
+- 変更: 193
+- 変更: 194
+- 変更: 195
+- 変更: 196
+- 変更: 197
+- 変更: 198
+- 変更: 199
+- 変更: 200
+- 変更: 201
+- 変更: 202
+- 変更: 203
+- 変更: 204
+- 変更: 205
+- 変更: 206
+- 変更: 207
+- 変更: 208
+- 変更: 209
+- 変更: 210
+- 変更: 211
+- 変更: 212
+- 変更: 213
+- 変更: 214
+- 変更: 215
+- 変更: 216
+- 変更: 217
+- 変更: 218
+- 変更: 219
+- 変更: 220
+- 変更: 221
+- 変更: 222
+- 変更: 223
+- 変更: 224
+- 変更: 225
+- 変更: 226
+- 変更: 227
+- 変更: 228
+- 変更: 229
+- 変更: 230
+- 変更: 231
+- 変更: 232
+- 変更: 233
+- 変更: 234
+- 変更: 235
+- 変更: 236
+- 変更: 237
+- 変更: 238
+- 変更: 239
+- 変更: 240
+- 変更: 241
+- 変更: 242
+- 変更: 243
+- 変更: 244
+- 変更: 245
+- 変更: 246
+- 変更: 247
+- 変更: 248
+- 変更: 249
+- 変更: 250
+- 変更: 251
+- 変更: 252
+- 変更: 253
+- 変更: 254
+- 変更: 255
+- 変更: 256
+- 変更: 257
+- 変更: 258
+- 変更: 259
+- 変更: 260
+- 変更: 261
+- 変更: 262
+- 変更: 263
+- 変更: 264
+- 変更: 265
+- 変更: 266
+- 変更: 267
+- 変更: 268
+- 変更: 269
+- 変更: 270
+- 変更: 271
+- 変更: 272
+- 変更: 273
+- 変更: 274
+- 変更: 275
+- 変更: 276
+- 変更: 277
+- 変更: 278
+- 変更: 279
+- 変更: 280
+- 変更: 281
+- 変更: 282
+- 変更: 283
+- 変更: 284
+- 変更: 285
+- 変更: 286
+- 変更: 287
+- 変更: 288
+- 変更: 289
+- 変更: 290
+- 変更: 291
+- 変更: 292
+- 変更: 293
+- 変更: 294
+- 変更: 295
+- 変更: 296
+- 変更: 297
+- 変更: 298
+- 変更: 299
+- 変更: 300
+- 変更: 301
+- 変更: 302
+- 変更: 303
+- 変更: 304
+- 変更: 305
+- 変更: 306
+- 変更: 307
+- 変更: 308
+- 変更: 309
+- 変更: 310
+- 変更: 311
+- 変更: 312
+- 変更: 313
+- 変更: 314
+- 変更: 315
+- 変更: 316
+- 変更: 317
+- 変更: 318
+- 変更: 319
+- 変更: 320
+- 変更: 321
+- 変更: 322
+- 変更: 323
+- 変更: 324
+- 変更: 325
+- 変更: 326
+- 変更: 327
+- 変更: 328
+- 変更: 329
+- 変更: 330
+- 変更: 331
+- 変更: 332
+- 変更: 333
+- 変更: 334
+- 変更: 335
+- 変更: 336
+- 変更: 337
+- 変更: 338
+- 変更: 339
+- 変更: 340
+- 変更: 341
+- 変更: 342
+- 変更: 343
+- 変更: 344
+- 変更: 345
+- 変更: 346
+- 変更: 347
+- 変更: 348
+- 変更: 349
+- 変更: 350
+- 変更: 351
+- 変更: 352
+- 変更: 353
+- 変更: 354
+- 変更: 355
+- 変更: 356
+- 変更: 357
+- 変更: 358
+- 変更: 359
+- 変更: 360
+- 変更: 361
+- 変更: 362
+- 変更: 363
+- 変更: 364
+- 変更: 365
+- 変更: 366
+- 変更: 367
+- 変更: 368
+- 変更: 369
+- 変更: 370
+- 変更: 371
+- 変更: 372
+- 変更: 373
+- 変更: 374
+- 変更: 375
+- 変更: 376
+- 変更: 377
+- 変更: 378
+- 変更: 379
+- 変更: 380
+- 変更: 381
+- 変更: 382
+- 変更: 383
+- 変更: 384
+- 変更: 385
+- 変更: 386
+- 変更: 387
+- 変更: 388
+- 変更: 389
+- 変更: 390
+- 変更: 391
+- 変更: 392
+- 変更: 393
+- 変更: 394
+- 変更: 395
+- 変更: 396
+- 変更: 397
+- 変更: 398
+- 変更: 399
+- 変更: 400
+- 変更: 401
+- 変更: 402
+- 変更: 403
+- 変更: 404
+- 変更: 405
+- 変更: 406
+- 変更: 407
+- 変更: 408
+- 変更: 409
+- 変更: 410
+- 変更: 411
+- 変更: 412
+- 変更: 413
+- 変更: 414
+- 変更: 415
+- 変更: 416
+- 変更: 417
+- 変更: 418
+- 変更: 419
+- 変更: 420
+- 変更: 421
+- 変更: 422
+- 変更: 423
+- 変更: 424
+- 変更: 425
+- 変更: 426
+- 変更: 427
+- 変更: 428
+- 変更: 429
+- 変更: 430
+- 変更: 431
+- 変更: 432
+- 変更: 433
+- 変更: 434
+- 変更: 435
+- 変更: 436
+- 変更: 437
+- 変更: 438
+- 変更: 439
+- 変更: 440
+- 変更: 441
+- 変更: 442
+- 変更: 443
+- 変更: 444
+- 変更: 445
+- 変更: 446
+- 変更: 447
+- 変更: 448
+- 変更: 449
+- 変更: 450
+- 変更: 451
+- 変更: 452
+- 変更: 453
+- 変更: 454
+- 変更: 455
+- 変更: 456
+- 変更: 457
+- 変更: 458
+- 変更: 459
+- 変更: 460
+- 変更: 461
+- 変更: 462
+- 変更: 463
+- 変更: 464
+- 変更: 465
+- 変更: 466
+- 変更: 467
+- 変更: 468
+- 変更: 469
+- 変更: 470
+- 変更: 471
+- 変更: 472
+- 変更: 473
+- 変更: 474
+- 変更: 475
+- 変更: 476
+- 変更: 477
+- 変更: 478
+- 変更: 479
+- 変更: 480
+- 変更: 481
+- 変更: 482
+- 変更: 483
+- 変更: 484
+- 変更: 485
+- 変更: 486
+- 変更: 487
+- 変更: 488
+- 変更: 489
+- 変更: 490
+- 変更: 491
+- 変更: 492
+- 変更: 493
+- 変更: 494
+- 変更: 495
+- 変更: 496
+- 変更: 497
+- 変更: 498
+- 変更: 499
+- 変更: 500
+- 変更: 501
+- 変更: 502
+- 変更: 503
+- 変更: 504
+- 変更: 505
+- 変更: 506
+- 変更: 507
+- 変更: 508
+- 変更: 509
+- 変更: 510
+- 変更: 511
+- 変更: 512
+- 変更: 513
+- 変更: 514
+- 変更: 515
+- 変更: 516
+- 変更: 517
+- 変更: 518
+- 変更: 519
+- 変更: 520
+- 変更: 521
+- 変更: 522
+- 変更: 523
+- 変更: 524
+- 変更: 525
+- 変更: 526
+- 変更: 527
+- 変更: 528
+- 変更: 529
+- 変更: 530
+- 変更: 531
+- 変更: 532
+- 変更: 533
+- 変更: 534
+- 変更: 535
+- 変更: 536
+- 変更: 537
+- 変更: 538
+- 変更: 539
+- 変更: 540
+- 変更: 541
+- 変更: 542
+- 変更: 543
+- 変更: 544
+- 変更: 545
+- 変更: 546
+- 変更: 547
+- 変更: 548
+- 変更: 549
+- 変更: 550
+- 変更: 551
+- 変更: 552
+- 変更: 553
+- 変更: 554
+- 変更: 555
+- 変更: 556
+- 変更: 557
+- 変更: 558
+- 変更: 559
+- 変更: 560
+- 変更: 561
+- 変更: 562
+- 変更: 563
+- 変更: 564
+- 変更: 565
+- 変更: 566
+- 変更: 567
+- 変更: 568
+- 変更: 569
+- 変更: 570
+- 変更: 571
+- 変更: 572
+- 変更: 573
+- 変更: 574
+- 変更: 575
+- 変更: 576
+- 変更: 577
+- 変更: 578
+- 変更: 579
+- 変更: 580
+- 変更: 581
+- 変更: 582
+- 変更: 583
+- 変更: 584
+- 変更: 585
+- 変更: 586
+- 変更: 587
+- 変更: 588
+- 変更: 589
+- 変更: 590
+- 変更: 591
+- 変更: 592
+- 変更: 593
+- 変更: 594
+- 変更: 595
+- 変更: 596
+- 変更: 597
+- 変更: 598
+- 変更: 599
+- 変更: 600
+- 変更: 601
+- 変更: 602
+- 変更: 603
+- 変更: 604
+- 変更: 605
+- 変更: 606
+- 変更: 607
+- 変更: 608
+- 変更: 609
+- 変更: 610
+- 変更: 611
+- 変更: 612
+- 変更: 613
+- 変更: 614
+- 変更: 615
+- 変更: 616
+- 変更: 617
+- 変更: 618
+- 変更: 619
+- 変更: 620
+- 変更: 621
+- 変更: 622
+- 変更: 623
+- 変更: 624
+- 変更: 625
+- 変更: 626
+- 変更: 627
+- 変更: 628
+- 変更: 629
+- 変更: 630
+- 変更: 631
+- 変更: 632
+- 変更: 633
+- 変更: 634
+- 変更: 635
+- 変更: 636
+- 変更: 637
+- 変更: 638
+- 変更: 639
+- 変更: 640
+- 変更: 641
+- 変更: 642
+- 変更: 643
+- 変更: 644
+- 変更: 645
+- 変更: 646
+- 変更: 647
+- 変更: 648
+- 変更: 649
+- 変更: 650
+- 変更: 651
+- 変更: 652
+- 変更: 653
+- 変更: 654
+- 変更: 655
+- 変更: 656
+- 変更: 657
+- 変更: 658
+- 変更: 659
+- 変更: 660
+- 変更: 661
+- 変更: 662
+- 変更: 663
+- 変更: 664
+- 変更: 665
+- 変更: 666
+- 変更: 667
+- 変更: 668
+- 変更: 669
+- 変更: 670
+- 変更: 671
+- 変更: 672
+- 変更: 673
+- 変更: 674
+- 変更: 675
+- 変更: 676
+- 変更: 677
+- 変更: 678
+- 変更: 679
+- 変更: 680
+- 変更: 681
+- 変更: 682
+- 変更: 683
+- 変更: 684
+- 変更: 685
+- 変更: 686
+- 変更: 687
+- 変更: 688
+- 変更: 689
+- 変更: 690
+- 変更: 691
+- 変更: 692
+- 変更: 693
+- 変更: 694
+- 変更: 695
+- 変更: 696
+- 変更: 697
+- 変更: 698
+- 変更: 699
+- 変更: 700
+- 変更: 701
+- 変更: 702
+- 変更: 703
+- 変更: 704
+- 変更: 705
+- 変更: 706
+- 変更: 707
+- 変更: 708
+- 変更: 709
+- 変更: 710
+- 変更: 711
+- 変更: 712
+- 変更: 713
+- 変更: 714
+- 変更: 715
+- 変更: 716
+- 変更: babylon-backend
+- 変更: blockFaceTable
+- 変更: blockIconDrawing
+- 変更: blockIconWorker
+- 変更: blockModelIcons
+- 変更: bloxd-wasm-anim
+- 変更: bloxd-wasm-webgl
+- 変更: bloxd-wasm-webgl1
+- 変更: bloxd-wasm-webgpu
+- 変更: clientGame-bedwars-bedwarsClient
+- 変更: clientGame-bridgeBattle-bridgeBattleClient
+- 変更: clientGame-buildAFactory2-buildAFactory2Client
+- 変更: clientGame-classic-classicClient
+- 変更: clientGame-classic-smp2-smp2Client
+- 変更: clientGame-clutch-clutchClient
+- 変更: clientGame-containmentBreach-containmentBreachClient
+- 変更: clientGame-cooking-cookingClient
+- 変更: clientGame-defusal-defusalClient
+- 変更: clientGame-frontline-frontlineClient
+- 変更: clientGame-goalRush-goalRushClient
+- 変更: clientGame-greenville-greenvilleClient
+- 変更: clientGame-hideseek-hideseekClient
+- 変更: clientGame-luckyBedwars-luckyBedwarsClient
+- 変更: clientGame-murderMystery-murderMysteryClient
+- 変更: clientGame-ninetyNineNights-ninetyNineNightsClient
+- 変更: clientGame-oneBlock-oneBlockClient
+- 変更: clientGame-plots-plotsClient
+- 変更: clientGame-pvpCiv-pvpCivClient
+- 変更: clientGame-secretSanta-secretSantaClient
+- 変更: clientGame-shooting-shootingClient
+- 変更: clientGame-skyIslands-skyIslandsClient
+- 変更: clientGame-skyblock-skyblockClient
+- 変更: clientGame-tsunami-tsunamiClient
+- 変更: clientGamePlugins
+- 変更: controller
+- 変更: debugDeviceHeader
+- 変更: defaultTexturePack
+- 変更: diagSink
+- 変更: errorLogging
+- 変更: fa-renderer
+- 変更: figurePictureWorker
+- 変更: frameDebug
+- 変更: icons-brands
+- 変更: icons-duotone
+- 変更: icons-regular
+- 変更: icons-solid
+- 変更: itemSprites
+- 変更: leaveCoverDebug
+- 変更: memoryDebug
+- 変更: meshWorkerLoader
+- 変更: modelCatalogue
+- 変更: modelPool
+- 変更: modelWorkerLoader
+- 変更: packAssets
+- 変更: packTerrain
+- 変更: playGameSources
+- 変更: procGenWorker
+- 変更: renderDebug
+- 変更: renderLite
+- 変更: renderProbe
+- 変更: replayHookSkyblock
+- 変更: scrollDebug
+- 変更: sessionReplayPostHog
+- 変更: sessionReplayPostHogRecorder
+- 変更: sessionReplayRecorder
+- 変更: sessionReplayTailRecovery
+- 変更: textureNameTable
+- 変更: texturePackFeed
+- 変更: texturePackStorage
+- 変更: wasmClientGame
+- 変更: wasmClientJoin
+- 変更: wasmClientLoad
+- 変更: wasmClientPreviews
+- 変更: wasmClientReplayViewer
+- 変更: wasmClientTextIcons
+- 変更: wasmMatchmaking
+- 変更: wasmPlay
+- 変更: wasmRecorder
+- 変更: wasmReplay
+- 変更: wasmReplayVideoExport
+- 変更: wasmZstdDecoder
+- 変更: webGpuLossDebug
+- 変更: worldgenWorker
+- 変更: worldgenWorkerLoader
+
+注: 文字列は main.js のみ比較。チャンク内の変化は、変更されたチャンクを `run_a_fetch_chunks.js` で取り直して調べる。</pre></details></details></article>
+<article class="upd">
+<div class="meta"><time>2026年12月1日 00:59</time><span class="build">rsoc6a → u1vbvt</span></div>
 <h3>ビルドが rsoc6a から u1vbvt に更新</h3>
 <div class="chips"><span class="chip add">＋ 新しい文言 180</span><span class="chip chg">〜 書き換え 8</span><span class="chip del">－ 削除 7</span><span class="chip add">🎮 新ゲーム 1</span></div>
 <div class="pts"><div class="pt player"><div class="ico">🎮</div><div class="ptb">
@@ -21797,638 +22704,22 @@ pre{white-space:pre-wrap;word-break:break-word;font:12px/1.55 ui-monospace,Conso
 - 変更: worldgenWorkerLoader
 
 注: 文字列は main.js のみ比較。チャンク内の変化は、変更されたチャンクを `run_a_fetch_chunks.js` で取り直して調べる。</pre></details></details></article>
-<article class="upd">
-<div class="meta"><time>2026年11月22日 23:30</time><span class="build">bqoxjr → 3lwmg</span></div>
-<h3>テクスチャパックを .zip・フォルダから読み込む画面と、その失敗の案内が追加。ゲストアカウント削除の警告、通報の混雑表示なども新しくなった(ビルド 3lwmg)</h3>
-<div class="chips"><span class="chip add">＋ 新しい文言 37</span><span class="chip chg">〜 書き換え 2</span><span class="chip del">－ 削除 12</span></div>
-<div class="pts"><div class="pt player"><div class="ico">🎨</div><div class="ptb">
-<div class="ptt"><span class="who">遊ぶ人</span><h4>テクスチャパックの読み込み(フォルダ / .zip)と、そのエラーの案内</h4></div>
-<p>「テクスチャパックのフォルダか .zip をここにドロップ」「.zip から読み込む」という案内が追加された。読み込めない場合の理由も細かく出る: パックには決まった名前のフォルダしか入れられない、中身が空、展開後のサイズが上限(MB)を超える、zip ではない、壊れている、暗号化されている、複数ファイルに分割された zip・Zip64 は未対応、ファイルが多すぎる、このブラウザでは zip を開けない、など。</p><p class="note">上限の数値や、入れられるフォルダ名は、文言の中の {{変数}} で、値は読んでいない。</p>
-<span class="cert">確かさ: 文言は確実 / 画面の見た目と動きは未確認</span></div></div><div class="pt player"><div class="ico">🛡️</div><div class="ptb">
-<div class="ptt"><span class="who">遊ぶ人</span><h4>テクスチャパックが重すぎて落ちたときの対処</h4></div>
-<p>読み込めなかったときに「再読み込みでパックを使う」と出る。理由は、メモリ不足、ファイルのダウンロード失敗、時間切れの 3 つに分かれる。さらに、パックがメモリを使いすぎて Bloxd が落ちたときは、「Default 2 のテクスチャパックに切り替えた」と知らせる文言が追加された。</p><p class="note">「落ちた後に自動で Default 2 に戻す」という動きは、文言からの推測。</p>
-<span class="cert">確かさ: 文言は確実 / 動きは未確認</span></div></div><div class="pt maker"><div class="ico">🔁</div><div class="ptb">
-<div class="ptt"><span class="who">作る人</span><h4>シェーダー用の zip 読み込み文言が消え、同じ文言が共通のものに</h4></div>
-<p>シェーダーパックの「フォルダを選ぶ」「.zip を選ぶ」と zip のエラー 9 件(分割 zip、暗号化、壊れている、など)が削除された。同じ文面が、共通(general)と zip 用(packZip)の名前で追加されている。zip を読む部分が、シェーダーとテクスチャパックで共用になったと思われる。</p><p class="note">「このデバイスのグラフィックではまだ動かない」という文言は、削除されただけで、移った先は見つからなかった。シェーダー機能そのものが変わったかは分からない。</p>
-<span class="cert">確かさ: 「文言が移った」は確実 / 共通化は推測</span></div></div><div class="pt player"><div class="ico">👤</div><div class="ptb">
-<div class="ptt"><span class="who">遊ぶ人</span><h4>ゲストアカウント削除の警告と、「ログインするにはゲームを抜ける」</h4></div>
-<p>ゲストアカウントを削除すると、名前・進行状況・アイテム・フレンドが完全に消えて元に戻せない、という専用の警告が追加された。古い汎用の「この操作は元に戻せません」は削除された。また、ゲーム中にログインしようとすると「ログインするにはこのゲームを抜けてください」と出る文言が追加された。</p><p class="note">ログイン方法(Apple・Microsoft・ゲームセンターなど)の処理のコードも書き換わっているが、中身は読んでいない。</p>
-<span class="cert">確かさ: 文言は確実 / 画面は未確認</span></div></div><div class="pt player"><div class="ico">🚩</div><div class="ptb">
-<div class="ptt"><span class="who">遊ぶ人</span><h4>通報の新しい制限メッセージ</h4></div>
-<p>通報で「このプレイヤーはもう通報できません」「通報が早すぎます。あとでもう一度」「通報キーを取れませんでした」の 3 つが追加された。通報のたびに「通報キー」を取る仕組みが入ったと思われる。</p><p class="note">通報キーが何かは、文言の名前から推測しただけ。</p>
-<span class="cert">確かさ: 文言は確実 / 仕組みは推測</span></div></div><div class="pt player"><div class="ico">🌐</div><div class="ptb">
-<div class="ptt"><span class="who">遊ぶ人</span><h4>接続まわり: 「別の方法で接続中」、未公開ゲームの案内など</h4></div>
-<p>ロード画面に「別の方法で接続中」が追加された。参加しようとしたゲームが遊べない場合の「そのゲームは今は遊べません」、スタジオの「&lt;ゲーム名&gt; は公開されていません」と「スタジオで公開する」も追加。接続が遅いときの「Bloxd がいつもより時間がかかっています。準備できたら戻します」、更新直後の「Bloxd が更新されました。まもなくページを再読み込みします」も新しい。ブラウザの案内は、「グラフィックス(ハードウェア)アクセラレーションをオンにして」から、「ブラウザがゲームを読み込めません: …をオンにして」に言い換えられた。</p><p class="note">ソケットのタイムアウトや seat_timeout などの内部名も増えているが、何をする仕組みかは読んでいない。</p>
-<span class="cert">確かさ: 文言は確実 / 接続の仕組みは推測</span></div></div><div class="pt player"><div class="ico">🔧</div><div class="ptb">
-<div class="ptt"><span class="who">運営の内部</span><h4>描画方式(WebGPU / wasm)の切り替えらしき内部名と、ファイルの入れ替え</h4></div>
-<p>「webGpuWasmArmWebGl」「gpu_wasm_arm」「wasm_webgpu_default」「webGpuRestoreLost」「client_arm / client_choice」などの内部名が増えた。描画方式(WebGPU・wasm・WebGL)を、条件で出し分ける実験のような名前。ファイルでは、チャンクが 8 つ追加(387〜392、procGenWorker、scrollDebug)、2 つ削除(70・71)。API は、/social/add-recently-played-game が削除された。本体は約 2.66MB から 2.69MB へ約 36KB 増えた。</p><p class="note">追加された procGenWorker は、11-11 に世界生成が worldgenWorker に替わった後なので、中身が何かは未確認。世界生成を読むシードマップの取り込みに影響しないかは、次の自動実行で確認したい。</p>
-<span class="cert">確かさ: 名前が増えたのは確実 / 意味は推測</span></div></div></div>
-
-
-<details class="en"><summary>📖 英語の原文を見る(追加・書き換え・削除された文)</summary><details class="sec"><summary><span>packZip</span><em>＋9 〜0 －0</em></summary><ul class="diff"><li class="a"><i>＋</i><div><code>loadSplitZip</code><p>Zips split across several files aren't supported.</p></div></li><li class="a"><i>＋</i><div><code>loadTooManyZipEntries</code><p>The zip has more than {{count}} files and folders.</p></div></li><li class="a"><i>＋</i><div><code>loadEncrypted</code><p>{{path}} is encrypted. Encrypted zips aren't supported.</p></div></li><li class="a"><i>＋</i><div><code>loadUnsupportedCompression</code><p>{{path}} uses an unsupported zip compression method ({{method}}).</p></div></li><li class="a"><i>＋</i><div><code>loadNotZip</code><p>This isn't a zip file.</p></div></li><li class="a"><i>＋</i><div><code>loadDecompressFailed</code><p>Couldn't decompress {{path}} from the zip.</p></div></li><li class="a"><i>＋</i><div><code>loadZipNeedsNewerBrowser</code><p>This browser can't open zips. Update it to load one.</p></div></li><li class="a"><i>＋</i><div><code>loadZipDamaged</code><p>The zip file is damaged.</p></div></li><li class="a"><i>＋</i><div><code>loadZip64</code><p>Zip64 archives aren't supported.</p></div></li></ul></details><details class="sec"><summary><span>customTexturePack</span><em>＋8 〜0 －0</em></summary><ul class="diff"><li class="a"><i>＋</i><div><code>dropHere</code><p>Drop a texture pack folder or .zip here</p></div></li><li class="a"><i>＋</i><div><code>chooseZipInstructions</code><p>Load a texture pack from a .zip</p></div></li><li class="a"><i>＋</i><div><code>invalidPack</code><p>Choose a texture pack folder, or a .zip of one, holding only {{folders}} folders.</p></div></li><li class="a"><i>＋</i><div><code>invalidPackZip</code><p>Choose a .zip of a texture pack folder holding only {{folders}} folders.</p></div></li><li class="a"><i>＋</i><div><code>unknownFolder</code><p>{{name}} isn't a texture pack folder: a pack holds only {{folders}} folders.</p></div></li><li class="a"><i>＋</i><div><code>emptyPack</code><p>The texture pack's {{folders}} folders have nothing in them.</p></div></li><li class="a"><i>＋</i><div><code>zipTooBig</code><p>The texture pack is over {{megabytes}} MB unzipped.</p></div></li><li class="a"><i>＋</i><div><code>packTooBig</code><p>The texture pack is {{size}} MB, over the {{max}} MB limit.</p></div></li></ul></details><details class="sec"><summary><span>texturePackLoad</span><em>＋7 〜0 －0</em></summary><ul class="diff"><li class="a"><i>＋</i><div><code>keptOutTitle</code><p>Reload to use the texture pack</p></div></li><li class="a"><i>＋</i><div><code>keptOut</code><p>It couldn't load.</p></div></li><li class="a"><i>＋</i><div><code>keptOutMemory</code><p>It couldn't load because this device ran out of memory.</p></div></li><li class="a"><i>＋</i><div><code>keptOutDownload</code><p>It couldn't load because its files didn't download.</p></div></li><li class="a"><i>＋</i><div><code>keptOutStalled</code><p>It couldn't load because it took too long.</p></div></li><li class="a"><i>＋</i><div><code>resetAfterKillTitle</code><p>Switched to the Default 2 texture pack</p></div></li><li class="a"><i>＋</i><div><code>resetAfterKill</code><p>Your texture pack used too much memory and crashed Bloxd.</p></div></li></ul></details><details class="sec"><summary><span>general</span><em>＋4 〜0 －0</em></summary><ul class="diff"><li class="a"><i>＋</i><div><code>chooseFolder</code><p>Choose Folder</p></div></li><li class="a"><i>＋</i><div><code>chooseZip</code><p>Choose .zip</p></div></li><li class="a"><i>＋</i><div><code>typeToConfirm</code><p>Type {{text}} to confirm.</p></div></li><li class="a"><i>＋</i><div><code>updatedReloading</code><p>Bloxd just updated. The page will reload in a moment.</p></div></li></ul></details><details class="sec"><summary><span>通報</span><em>＋3 〜0 －0</em></summary><ul class="diff"><li class="a"><i>＋</i><div><code>reportKeyPlayerGone</code><p>This player can't be reported any more.</p></div></li><li class="a"><i>＋</i><div><code>reportKeyRateLimited</code><p>You are reporting too fast. Please try again later.</p></div></li><li class="a"><i>＋</i><div><code>reportKeyTimedOut</code><p>Couldn't get a report key. Please try again.</p></div></li></ul></details><details class="sec"><summary><span>ログイン</span><em>＋2 〜0 －1</em></summary><ul class="diff"><li class="a"><i>＋</i><div><code>deleteGuestAccountLossWarning</code><p>This guest account's name, progress, items and friends will be gone for good and can't be recovered.</p></div></li><li class="a"><i>＋</i><div><code>leaveGameToLogIn</code><p>Leave this game to log in.</p></div></li><li class="d"><i>－</i><div><code>deleteAccountWarning</code><p class="from">This process cannot be undone. Make sure you are certain before you continue.</p></div></li></ul></details><details class="sec"><summary><span>スタジオ</span><em>＋2 〜0 －0</em></summary><ul class="diff"><li class="a"><i>＋</i><div><code>gameNotPublishedTitle</code><p>{{game}} isn't published</p></div></li><li class="a"><i>＋</i><div><code>publishInStudio</code><p>Publish in Studio</p></div></li></ul></details><details class="sec"><summary><span>browserTips</span><em>＋0 〜2 －0</em></summary><ul class="diff"><li class="c"><i>〜</i><div><code>noWebglGraphics</code><p class="from">Turn on graphics acceleration to play</p><p>Your browser can't load the game: turn on graphics acceleration</p></div></li><li class="c"><i>〜</i><div><code>noWebglHardware</code><p class="from">Turn on hardware acceleration to play</p><p>Your browser can't load the game: turn on hardware acceleration</p></div></li></ul></details><details class="sec"><summary><span>ロード画面</span><em>＋1 〜0 －0</em></summary><ul class="diff"><li class="a"><i>＋</i><div><code>connectingAnotherWay</code><p>Connecting another way</p></div></li></ul></details><details class="sec"><summary><span>updateWaiting</span><em>＋1 〜0 －0</em></summary><ul class="diff"><li class="a"><i>＋</i><div><code>takingLonger</code><p>Bloxd is taking longer than usual. We'll take you back once it's ready</p></div></li></ul></details><details class="sec"><summary><span>シェーダー</span><em>＋0 〜0 －11</em></summary><ul class="diff"><li class="d"><i>－</i><div><code>chooseFolder</code><p class="from">Choose Folder</p></div></li><li class="d"><i>－</i><div><code>chooseZip</code><p class="from">Choose .zip</p></div></li><li class="d"><i>－</i><div><code>failedDeviceGraphics</code><p class="from">This device's graphics can't run it yet.</p></div></li><li class="d"><i>－</i><div><code>loadSplitZip</code><p class="from">Zips split across several files aren't supported.</p></div></li><li class="d"><i>－</i><div><code>loadTooManyZipEntries</code><p class="from">The zip has more than {{count}} files and folders.</p></div></li><li class="d"><i>－</i><div><code>loadEncrypted</code><p class="from">{{path}} is encrypted. Encrypted zips aren't supported.</p></div></li><li class="d"><i>－</i><div><code>loadUnsupportedCompression</code><p class="from">{{path}} uses an unsupported zip compression method ({{method}}).</p></div></li><li class="d"><i>－</i><div><code>loadNotZip</code><p class="from">This isn't a zip file.</p></div></li><li class="d"><i>－</i><div><code>loadDecompressFailed</code><p class="from">Couldn't decompress {{path}} from the zip.</p></div></li><li class="d"><i>－</i><div><code>loadZipDamaged</code><p class="from">The zip file is damaged.</p></div></li><li class="d"><i>－</i><div><code>loadZip64</code><p class="from">Zip64 archives aren't supported.</p></div></li></ul></details></details>
-<details class="dev"><summary>🔧 開発者向けの詳細(ふつうは見なくて大丈夫)</summary><dl>
-<dt>ビルド</dt><dd>bqoxjr / 2558012f → 3lwmg / ecbaa066</dd>
-<dt>main.js の文字列</dt><dd>追加 4878 / 削除 5738(大型更新(±4000超))。変数名の付け替えで見かけ上の差も大量に出るので、ゲーム内の変化とは別物です。</dd>
-<dt>チャンク(ファイル)</dt><dd>追加 8 / 削除 2 / 変更 383(ビルドが変わると全ファイルの名前が変わるので、「変更」の数に意味はありません)</dd></dl>
-<details><summary>元のレポート</summary><pre># bloxd.io 更新検知 2026-11-22T14:30:44.494Z
-
-- ビルドID: bqoxjr → 3lwmg
-- main hash: 2558012f → ecbaa066
-- main.js サイズ: 2655788 → 2691594
-- CSS: static/css/bqoxjr.main.bfa36ab5.css → static/css/3lwmg.main.d2f4ad02.css
-- main.js 文字列: 追加 4878 / 削除 5738(大型更新(±4000超))
-- チャンク: 追加 8 / 削除 2 / ハッシュ変更 383
-## ゲーム内の変化
-
-- ゲーム内テキスト: 追加 37 / 変更 2 / 削除 12
-- packZip: 追加 9 / 変更 0 / 削除 0
-- customTexturePack: 追加 8 / 変更 0 / 削除 0
-- texturePackLoad: 追加 7 / 変更 0 / 削除 0
-- general: 追加 4 / 変更 0 / 削除 0
-- 通報: 追加 3 / 変更 0 / 削除 0
-- ログイン: 追加 2 / 変更 0 / 削除 1
-- スタジオ: 追加 2 / 変更 0 / 削除 0
-- browserTips: 追加 0 / 変更 2 / 削除 0
-- ロード画面: 追加 1 / 変更 0 / 削除 0
-- updateWaiting: 追加 1 / 変更 0 / 削除 0
-- シェーダー: 追加 0 / 変更 0 / 削除 11
-
-
-## 追加された文字列(先頭80件)
-- `textContent`
-- `gpu_wasm_arm`
-- `webGpuWasmArmWebGl`
-- `webGpuRestoreLost`
-- `compatibility`
-- `t JSON:&quot;,Sk),null}if(&quot;object&quot;!==typeof ek||null===ek||!Object.prototype.hasOwnProperty.call(ek,fk.d))return null;const i`
-- `${fk}`
-- `${ek.options.indexOf(ik)}`
-- `${ek.options.indexOf(Dk)}`
-- `${String(ek)}`
-- `client_arm`
-- `client_choice`
-- `auth.login_done`
-- `auth.login_failed`
-- `ad.click`
-- `seat_timeout`
-- `seat_lost`
-- `socket_timeout_unopened`
-- `socket_unopened`
-- `socket_timeout`
-- `socket_closed`
-- `cf_join_refused`
-- `cf_join_left`
-- `The game you're trying to join isn't available to play.`
-- `${kk}`
-- `${ek}`
-- `restored`
-- `top_custom_game_row_1_from_end`
-- `top_custom_game_row_end`
-- `wasm_webgpu_default`
-- `look`
-- `early`
-- `last`
-- `428x926@3`
-- `393x852@3`
-- `430x932@3`
-- `402x874@3`
-- `440x956@3`
-- `420x912@3`
-- `auth:login`
-- `account`
-- `SocialCountBadge HomeHeaderLoginBadge`
-- `);ak.m.discord().then((kk=&gt;{null!==kk&amp;&amp;kk.signOut()}))},[Pk.c.CRAZY_GAMES]:()=&gt;{},[Pk.c.APPLE]:()=&gt;{te(Pk.c.APPLE)},[Pk.`
-- `,[Pk.c.APPLE]:`
-- `,[Pk.c.MICROSOFT]:`
-- `,[Pk.c.GAME_CENTER]:`
-- `,[Pk.c.PLAY_GAMES]:`
-- `};let ce=null;const Te=new class{constructor(){this.currentUserContextIsSetPromise=void 0,this.onCurrentUserContextIsSet`
-- `,(()=&gt;{if(0===this.pQueue.sizeBy({priority:he.SET})&amp;&amp;this.shouldPublishUpdate){var kk;const ek=null!==(kk=this.userConte`
-- `,kk.getRecentlyPlayedGames()),this.updateCurrentUserContext(kk.type)},switchTo:kk=&gt;{this.updateCurrentUserContext(kk)}},`
-- `,kk.message),Zk.h.reloadIfScheduled(),this.updateCurrentUserContext(null),kk})).then((kk=&gt;(this.updateCurrentUserContext`
-- `===typeof kk)throw new Error(`
-- `);return kk}));if(kk)return kk;console.warn(`
-- `,Dk,`
-- `);const Dk=await async function(kk,ek,ik,Dk,fk){const Sk=kk.canSignIn(ek);if(!ik||!Sk){const ik=await kk.getCurrentUser(`
-- `===typeof(null===ik||void 0===ik?void 0:ik.code)&amp;&amp;(null===ik||void 0===ik?void 0:ik.code.startsWith(`
-- `));let fk,Sk=ek||!(0,zk.isMobileApp)(),bk=`
-- `;return Dk?`
-- `===ik.code||`
-- `===ik.code?(Sk=!1,fk=ik.code,bk=`
-- `):(fk=(0,Ke.s)(ik.code.replace(`
-- `===ik.code&amp;&amp;(bk=`
-- `)):fk=`
-- `,new ki(kk,fk,{forceSignOut:!0,showPopup:Sk,failure:bk})}),(()=&gt;new ki(kk,`
-- `,{showPopup:ek})));if(null===Dk)throw new ki(kk,`
-- `,{forceSignOut:!0,failure:`
-- `,confirmText:(0,Bk.p)(fk),confirmTooltip:`
-- `})}return{accessToken:fk}}(kk);ik=ek.accessToken}const Sk=await kk;return await async function(kk,ek,ik,Dk){if(!kk)throw`
-- `);let fk=null;if((0,gk.e)()){fk=(await ak.m.discordActivity()).getInstanceId()}const Sk=ek.getMetricsCookies(),{anonymiz`
-- `:Uk,whamm:Hk,error:wk,superRankInfo:lk,ranksMayChange:pk,ownedCosmeticPacks:yk,personalWorldLobbyName:Yk,recentlyPlayedG`
-- `,kk),{error:(0,we.r)(kk,`
-- `)})));if(wk)throw new ki(Pk.c.DISCORD,wk,{forceSignOut:Dk===Fe.LINK,showPopup:!0,failure:`
-- `});if((0,gk.e)()){const ek=await ak.m.discordActivity();for(const kk of xk)ek.registerGuild(kk.id,kk.name);const ik=awai`
-- `);const Dk=await ek.getUserLocale();null!==Dk&amp;&amp;Tk.f.get().setCurrentLanguage(Dk)}return console.log(`
-- `),Sk[`
-- `]=Uk,new ve(Pk.c.DISCORD,{authProvider:Pk.f.DISCORD,accountInfo:bk},rk,mk,Mk,Sk,Hk,Kk,!(0,gk.e)(),lk,null!==yk&amp;&amp;void 0!=`
-- `);const[ik,fk]=await Promise.all([fi(),Dk()]),Sk=await async function(kk,ek){if(!kk)throw new ki(Pk.c.CRAZY_GAMES,`
-- `);return await bi(Pk.c.CRAZY_GAMES,`
-- `,{crazyGamesToken:kk},ek)}(ik,fk),bk=Sk.includes(Pk.c.ANONYMOUS),rk=fk.availableUserContextTypes.includes(Pk.c.CRAZY_GAM`
-- `),mk=!0):bk||rk?(console.log(`
-
-## 削除された文字列(先頭80件)
-- `t JSON:&quot;,oQ),null}if(&quot;object&quot;!==typeof FQ||null===FQ||!Object.prototype.hasOwnProperty.call(FQ,qQ.e))return null;const w`
-- `${qQ}`
-- `${FQ.options.indexOf(wQ)}`
-- `${FQ.options.indexOf(LQ)}`
-- `${String(FQ)}`
-- `The game you're trying to join is not available to play.\nIf you believe this is a bug, please report on discord.`
-- `${QQ}`
-- `./localConfigValues.ts.clientRelease`
-- `static/media/localConfigValues.ts.3f6ee800434514cb12b7.clientRelease`
-- `${FQ}`
-- `);UQ.k.discord().then((QQ=&gt;{null!==QQ&amp;&amp;QQ.signOut()}))},[vQ.d.CRAZY_GAMES]:()=&gt;{},[vQ.d.APPLE]:()=&gt;{lF(vQ.d.APPLE)},[vQ.`
-- `,[vQ.d.APPLE]:`
-- `,[vQ.d.MICROSOFT]:`
-- `,[vQ.d.GAME_CENTER]:`
-- `,[vQ.d.PLAY_GAMES]:`
-- `};let XF=null;const fF=new class{constructor(){this.currentUserContextIsSetPromise=void 0,this.onCurrentUserContextIsSet`
-- `,(()=&gt;{if(0===this.pQueue.sizeBy({priority:TF.SET})&amp;&amp;this.shouldPublishUpdate){var QQ;const FQ=null!==(QQ=this.userConte`
-- `,QQ.getRecentlyPlayedGames()),this.updateCurrentUserContext(QQ.type)},switchTo:QQ=&gt;{this.updateCurrentUserContext(QQ)}},`
-- `,QQ.message),this.updateCurrentUserContext(null),QQ})).then((QQ=&gt;(this.updateCurrentUserContext(this.currentUserContextT`
-- `===typeof QQ)throw new Error(`
-- `);return QQ}));if(QQ)return QQ;console.warn(`
-- `,LQ,`
-- `);const LQ=await async function(QQ,FQ,wQ,LQ,qQ){const oQ=QQ.canSignIn(FQ);if(!wQ||!oQ){const wQ=await QQ.getCurrentUser(`
-- `===typeof(null===FQ||void 0===FQ?void 0:FQ.code)&amp;&amp;(null===FQ||void 0===FQ?void 0:FQ.code.startsWith(`
-- `===FQ.code||`
-- `===FQ.code?(LQ=!1,wQ=FQ.code):wQ=(0,mF.x)(FQ.code.replace(`
-- `)):wQ=`
-- `,new yF(QQ,wQ,{forceSignOut:!0,showPopup:LQ})}),(()=&gt;new yF(QQ,`
-- `,{showPopup:FQ})));if(null===LQ)throw new yF(QQ,`
-- `,confirmText:(0,zQ.s)(qQ),confirmTooltip:`
-- `);let qQ=null;if((0,XQ.d)()){qQ=(await UQ.k.discordActivity()).getInstanceId()}const oQ=FQ.getMetricsCookies(),{anonymiz`
-- `:xQ,whamm:AQ,error:tQ,superRankInfo:eQ,ranksMayChange:MQ,ownedCosmeticPacks:GQ,personalWorldLobbyName:pQ,recentlyPlayedG`
-- `,QQ),{error:(0,AF.u)(QQ,`
-- `)})));if(tQ)throw new yF(vQ.d.DISCORD,tQ,{forceSignOut:LQ===RF.LINK,showPopup:!0});if((0,XQ.d)()){const FQ=await UQ.k.di`
-- `);const LQ=await FQ.getUserLocale();null!==LQ&amp;&amp;jQ.e.get().setCurrentLanguage(LQ)}return console.log(`
-- `),oQ[`
-- `]=xQ,new UF(vQ.d.DISCORD,{authProvider:vQ.f.DISCORD,accountInfo:DQ},kQ,mQ,uQ,oQ,AQ,HQ,!(0,XQ.d)(),eQ,null!==GQ&amp;&amp;void 0!=`
-- `);const[wQ,qQ]=await Promise.all([Fw(),LQ()]),oQ=await async function(QQ,FQ){if(!QQ)throw new yF(vQ.d.CRAZY_GAMES,`
-- `);return await Lw(vQ.d.CRAZY_GAMES,`
-- `,{crazyGamesToken:QQ},FQ)}(wQ,qQ),DQ=oQ.includes(vQ.d.ANONYMOUS),kQ=qQ.availableUserContextTypes.includes(vQ.d.CRAZY_GAM`
-- `),mQ=!0):DQ||kQ?(console.log(`
-- `),mQ=!0):(console.log(`
-- `),mQ=await QQ.doesUserWantToTieExistingAccount()),!mQ)throw Error(`
-- `);const uQ=VQ.f&amp;&amp;!DQ;return await async function(QQ,FQ,wQ,LQ){if(!QQ)throw new yF(vQ.d.CRAZY_GAMES,`
-- `);return await qw(vQ.d.CRAZY_GAMES,`
-- `,{crazyGamesToken:QQ,preferCrazyGamesName:wQ,onlyLink:LQ===RF.LINK},FQ,LQ)}(wQ,qQ,uQ,FQ)}case vQ.d.MSN:{const[QQ,qQ]=awa`
-- `,oQ,qQ)).includes(vQ.d.ANONYMOUS);return await qw(vQ.d.MSN,`
-- `,{...oQ,preferMsnName:VQ.f&amp;&amp;!DQ,onlyLink:FQ===RF.LINK},qQ,FQ)}default:throw new Error('Unknown user context type: ${QQ}'`
-- `,FQ.getRecentlyPlayedGames()),FQ))).catch((FQ=&gt;{throw this.userContexts.delete(QQ),new Error('Failed to create ${QQ} use`
-- `,QQ),null)))))&amp;&amp;void 0!==LQ?LQ:null)&amp;&amp;oQ.push(vQ.d.CRAZY_GAMES);const mQ=await UQ.k.discordActivity();if(null!==mQ)oQ.pu`
-- `,QQ)})).catch((QQ=&gt;{console.error(`
-- `,QQ.message),mQ.exit(`
-- `)}));else{(await UQ.k.discord()).hasCurrentUser()&amp;&amp;oQ.push(vQ.d.DISCORD)}const uQ=await UQ.k.msn();null!==(null!==(qQ=aw`
-- `,QQ)}))}catch(HQ){console.error('Failed to set initial user context to ${vQ}:',HQ)}if(0===oQ.length&amp;&amp;await VF().attemptA`
-- `,(()=&gt;{hF=!0}));function EF(){return hF}const nF=new Promise((QQ=&gt;{xQ.l.gM(`
-- `,(()=&gt;{QQ()}))}));async function gF(){var QQ;const FQ=NF.getMetricsCookies(),wQ=QQ=&gt;{const wQ=iQ.d.getItem(QQ);return(0,`
-- `)]},qQ={`
-- `:wQ(`
-- `:null!==(QQ=(0,VQ.e)())&amp;&amp;void 0!==QQ?QQ:(0,LQ.h)((0,DQ.d)(),(0,DQ.d)(),(0,DQ.d)()),`
-- `)};qQ[`
-- `]===FQ[`
-- `]&amp;&amp;(qQ[`
-- `]=(0,LQ.f)((0,NQ.l)(kQ.b))),(0,VQ.k)(qQ[`
-- `]),bF.b.markHomepageLoadEnd(),hF&amp;&amp;(await nF,hF=!1),xQ.l.unsubscribe(JF);const oQ=await mw('${KQ.clientSideServerUrls.ind`
-- `,QQ),new Error(`
-- `)})),{name:mQ,cosmetics:uQ,ranks:HQ,availableUserContextTypes:bQ,`
-- `:AQ,superRankInfo:tQ,ownedCosmeticPacks:eQ,personalWorldLobbyName:MQ,recentlyPlayedGames:GQ,countryCode:pQ,appTrafficCod`
-- `]=AQ,new UF(vQ.d.ANONYMOUS,null,mQ,uQ,HQ,qQ,null,bQ,!0,tQ,null!==eQ&amp;&amp;void 0!==eQ?eQ:[],null!==MQ&amp;&amp;void 0!==MQ?MQ:null,nu`
-- `;class yF extends Error{constructor(QQ,FQ){let wQ=arguments.length&gt;2&amp;&amp;void 0!==arguments[2]?arguments[2]:{};wQ.forceSign`
-- `,subtitle:FQ,confirmText:`
-- `:uQ,whamm:HQ,ranks:bQ,superRankInfo:xQ,ranksMayChange:AQ,ownedCosmeticPacks:tQ,personalWorldLobbyName:eQ,recentlyPlayedG`
-- `]=uQ,new UF(QQ,{authProvider:vQ.f[QQ],accountInfo:oQ},DQ,kQ,bQ,cQ,HQ,mQ,!0,xQ,null!==tQ&amp;&amp;void 0!==tQ?tQ:[],null!==eQ&amp;&amp;vo`
-- `);if(null===await QQ.getCurrentUser())try{await QQ.signInWithPopup()}catch(FQ){let QQ,wQ=!0;throw`
-- `===FQ.code?(wQ=!1,QQ=FQ.message):QQ=`
-- `,new yF(vQ.d.CRAZY_GAMES,QQ,{forceSignOut:!0,showPopup:wQ})}return await QQ.getCurrentUserToken()}async function ww(QQ){`
-- `);const wQ=await FQ.getSignedInUser();if(null!==wQ)return wQ;if(!QQ)throw new yF(vQ.d.MSN,`
-- `);try{return await FQ.signIn()}catch(qQ){var LQ;const QQ=`
-- `===(null===qQ||void 0===qQ?void 0:qQ.code);throw new yF(vQ.d.MSN,QQ?`
-- `);fF.setCurrentUserContext(vQ.d.ANONYMOUS,QQ,RF.LOGIN).catch((QQ=&gt;{console.error(`
-- `,QQ.message),xQ.l.GA(`
-
-## チャンク
-- 追加: 387
-- 追加: 388
-- 追加: 389
-- 追加: 390
-- 追加: 391
-- 追加: 392
-- 追加: procGenWorker
-- 追加: scrollDebug
-- 削除: 70
-- 削除: 71
-- 変更: 72
-- 変更: 73
-- 変更: 74
-- 変更: 75
-- 変更: 76
-- 変更: 77
-- 変更: 78
-- 変更: 79
-- 変更: 80
-- 変更: 81
-- 変更: 82
-- 変更: 83
-- 変更: 84
-- 変更: 85
-- 変更: 86
-- 変更: 87
-- 変更: 88
-- 変更: 89
-- 変更: 90
-- 変更: 91
-- 変更: 92
-- 変更: 93
-- 変更: 94
-- 変更: 95
-- 変更: 96
-- 変更: 97
-- 変更: 98
-- 変更: 99
-- 変更: 100
-- 変更: 101
-- 変更: 102
-- 変更: 103
-- 変更: 104
-- 変更: 105
-- 変更: 106
-- 変更: 107
-- 変更: 108
-- 変更: 109
-- 変更: 110
-- 変更: 111
-- 変更: 112
-- 変更: 113
-- 変更: 114
-- 変更: 115
-- 変更: 116
-- 変更: 117
-- 変更: 118
-- 変更: 119
-- 変更: 120
-- 変更: 121
-- 変更: 122
-- 変更: 123
-- 変更: 124
-- 変更: 125
-- 変更: 126
-- 変更: 127
-- 変更: 128
-- 変更: 129
-- 変更: 130
-- 変更: 131
-- 変更: 132
-- 変更: 133
-- 変更: 134
-- 変更: 135
-- 変更: 136
-- 変更: 137
-- 変更: 138
-- 変更: 139
-- 変更: 140
-- 変更: 141
-- 変更: 142
-- 変更: 143
-- 変更: 144
-- 変更: 145
-- 変更: 146
-- 変更: 147
-- 変更: 148
-- 変更: 149
-- 変更: 150
-- 変更: 151
-- 変更: 152
-- 変更: 153
-- 変更: 154
-- 変更: 155
-- 変更: 156
-- 変更: 157
-- 変更: 158
-- 変更: 159
-- 変更: 160
-- 変更: 161
-- 変更: 162
-- 変更: 163
-- 変更: 164
-- 変更: 165
-- 変更: 166
-- 変更: 167
-- 変更: 168
-- 変更: 169
-- 変更: 170
-- 変更: 171
-- 変更: 172
-- 変更: 173
-- 変更: 174
-- 変更: 175
-- 変更: 176
-- 変更: 177
-- 変更: 178
-- 変更: 179
-- 変更: 180
-- 変更: 181
-- 変更: 182
-- 変更: 183
-- 変更: 184
-- 変更: 185
-- 変更: 186
-- 変更: 187
-- 変更: 188
-- 変更: 189
-- 変更: 190
-- 変更: 191
-- 変更: 192
-- 変更: 193
-- 変更: 194
-- 変更: 195
-- 変更: 196
-- 変更: 197
-- 変更: 198
-- 変更: 199
-- 変更: 200
-- 変更: 201
-- 変更: 202
-- 変更: 203
-- 変更: 204
-- 変更: 205
-- 変更: 206
-- 変更: 207
-- 変更: 208
-- 変更: 209
-- 変更: 210
-- 変更: 211
-- 変更: 212
-- 変更: 213
-- 変更: 214
-- 変更: 215
-- 変更: 216
-- 変更: 217
-- 変更: 218
-- 変更: 219
-- 変更: 220
-- 変更: 221
-- 変更: 222
-- 変更: 223
-- 変更: 224
-- 変更: 225
-- 変更: 226
-- 変更: 227
-- 変更: 228
-- 変更: 229
-- 変更: 230
-- 変更: 231
-- 変更: 232
-- 変更: 233
-- 変更: 234
-- 変更: 235
-- 変更: 236
-- 変更: 237
-- 変更: 238
-- 変更: 239
-- 変更: 240
-- 変更: 241
-- 変更: 242
-- 変更: 243
-- 変更: 244
-- 変更: 245
-- 変更: 246
-- 変更: 247
-- 変更: 248
-- 変更: 249
-- 変更: 250
-- 変更: 251
-- 変更: 252
-- 変更: 253
-- 変更: 254
-- 変更: 255
-- 変更: 256
-- 変更: 257
-- 変更: 258
-- 変更: 259
-- 変更: 260
-- 変更: 261
-- 変更: 262
-- 変更: 263
-- 変更: 264
-- 変更: 265
-- 変更: 266
-- 変更: 267
-- 変更: 268
-- 変更: 269
-- 変更: 270
-- 変更: 271
-- 変更: 272
-- 変更: 273
-- 変更: 274
-- 変更: 275
-- 変更: 276
-- 変更: 277
-- 変更: 278
-- 変更: 279
-- 変更: 280
-- 変更: 281
-- 変更: 282
-- 変更: 283
-- 変更: 284
-- 変更: 285
-- 変更: 286
-- 変更: 287
-- 変更: 288
-- 変更: 289
-- 変更: 290
-- 変更: 291
-- 変更: 292
-- 変更: 293
-- 変更: 294
-- 変更: 295
-- 変更: 296
-- 変更: 297
-- 変更: 298
-- 変更: 299
-- 変更: 300
-- 変更: 301
-- 変更: 302
-- 変更: 303
-- 変更: 304
-- 変更: 305
-- 変更: 306
-- 変更: 307
-- 変更: 308
-- 変更: 309
-- 変更: 310
-- 変更: 311
-- 変更: 312
-- 変更: 313
-- 変更: 314
-- 変更: 315
-- 変更: 316
-- 変更: 317
-- 変更: 318
-- 変更: 319
-- 変更: 320
-- 変更: 321
-- 変更: 322
-- 変更: 323
-- 変更: 324
-- 変更: 325
-- 変更: 326
-- 変更: 327
-- 変更: 328
-- 変更: 329
-- 変更: 330
-- 変更: 331
-- 変更: 332
-- 変更: 333
-- 変更: 334
-- 変更: 335
-- 変更: 336
-- 変更: 337
-- 変更: 338
-- 変更: 339
-- 変更: 340
-- 変更: 341
-- 変更: 342
-- 変更: 343
-- 変更: 344
-- 変更: 345
-- 変更: 346
-- 変更: 347
-- 変更: 348
-- 変更: 349
-- 変更: 350
-- 変更: 351
-- 変更: 352
-- 変更: 353
-- 変更: 354
-- 変更: 355
-- 変更: 356
-- 変更: 357
-- 変更: 358
-- 変更: 359
-- 変更: 360
-- 変更: 361
-- 変更: 362
-- 変更: 363
-- 変更: 364
-- 変更: 365
-- 変更: 366
-- 変更: 367
-- 変更: 368
-- 変更: 369
-- 変更: 370
-- 変更: 371
-- 変更: 372
-- 変更: 373
-- 変更: 374
-- 変更: 375
-- 変更: 376
-- 変更: 377
-- 変更: 378
-- 変更: 379
-- 変更: 380
-- 変更: 381
-- 変更: 382
-- 変更: 383
-- 変更: 384
-- 変更: 385
-- 変更: 386
-- 変更: babylon-backend
-- 変更: blockFaceTable
-- 変更: blockIconDrawing
-- 変更: blockIconWorker
-- 変更: blockModelIcons
-- 変更: bloxd-wasm-anim
-- 変更: bloxd-wasm-webgl
-- 変更: bloxd-wasm-webgl1
-- 変更: bloxd-wasm-webgpu
-- 変更: clientGame-bedwars-bedwarsClient
-- 変更: clientGame-bridgeBattle-bridgeBattleClient
-- 変更: clientGame-buildAFactory2-buildAFactory2Client
-- 変更: clientGame-classic-classicClient
-- 変更: clientGame-clutch-clutchClient
-- 変更: clientGame-containmentBreach-containmentBreachClient
-- 変更: clientGame-cooking-cookingClient
-- 変更: clientGame-defusal-defusalClient
-- 変更: clientGame-frontline-frontlineClient
-- 変更: clientGame-goalRush-goalRushClient
-- 変更: clientGame-luckyBedwars-luckyBedwarsClient
-- 変更: clientGame-ninetyNineNights-ninetyNineNightsClient
-- 変更: clientGame-oneBlock-oneBlockClient
-- 変更: clientGame-plots-plotsClient
-- 変更: clientGame-pvpCiv-pvpCivClient
-- 変更: clientGame-skyIslands-skyIslandsClient
-- 変更: clientGame-skyblock-skyblockClient
-- 変更: clientGame-tsunami-tsunamiClient
-- 変更: clientGamePlugins
-- 変更: controller
-- 変更: debugDeviceHeader
-- 変更: diagSink
-- 変更: errorLogging
-- 変更: fa-renderer
-- 変更: frameDebug
-- 変更: icons-brands
-- 変更: icons-duotone
-- 変更: icons-regular
-- 変更: icons-solid
-- 変更: itemSprites
-- 変更: meshWorkerLoader
-- 変更: modelCatalogue
-- 変更: modelPool
-- 変更: modelWorkerLoader
-- 変更: packAssets
-- 変更: packTerrain
-- 変更: playGameSources
-- 変更: renderDebug
-- 変更: renderLite
-- 変更: renderProbe
-- 変更: replayHookSkyblock
-- 変更: textureNameTable
-- 変更: texturePackFeed
-- 変更: texturePackStorage
-- 変更: wasmClientGame
-- 変更: wasmClientJoin
-- 変更: wasmClientLoad
-- 変更: wasmClientPreviews
-- 変更: wasmClientReplayViewer
-- 変更: wasmClientTextIcons
-- 変更: wasmMatchmaking
-- 変更: wasmPlay
-- 変更: wasmRecorder
-- 変更: wasmReplay
-- 変更: wasmReplayVideoExport
-- 変更: wasmZstdDecoder
-- 変更: webGpuLossDebug
-- 変更: worldgenWorker
-- 変更: worldgenWorkerLoader
-
-注: 文字列は main.js のみ比較。チャンク内の変化は、変更されたチャンクを `run_a_fetch_chunks.js` で取り直して調べる。</pre></details></details></article>
 <details class="trace"><summary><span>🔍 サーバーまわりの痕跡(自動チェック)</summary>
-<div class="en"><p class="muted">公開されているファイルを、更新のたびに観察した記録です。サーバーの中身は見えません。確認時刻: 2026/12/1 05:01</p>
+<div class="en"><p class="muted">公開されているファイルを、更新のたびに観察した記録です。サーバーの中身は見えません。確認時刻: 2026/12/1 05:31</p>
 <dl><dt>オリジンの Server 表示</dt><dd>nginx/1.24.0 (Ubuntu)(存在しないファイルの 404 ページより)</dd>
 <dt>ソースマップ</dt><dd>配信なし(すべて 404)</dd>
 <dt>ワーカー</dt><dd>なし</dd>
 <dt>ゲーム本体のチャンク</dt><dd>見つからず 番(全 ? 個)</dd></dl>
-<p class="muted">最近の変化:</p><ul><li>2026/12/1 00:59 ビルド: rsoc6a → u1vbvt</li><li>2026/11/29 13:31 ビルド: 75ii39 → rsoc6a</li><li>2026/11/29 04:01 ビルド: 2ftl9 → 75ii39</li><li>2026/11/29 02:01 ビルド: welxxc → 2ftl9</li><li>2026/11/28 21:31 ビルド: yteou → welxxc</li><li>2026/11/28 14:01 ビルド: fl4vv → yteou</li><li>2026/11/28 08:31 ビルド: 4udp6d → fl4vv</li><li>2026/11/28 07:31 ビルド: 1yqdn → 4udp6d</li></ul></div></details>
+<p class="muted">最近の変化:</p><ul><li>2026/12/1 05:31 ビルド: u1vbvt → qj933q</li><li>2026/12/1 00:59 ビルド: rsoc6a → u1vbvt</li><li>2026/11/29 13:31 ビルド: 75ii39 → rsoc6a</li><li>2026/11/29 04:01 ビルド: 2ftl9 → 75ii39</li><li>2026/11/29 02:01 ビルド: welxxc → 2ftl9</li><li>2026/11/28 21:31 ビルド: yteou → welxxc</li><li>2026/11/28 14:01 ビルド: fl4vv → yteou</li><li>2026/11/28 08:31 ビルド: 4udp6d → fl4vv</li></ul></div></details>
 <details class="trace"><summary><span>📐 ゲームの数値の変化(自動チェック)</span></summary>
 <div class="en"><p class="muted">武器・弓・防具の数値(ダメージ、射程、ノックバック、防御など)と、鉱石の出方を、ビルドが変わるたびに前回と比べた記録です。文言の変化とは別に、バランス調整を見つけます。記録は 890cfc から始まり、いま 209 個のアイテムの数値を見ています。</p>
 <p class="muted">記録を始めてから、数値が変わったことはまだありません。</p></div></details>
 <details class="trace"><summary><span>🔢 ブロック・アイテムの番号(ID)の変化</span></summary>
-<div class="en"><p class="muted">ブロックとアイテムには、ゲームの中で番号(ID)が付いています。新しい物が間に入ると、後ろの物の番号がずれます。ワールドコードや保存データで番号を直接使っている人は、ここを見てください。元データは、第三者が公開している一覧(imu31465/Bloxd-Entries-Data)で、ゲームのコードを実行して取り出したものです。いま 10114 件(相手のビルド u1vbvt、こちらの確認と同じビルド)。</p>
-<p class="muted">2026/12/1 00:59(rsoc6a → u1vbvt、10114 → 10114 件)</p><ul></ul><p class="muted">2026/11/29 13:31(75ii39 → rsoc6a、10114 → 10114 件)</p><ul></ul><p class="muted">2026/11/29 04:01(2ftl9 → 75ii39、10114 → 10114 件)</p><ul></ul><p class="muted">2026/11/29 02:01(welxxc → 2ftl9、10114 → 10114 件)</p><ul></ul><p class="muted">2026/11/28 21:31(yteou → welxxc、10114 → 10114 件)</p><ul></ul><p class="muted">2026/11/28 14:01(fl4vv → yteou、10114 → 10114 件)</p><ul></ul><p class="muted">2026/11/28 08:31(4udp6d → fl4vv、10114 → 10114 件)</p><ul></ul><p class="muted">2026/11/28 07:31(1yqdn → 4udp6d、10114 → 10114 件)</p><ul></ul></div></details>
+<div class="en"><p class="muted">ブロックとアイテムには、ゲームの中で番号(ID)が付いています。新しい物が間に入ると、後ろの物の番号がずれます。ワールドコードや保存データで番号を直接使っている人は、ここを見てください。元データは、第三者が公開している一覧(imu31465/Bloxd-Entries-Data)で、ゲームのコードを実行して取り出したものです。いま 10114 件(相手のビルド qj933q、こちらの確認と同じビルド)。</p>
+<p class="muted">2026/12/1 05:31(u1vbvt → qj933q、10114 → 10114 件)</p><ul></ul><p class="muted">2026/12/1 00:59(rsoc6a → u1vbvt、10114 → 10114 件)</p><ul></ul><p class="muted">2026/11/29 13:31(75ii39 → rsoc6a、10114 → 10114 件)</p><ul></ul><p class="muted">2026/11/29 04:01(2ftl9 → 75ii39、10114 → 10114 件)</p><ul></ul><p class="muted">2026/11/29 02:01(welxxc → 2ftl9、10114 → 10114 件)</p><ul></ul><p class="muted">2026/11/28 21:31(yteou → welxxc、10114 → 10114 件)</p><ul></ul><p class="muted">2026/11/28 14:01(fl4vv → yteou、10114 → 10114 件)</p><ul></ul><p class="muted">2026/11/28 08:31(4udp6d → fl4vv、10114 → 10114 件)</p><ul></ul></div></details>
 <h2>🕒 確認の履歴</h2>
-<div class="tablewrap"><table><tr><td>2026/12/1 00:59</td><td><span class="tag chg">更新</span></td><td>文字列 +6656/-4151</td></tr>
+<div class="tablewrap"><table><tr><td>2026/12/1 05:30</td><td><span class="tag chg">更新</span></td><td>文字列 +4485/-4226</td></tr>
+<tr><td>2026/12/1 00:59</td><td><span class="tag chg">更新</span></td><td>文字列 +6656/-4151</td></tr>
 <tr><td>2026/11/30 09:00</td><td><span class="tag ok">変更なし</span></td><td>rsoc6a</td></tr>
 <tr><td>2026/11/29 13:30</td><td><span class="tag chg">更新</span></td><td>文字列 +5287/-7406</td></tr>
 <tr><td>2026/11/29 09:00</td><td><span class="tag ok">変更なし</span></td><td>75ii39</td></tr>
@@ -22526,8 +22817,7 @@ pre{white-space:pre-wrap;word-break:break-word;font:12px/1.55 ui-monospace,Conso
 <tr><td>2026/10/31 09:00</td><td><span class="tag ok">変更なし</span></td><td>tcwczu</td></tr>
 <tr><td>2026/10/31 01:30</td><td><span class="tag chg">更新</span></td><td>文字列 +3495/-3482</td></tr>
 <tr><td>2026/10/30 09:00</td><td><span class="tag ok">変更なし</span></td><td>58e8zk</td></tr>
-<tr><td>2026/10/30 01:30</td><td><span class="tag chg">更新</span></td><td>文字列 +4955/-5428</td></tr>
-<tr><td>2026/10/30 01:00</td><td><span class="tag chg">更新</span></td><td>文字列 +8490/-6107</td></tr></table></div>
+<tr><td>2026/10/30 01:30</td><td><span class="tag chg">更新</span></td><td>文字列 +4955/-5428</td></tr></table></div>
 <footer class="muted">確認は30分おきに自動で行われ、上の「最後に確認した時刻」に出ます。履歴の表には、変化があった回と、1日1回の「変更なし」だけを残します。ゲーム内の説明は、ゲームのプログラムに入っている文言や画像の名前などから読み取ったもので、実際に遊んで確かめたものではありません。「確かさ」の欄に、どこまで確かかを書いています。</footer>
 </main>
 <script>
