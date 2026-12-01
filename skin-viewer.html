@@ -121,6 +121,7 @@ label.chk{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--sub
             <p class="hint" data-i="heldHint" style="margin:0 0 8px">右手/左手を切替えてアイテムを持たせ、スライダーで回転・位置・大きさを自由に調整(左手は鏡像配置)。値は手ごとに保存されます。</p>
             <div class="row" id="handSel" style="margin-bottom:8px"></div>
             <div class="row" id="handItems"></div>
+            <div id="enchHand" style="margin-top:8px"><p class="hint" style="margin:0 0 6px"><b data-en-label="head"></b></p><div class="row"><label style="display:inline-flex;gap:5px;align-items:center;font-size:12px"><span data-en-label="R"></span><select data-ench="R"></select></label><label style="display:inline-flex;gap:5px;align-items:center;font-size:12px"><span data-en-label="L"></span><select data-ench="L"></select></label></div></div>
             <div class="row" style="margin-top:8px;gap:6px;align-items:center">
               <input id="itemName" type="text" placeholder="アイテム名で指定(英語: AK-47, TNT, torch …)" data-ia="placeholder:itemPh" style="flex:1;min-width:0;padding:7px 10px;border:1px solid var(--line,#3a3f5c);border-radius:8px;background:#1a1e33;color:#e8eaf6;font-size:13px">
               <button id="itemAdd" data-i="add" style="padding:7px 14px;border-radius:8px">追加</button>
@@ -169,6 +170,7 @@ label.chk{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--sub
             <div class="row" id="armourMats"></div>
             <div class="row" id="armourSlots" style="margin-top:8px"></div>
             <div class="row" style="margin-top:8px"><button id="armourAll" class="primary" data-i="armourAll">フル装備</button><button id="armourNone" data-i="armourNone">すべて外す</button></div>
+            <div id="enchArmour" style="margin-top:10px"><p class="hint" style="margin:0 0 6px"><b data-en-label="head"></b></p><div class="row"><label style="display:inline-flex;gap:5px;align-items:center;font-size:12px"><span data-en-label="all"></span><select data-ench="all"></select></label><label style="display:inline-flex;gap:5px;align-items:center;font-size:12px"><span data-en-label="Helmet"></span><select data-ench="Helmet"></select></label><label style="display:inline-flex;gap:5px;align-items:center;font-size:12px"><span data-en-label="Chestplate"></span><select data-ench="Chestplate"></select></label><label style="display:inline-flex;gap:5px;align-items:center;font-size:12px"><span data-en-label="Gauntlets"></span><select data-ench="Gauntlets"></select></label><label style="display:inline-flex;gap:5px;align-items:center;font-size:12px"><span data-en-label="Leggings"></span><select data-ench="Leggings"></select></label><label style="display:inline-flex;gap:5px;align-items:center;font-size:12px"><span data-en-label="Boots"></span><select data-ench="Boots"></select></label></div></div>
             <p class="hint" data-i="manualHint" style="margin:12px 0 6px"><b>手動反映(JSON)</b>:ゲーム内 F12 → Network の <code>get-player-profile</code> のJSONを貼り付けて反映することもできます。</p>
             <textarea id="cosPaste" rows="3" placeholder='{"skin":"skin_0_5","head":"head_2_0","eyebrows":"eyebrows_2_0","eyes":"eyes_0_2","body":"body_6_5","legs":"legs_0_2","shoes":"shoes_0_0"}'></textarea>
             <div class="row" style="margin-top:6px"><button id="cosApply" class="primary" data-i="cosApply">反映</button><button id="cosBob" data-i="cosBob">bobに戻す</button></div>
@@ -183,6 +185,16 @@ label.chk{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--sub
             <div class="row">
               <button id="btnPNG" class="primary" data-i="btnPNG">透過PNGで保存</button>
               <button id="btnSkin" data-i="btnSkin">64x64風スキン画像を保存</button>
+            </div>
+            <div id="animUI" style="margin-top:12px;border-top:1px solid var(--line,#3a3f5c);padding-top:10px">
+              <p class="hint" style="margin:0 0 6px"><b data-an="head">🎬 アニメーション保存</b></p>
+              <div class="row" style="align-items:center;gap:8px;font-size:12px">
+                <label><span data-an="format">形式</span> <select id="animFmt"><option value="mp4">MP4</option><option value="webm">WebM</option><option value="gif">GIF</option></select></label>
+                <label><span data-an="length">長さ</span> <select id="animSec"><option value="2">2 s</option><option value="4" selected>4 s</option><option value="6">6 s</option><option value="10">10 s</option></select></label>
+                <button id="btnAnim" class="primary" data-an="save">保存する</button>
+              </div>
+              <p class="hint" data-an="hint" style="margin-top:6px">ペット・オーラ・尻尾・エンチャント・モブの歩きが動いたまま入ります。背景は「見た目」タブの「PNG保存にも背景を入れる」に合わせます(MP4 は透過できないので、いつも背景が入ります)。</p>
+              <div class="msg" id="animMsg"></div>
             </div>
             <p class="hint" data-i="outHint" style="margin-top:8px">スキン画像は現在のプリセットの各部品セルを1枚に並べたものです。</p>
           </section>
@@ -387,11 +399,67 @@ function viewProj(){
 
 /* ---------- シェーダ ---------- */
 const VS=`attribute vec3 aPos;attribute vec3 aNorm;attribute vec2 aUV;
-uniform mat4 uMVP;uniform mat4 uM;varying vec2 vUV;varying vec3 vN;
-void main(){gl_Position=uMVP*vec4(aPos,1.0);vUV=aUV;vN=mat3(uM[0].xyz,uM[1].xyz,uM[2].xyz)*aNorm;}`;
-const FS=`precision mediump float;varying vec2 vUV;varying vec3 vN;
+uniform mat4 uMVP;uniform mat4 uM;uniform float uLocalK;uniform float uItemLocal;varying vec2 vUV;varying vec3 vN;varying vec3 vL;
+void main(){gl_Position=uMVP*vec4(aPos,1.0);vUV=aUV;vN=mat3(uM[0].xyz,uM[1].xyz,uM[2].xyz)*aNorm;
+/* 光の筋の座標: 防具は体の上の位置(ブロック)、持ち物はアイテム自身の座標。公式と同じく y 軸まわりに裏返す */
+vec3 q=(uItemLocal>0.5?aPos:(uM*vec4(aPos,1.0)).xyz)*uLocalK;vL=vec3(-q.x,q.y,-q.z);}`;
+const FS=`
+#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
+precision mediump float;
+#endif
+varying vec2 vUV;varying vec3 vN;
 uniform sampler2D uTex;uniform vec2 uCell;uniform float uCM;uniform vec3 uCol;uniform float uA;
 uniform float uMode;uniform float uArmIdx;uniform vec2 uItemCell;uniform vec2 uItemAtlas;uniform vec2 uCellWH;
+/* ---------- エンチャントの光: 公式クライアント(EnchantmentMaterialPlugin)の式 ---------- */
+uniform vec3 uEnch;uniform float uTick;varying vec3 vL;
+const float PHI=1.6180339887;
+float simplex3(vec3 source){
+  vec3 P=source;if(P.x==0.0&&P.y==0.0&&P.z==0.0)P.x=0.00001;
+  P*=0.70710678118654752;
+  vec3 Pi=floor(P+dot(P,vec3(1.0/3.0)));vec3 x0=P-Pi+dot(Pi,vec3(1.0/6.0));
+  vec3 g=step(x0.yzx,x0.xyz),notG=1.0-g,Pi_1=min(g.xyz,notG.zxy),Pi_2=max(g.xyz,notG.zxy);
+  vec3 x1=x0-Pi_1+1.0/6.0,x2=x0-Pi_2+1.0/3.0,x3=x0-0.5;
+  vec4 vx=vec4(x0.x,x1.x,x2.x,x3.x),vy=vec4(x0.y,x1.y,x2.y,x3.y),vz=vec4(x0.z,x1.z,x2.z,x3.z);
+  Pi=Pi.xyz-floor(Pi.xyz*(1.0/69.0))*69.0;
+  vec3 inc=step(Pi,vec3(69.0-1.5))*(Pi+1.0);
+  vec4 Pt=vec4(Pi.xy,inc.xy)+vec2(50.0,161.0).xyxy;Pt*=Pt;
+  vec4 V12=mix(Pt.xyxy,Pt.zwzw,vec4(Pi_1.xy,Pi_2.xy));
+  Pt=vec4(Pt.x,V12.xz,Pt.z)*vec4(Pt.y,V12.yw,Pt.w);
+  vec3 big=vec3(635.298681,682.357502,668.926525),zinc=vec3(48.500388,65.294118,63.934599);
+  vec3 lo=1.0/(big+Pi.zzz*zinc),hi=1.0/(big+inc.zzz*zinc);
+  Pi_1=(Pi_1.z<0.5)?lo:hi;Pi_2=(Pi_2.z<0.5)?lo:hi;
+  vec4 h0=fract(Pt*vec4(lo.x,Pi_1.x,Pi_2.x,hi.x))-0.49999;
+  vec4 h1=fract(Pt*vec4(lo.y,Pi_1.y,Pi_2.y,hi.y))-0.49999;
+  vec4 h2=fract(Pt*vec4(lo.z,Pi_1.z,Pi_2.z,hi.z))-0.49999;
+  vec4 gr=inversesqrt(h0*h0+h1*h1+h2*h2)*(h0*vx+h1*vy+h2*vz);
+  vec4 k=max(0.5-(vx*vx+vy*vy+vz*vz),vec4(0.0));k=k*k*k;
+  return dot(k,gr)*37.837227241611314;
+}
+float pcurve(float x,float a,float b){float k=pow(a+b,a+b)/(pow(a,a)*pow(b,b));return k*pow(x,a)*pow(1.0-x,b);}
+float addLine(vec3 p,float t,float tilt){
+  float plane=t*PHI+p.y*2.25;
+  float hit=dot(p*vec3(tilt,1.0,tilt),normalize(vec3(sin(plane)*0.5,1.0,cos(plane)*0.5)));
+  float saw=mod(hit-fract(t),1.0);
+  float n=(simplex3(p*4.0-vec3(0.0,t*PHI*PHI,0.0))+1.0)/2.0;
+  saw=clamp(saw+n*0.2,0.0,1.0);
+  return pcurve(max(saw/0.35-1.0/0.35+1.0,0.0),2.0,1.0);
+}
+vec3 rgb2hsvE(vec3 c){vec4 K=vec4(0.0,-1.0/3.0,2.0/3.0,-1.0);
+  vec4 p=mix(vec4(c.bg,K.wz),vec4(c.gb,K.xy),step(c.b,c.g)),q=mix(vec4(p.xyw,c.r),vec4(c.r,p.yzx),step(p.x,c.r));
+  float d=q.x-min(q.w,q.y);return vec3(abs(q.z+(q.w-q.y)/(6.0*d+1e-10)),d/(q.x+1e-10),q.x);}
+vec3 hsv2rgbE(vec3 c){vec4 K=vec4(1.0,2.0/3.0,1.0/3.0,3.0);vec3 p=abs(fract(c.xxx+K.xyz)*6.0-K.www);
+  return c.z*mix(K.xxx,clamp(p-K.xxx,0.0,1.0),c.y);}
+vec3 enchant(vec3 colour,vec3 base){
+  float m=addLine(vL,uTick,1.1)*0.77+addLine(vL/PHI,uTick/PHI,2.4)*0.42;
+  float addX=0.15,addY=-log2(addX);
+  m=1.0/(log2(0.75*4.0+addX)+addY)*(log2(m+addX)+addY);
+  vec3 hsv=rgb2hsvE(uEnch),d=hsv-rgb2hsvE(base);
+  float diff=length(d);
+  if(diff<0.18){hsv.x+=sign(d.x)*(0.18-diff);hsv.x=mod(hsv.x,1.0);}
+  return mix(colour,hsv2rgbE(hsv),m);
+}
 void main(){
   vec4 c;
   if(uMode<0.5)c=texture2D(uTex,(uCell+vUV)/32.0);
@@ -406,7 +474,9 @@ void main(){
   vec3 N=normalize(vN);
   float d=max(dot(N,normalize(vec3(-0.25,0.8,0.75))),0.0);
   float b=0.98+0.04*d;   /* ほぼフルブライト:ゲームと同じ鮮やかさ(旧0.72+0.42*dは全体的にくすんだ) */
-  gl_FragColor=vec4(c.rgb*b,c.a*uA);
+  vec3 o=c.rgb*b;
+  if(uEnch.r+uEnch.g+uEnch.b>0.0)o=enchant(o,c.rgb);
+  gl_FragColor=vec4(o,c.a*uA);
 }`;
 function sh(t,ty){const s=gl.createShader(ty);gl.shaderSource(s,t);gl.compileShader(s);return s;}
 const prog=gl.createProgram();gl.attachShader(prog,sh(VS,gl.VERTEX_SHADER));gl.attachShader(prog,sh(FS,gl.FRAGMENT_SHADER));gl.linkProgram(prog);gl.useProgram(prog);
@@ -501,6 +571,21 @@ function drawMesh(i,mat,cell,col,alpha){
   gl.uniform1f(loc.uCM,col?1:0);if(col)gl.uniform3f(loc.uCol,col[0],col[1],col[2]);
   gl.uniform1f(loc.uA,alpha===undefined?1:alpha);
   gl.drawElements(gl.TRIANGLES,b.n,gl.UNSIGNED_SHORT,0);
+}
+/* エンチャント: 色と速さは公式の表(Tier 1〜5) */
+const ENCH_COL=[null,[240,240,240],[0,255,0],[0,130,255],[200,80,255],[255,200,0]];
+const ENCH_PHI=1.27201964951;
+const ench={Helmet:0,Chestplate:0,Gauntlets:0,Leggings:0,Boots:0,R:0,L:0};
+const eLoc={col:gl.getUniformLocation(prog,'uEnch'),tick:gl.getUniformLocation(prog,'uTick'),
+  k:gl.getUniformLocation(prog,'uLocalK'),item:gl.getUniformLocation(prog,'uItemLocal')};
+/* 動きの時計。保存のときは window.__clock に時刻(秒)を入れて、コマごとに描く */
+const nowSec=()=>window.__clock!=null?window.__clock:performance.now()/1000;
+function setEnch(tier,isItem,k){
+  if(!tier){gl.uniform3f(eLoc.col,0,0,0);return;}
+  const c=ENCH_COL[tier],ms=((nowSec()*1000+16000)%32000)-16000;
+  gl.uniform3f(eLoc.col,c[0]/255,c[1]/255,c[2]/255);
+  gl.uniform1f(eLoc.tick,ms*Math.pow(ENCH_PHI,tier-1)*(isItem?0.9:1.2)/1000);
+  gl.uniform1f(eLoc.item,isItem?1:0);gl.uniform1f(eLoc.k,k);
 }
 /* 防具メッシュ: 公式アトラスの実テクスチャ(素材バリアントidxで選択) */
 function drawArmMesh(i,mat,matIdx){
@@ -907,7 +992,7 @@ function render(){
         let aw=parentWorld(p.dest);
         const ch=p.chainPath&&ATTACH[cid].chain;
         if(ch){
-          const tt=performance.now()/1000;
+          const tt=nowSec();
           /* 祖先パス(chainPath)のみを合成。分岐チェーン(pentaTail)では2本目以降が
              兄尾のセグメントを通らないようにするため、DFS順の前置は使わない */
           for(const j of p.chainPath){
@@ -932,7 +1017,7 @@ function render(){
       if(!armourOn[part])continue;
       for(const n of ARMOUR_PARTS[part]){
         const mi=IDX[n];
-        if(mi!==undefined) drawArmMesh(mi,parentWorld(MESH_NODE[mi]),aIdx);
+        if(mi!==undefined){setEnch(ench[part],false,1/S);drawArmMesh(mi,parentWorld(MESH_NODE[mi]),aIdx);setEnch(0);}
       }
     }
   }
@@ -947,6 +1032,15 @@ function mobArmNode(h){
   if(!curMob)return null;
   const nd=MOBS[curMob].nodes;
   return (h==='R'?(nd.ArmRightMesh?'ArmRightMesh':null):(nd.ArmLeftMesh?'ArmLeftMesh':null));
+}
+const itemExtents={};
+function itemExtent(name){
+  if(itemExtents[name])return itemExtents[name];
+  const b=itemBufs[name];if(!b)return 1;
+  const p=MODEL_DATA.ITEMS[name]?MODEL_DATA.ITEMS[name].pos:b.src;
+  if(!p)return 16;
+  let e=0;for(let a=0;a<3;a++){let lo=1e9,hi=-1e9;for(let i=a;i<p.length;i+=3){lo=Math.min(lo,p[i]);hi=Math.max(hi,p[i]);}e=Math.max(e,hi-lo);}
+  return itemExtents[name]=e||1;
 }
 function drawHeldItems(){
   for(const h of ['R','L']){
@@ -970,7 +1064,7 @@ function drawHeldItems(){
     const arm=mArm?mobParentWorld(mArm):parentWorld(h==='R'?'RightArm':'LeftArm');
     const m=M4Mul(arm,M4Mul(M4T(sgn*A.pos[0]*S,A.pos[1]*S,A.pos[2]*S),
       M4Mul(M4YPR(A.rot[0],sgn*A.rot[1],sgn*A.rot[2]),M4Scale3(sgn*scl*S,sclY*S,scl*S))));
-    drawItem(it,m);
+    setEnch(ench[h],true,0.7/itemExtent(it));drawItem(it,m);setEnch(0);
   }
 }
 /* ---------- 手持ち調整の状態(既定値=公式レンダ準拠/スライダーで変更可) ---------- */
@@ -1059,12 +1153,13 @@ const renderCharacter=render;
 render=function(){
   renderCharacter();
   if(curMob||!curCos||curCos.npc||curCos.npcAt||!atlasImg.complete)return;
-  const now=performance.now()/1000;
+  const now=nowSec();
   if(curCos.pet)drawPet(curCos.pet,now);
   if(curCos.aura==='aura_snowfall')drawSnow(now);
 };
-function frame(){
-  lerpPose();
+window.__stepMob=()=>stepMob();
+function stepMob(){
+  const t=nowSec();
   /* モブ: 描画ポーズ = ユーザーポーズ(poseM→tgtM lerp) + アイドル/歩行オフセット(度) */
   if(curMob){
     const nd=MOBS[curMob].nodes;
@@ -1081,6 +1176,10 @@ function frame(){
       curM[n][0]=pm2[0]+a[0];curM[n][1]=pm2[1]+a[1];curM[n][2]=pm2[2]+a[2];
     }
   }
+}
+function frame(){
+  lerpPose();
+  stepMob();
   if(!window.__thumbBusy)render();requestAnimationFrame(frame);
 }
 frame();
@@ -1268,7 +1367,7 @@ syncItemButtons();
     const mk=(arr,n)=>{const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(arr),gl.STATIC_DRAW);return b;};
     const ib=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);
     gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(geo.idx),gl.STATIC_DRAW);
-    itemBufs[name]={pos:mk(geo.pos,3),nrm:mk(geo.nrm,3),uv:mk(geo.uv,2),ib,n:geo.idx.length,icon:1};
+    itemBufs[name]={pos:mk(geo.pos,3),nrm:mk(geo.nrm,3),uv:mk(geo.uv,2),ib,n:geo.idx.length,icon:1,src:geo.pos};
     return true;
   }
 
@@ -2109,6 +2208,158 @@ apply();relabel();
 const lb=el('langBtn');if(lb)lb.addEventListener('click',()=>setTimeout(relabel,50));
 })();
 </script>
+<script>
+/* ================= エンチャントの選択 ================= */
+(function(){
+const LABEL={head:['✨ エンチャント','✨ Enchantment'],all:['まとめて','All armour'],Helmet:['ヘルメット','Helmet'],Chestplate:['チェスト','Chestplate'],
+  Gauntlets:['ガントレット','Gauntlets'],Leggings:['レギンス','Leggings'],Boots:['ブーツ','Boots'],R:['右手','Right hand'],L:['左手','Left hand']};
+const TIER=[['なし','None'],['Tier 1(白)','Tier 1 (white)'],['Tier 2(緑)','Tier 2 (green)'],['Tier 3(青)','Tier 3 (blue)'],['Tier 4(紫)','Tier 4 (purple)'],['Tier 5(金)','Tier 5 (gold)']];
+const sels=[...document.querySelectorAll('select[data-ench]')];
+for(const e of document.querySelectorAll('[data-en-label]'))T(e,...LABEL[e.dataset.enLabel]);
+for(const sel of sels){
+  TIER.forEach((n,i)=>{const o=document.createElement('option');o.value=i;T(o,...n);sel.appendChild(o);});
+  sel.onchange=()=>{
+    const k=sel.dataset.ench,v=+sel.value;
+    if(k==='all'){for(const x of sels)if(!['all','R','L'].includes(x.dataset.ench)){x.value=v;ench[x.dataset.ench]=v;}}
+    else ench[k]=v;
+  };
+}
+window.__ench=ench;
+})();
+</script>
+<script>
+/* ================= アニメーション保存 ================= */
+(function(){
+const el=id=>document.getElementById(id),cv=el('cv'),btn=el('btnAnim'),msg=el('animMsg'),fmt=el('animFmt'),sec=el('animSec');
+const isEn=()=>typeof LANG!=='undefined'&&LANG==='en';
+const say=(ja,en)=>{msg.textContent=isEn()?en:ja;};
+const MIME={mp4:['video/mp4;codecs=avc1.640028','video/mp4;codecs=avc1','video/mp4'],webm:['video/webm;codecs=vp8','video/webm']};
+const mimeOf=f=>window.MediaRecorder&&MIME[f].find(m=>MediaRecorder.isTypeSupported(m));
+for(const o of [...fmt.options])if(o.value!=='gif'&&!mimeOf(o.value))o.remove();
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+function download(blob,name){
+  const url=URL.createObjectURL(blob),a=document.createElement('a');a.download=name;a.href=url;
+  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+}
+/* 1 コマ: 時刻を決めて描き、ネームタグ(と、選んでいれば背景)を重ねる */
+function shot(t,needBg){
+  window.__clock=t;window.__stepMob();window.__VD.render();
+  let c=window.__withTag(cv);
+  if(needBg&&!el('bgPng').checked)c=window.__withBg(c);
+  return c;
+}
+async function video(kind,seconds,t0){
+  const FPS=30,N=Math.round(seconds*FPS),k=Math.min(1,1920/cv.width);
+  const rec=document.createElement('canvas');rec.width=Math.round(cv.width*k/2)*2;rec.height=Math.round(cv.height*k/2)*2;
+  const g=rec.getContext('2d'),type=mimeOf(kind),chunks=[];
+  const put=i=>{const c=shot(t0+i/FPS,kind==='mp4');g.clearRect(0,0,rec.width,rec.height);g.drawImage(c,0,0,rec.width,rec.height);};
+  put(0);
+  const stream=rec.captureStream(0),track=stream.getVideoTracks()[0];
+  const mr=new MediaRecorder(stream,{mimeType:type,videoBitsPerSecond:12e6});
+  mr.ondataavailable=e=>{if(e.data.size)chunks.push(e.data);};
+  const done=new Promise((ok,ng)=>{mr.onstop=ok;mr.onerror=e=>ng(e.error||new Error('record'));});
+  mr.start();
+  const start=performance.now();
+  for(let i=0;i<N;i++){
+    put(i);track.requestFrame();
+    if(i%10===0)say('録画中… '+Math.round(i/N*100)+'%','Recording… '+Math.round(i/N*100)+'%');
+    await sleep(Math.max(0,start+(i+1)*1000/FPS-performance.now()));
+  }
+  mr.stop();await done;track.stop();
+  return new Blob(chunks,{type:type.split(';')[0]});
+}
+/* ---- GIF(256色, ループ) ---- */
+function medianCut(px,max){
+  let boxes=[px];
+  const range=b=>{let best=0,ch=0;for(let c=0;c<3;c++){let lo=255,hi=0;for(const p of b){const v=p>>(16-8*c)&255;if(v<lo)lo=v;if(v>hi)hi=v;}if(hi-lo>best){best=hi-lo;ch=c;}}return[best,ch];};
+  const info=[range(px)];
+  while(boxes.length<max){
+    let n=-1,score=0;
+    boxes.forEach((b,i)=>{const v=info[i][0]*Math.sqrt(b.length);if(b.length>1&&v>score){score=v;n=i;}});
+    if(n<0)break;
+    const sh=16-8*info[n][1],b=boxes[n].sort((x,y)=>(x>>sh&255)-(y>>sh&255)),m=b.length>>1,l=b.slice(0,m),r=b.slice(m);
+    boxes.splice(n,1,l,r);info.splice(n,1,range(l),range(r));
+  }
+  return boxes.map(b=>{let r=0,g=0,bl=0;for(const p of b){r+=p>>16;g+=p>>8&255;bl+=p&255;}return[r/b.length|0,g/b.length|0,bl/b.length|0];});
+}
+function lzw(idx,out){
+  out.push(8);
+  const bytes=[];let cur=0,bits=0,size=9,next=258,dict=new Map();
+  const emit=code=>{cur|=code<<bits;bits+=size;while(bits>=8){bytes.push(cur&255);cur>>=8;bits-=8;}};
+  emit(256);
+  let prefix=idx[0];
+  for(let i=1;i<idx.length;i++){
+    const c=idx[i],key=prefix<<8|c,hit=dict.get(key);
+    if(hit!==undefined){prefix=hit;continue;}
+    emit(prefix);
+    if(next<4096){dict.set(key,next++);if(next>(1<<size)&&size<12)size++;}
+    else{emit(256);dict=new Map();size=9;next=258;}
+    prefix=c;
+  }
+  emit(prefix);emit(257);if(bits>0)bytes.push(cur&255);
+  for(let i=0;i<bytes.length;i+=255){const n=Math.min(255,bytes.length-i);out.push(n);for(let j=0;j<n;j++)out.push(bytes[i+j]);}
+  out.push(0);
+}
+async function gif(seconds,t0){
+  const FPS=20,N=Math.round(seconds*FPS),W=Math.min(640,cv.width),H=Math.round(cv.height*W/cv.width);
+  const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d',{willReadFrequently:true});
+  const frames=[],sample=[];
+  for(let i=0;i<N;i++){
+    const src=shot(t0+i/FPS,false);g.clearRect(0,0,W,H);g.imageSmoothingQuality='high';g.drawImage(src,0,0,W,H);
+    const d=g.getImageData(0,0,W,H).data;frames.push(d);
+    for(let p=(i*7)%97*4;p<d.length;p+=4*97)if(d[p+3]>=128)sample.push(d[p]<<16|d[p+1]<<8|d[p+2]);
+    if(i%5===0){say('コマを描いています… '+Math.round(i/N*50)+'%','Drawing frames… '+Math.round(i/N*50)+'%');await sleep(0);}
+  }
+  const pal=medianCut(sample.length?sample:[0],255);
+  const cache=new Int16Array(32768).fill(-1);
+  const near=(r,gg,b)=>{const key=(r>>3)<<10|(gg>>3)<<5|(b>>3);let v=cache[key];if(v>=0)return v;
+    let best=1e9;pal.forEach((p,i)=>{const dr=r-p[0],dg=gg-p[1],db=b-p[2],e=2*dr*dr+4*dg*dg+3*db*db;if(e<best){best=e;v=i;}});return cache[key]=v;};
+  const out=[],word=v=>out.push(v&255,v>>8&255),text=t=>{for(const ch of t)out.push(ch.charCodeAt(0));};
+  text('GIF89a');word(W);word(H);out.push(0xF7,0,0);
+  for(let i=0;i<256;i++){const p=pal[i]||[0,0,0];out.push(p[0],p[1],p[2]);}
+  out.push(0x21,0xFF,11);text('NETSCAPE2.0');out.push(3,1,0,0,0);
+  const BAYER=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];
+  for(let i=0;i<N;i++){
+    const d=frames[i],idx=new Uint8Array(W*H);
+    for(let p=0,q=0;q<idx.length;p+=4,q++){
+      if(d[p+3]<128){idx[q]=255;continue;}
+      const n=(BAYER[(q/W&3)*4+(q%W&3)]-7.5)*0.6,cl=v=>Math.max(0,Math.min(255,v+n|0));
+      idx[q]=near(cl(d[p]),cl(d[p+1]),cl(d[p+2]));
+    }
+    out.push(0x21,0xF9,4,0x09);word(100/FPS);out.push(255,0);
+    out.push(0x2C);word(0);word(0);word(W);word(H);out.push(0);
+    lzw(idx,out);frames[i]=null;
+    if(i%5===0){say('GIF にしています… '+(50+Math.round(i/N*50))+'%','Encoding GIF… '+(50+Math.round(i/N*50))+'%');await sleep(0);}
+  }
+  out.push(0x3B);
+  return new Blob([new Uint8Array(out)],{type:'image/gif'});
+}
+async function make(kind,seconds){
+  const t0=performance.now()/1000,busy=window.__thumbBusy;
+  window.__thumbBusy=true;
+  try{return kind==='gif'?await gif(seconds,t0):await video(kind,seconds,t0);}
+  finally{window.__clock=null;window.__thumbBusy=busy;}
+}
+window.__makeAnim=make;
+btn.onclick=async()=>{
+  if(btn.disabled)return;
+  btn.disabled=true;
+  try{
+    const kind=fmt.value,blob=await make(kind,+sec.value);
+    if(!blob.size)throw new Error('empty');
+    download(blob,'bloxd-character.'+kind);
+    say('保存しました('+(blob.size/1048576).toFixed(1)+' MB)','Saved ('+(blob.size/1048576).toFixed(1)+' MB)');
+  }catch(e){say('保存できませんでした: '+e.message,'Could not save: '+e.message);}
+  btn.disabled=false;
+};
+const EN={head:'🎬 Save animation',format:'Format',length:'Length',save:'Save',
+  hint:'Pet, aura, tail, enchantment and mob walking stay animated. The background follows “Include background in saved PNG” in the Look tab (MP4 has no transparency, so it always has a background).'};
+function relabel(){if(!isEn())return;document.querySelectorAll('[data-an]').forEach(e=>e.textContent=EN[e.dataset.an]);}
+relabel();
+const lb=el('langBtn');if(lb)lb.addEventListener('click',()=>setTimeout(relabel,50));
+})();
+</script>
+
 
 
 </body>
