@@ -131,6 +131,16 @@ label.chk{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--sub
             <div class="row" style="margin-top:8px"><button id="heldReset" data-i="heldReset">初期位置に戻す</button></div>
           </section>
           <section class="cptab" data-tab="pose">
+            <div id="emoteUI" style="margin-bottom:10px;border-bottom:1px solid var(--line,#3a3f5c);padding-bottom:10px">
+              <p class="hint" style="margin:0 0 6px"><b data-em="head">💃 エモート</b></p>
+              <div class="row" id="emoteList"></div>
+            </div>
+            <div id="capeUI" style="margin-bottom:10px;border-bottom:1px solid var(--line,#3a3f5c);padding-bottom:10px">
+              <p class="hint" style="margin:0 0 6px"><b data-em="cape">🧣 マントの角度となびき</b></p>
+              <div class="row" id="capePresets"></div>
+              <div id="capeSliders" style="font-size:12px"></div>
+              <p class="hint" data-em="capeHint" style="margin-top:6px">マントを着けているときに効きます(マントは「見た目」タブで選びます)。</p>
+            </div>
             <div class="row" id="poses"></div>
             <div class="joints" id="joints" style="margin-top:8px"></div>
             <div class="row" style="margin-top:10px"><button id="poseReset" data-i="poseReset">ポーズをリセット</button></div>
@@ -193,7 +203,7 @@ label.chk{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--sub
                 <label><span data-an="length">長さ</span> <select id="animSec"><option value="2">2 s</option><option value="4" selected>4 s</option><option value="6">6 s</option><option value="10">10 s</option></select></label>
                 <button id="btnAnim" class="primary" data-an="save">保存する</button>
               </div>
-              <p class="hint" data-an="hint" style="margin-top:6px">ペット・オーラ・尻尾・エンチャント・モブの歩きが動いたまま入ります。背景は「見た目」タブの「PNG保存にも背景を入れる」に合わせます(MP4 は透過できないので、いつも背景が入ります)。</p>
+              <p class="hint" data-an="hint" style="margin-top:6px">エモート・マント・ペット・オーラ・尻尾・エンチャント・モブの歩きが動いたまま入ります。背景は「見た目」タブの「PNG保存にも背景を入れる」に合わせます(MP4 は透過できないので、いつも背景が入ります)。</p>
               <div class="msg" id="animMsg"></div>
             </div>
             <p class="hint" data-i="outHint" style="margin-top:8px">スキン画像は現在のプリセットの各部品セルを1枚に並べたものです。</p>
@@ -746,7 +756,11 @@ function drawMobMesh(mi,mat){
 /* ノードのワールド行列(ポーズ回転込み) */
 function parentWorld(name){
   if(curMob)return mobParentWorld(name);
-  const t=NODE_T[name];let m=M4Mul(M4T(t[0]*S,t[1]*S,t[2]*S),M4Euler(...(cur[name]||[0,0,0]).map(v=>v*RAD)));
+  const t=NODE_T[name],e=emoteBone(name),p0=e&&e.p||[0,0,0];
+  /* エモート中の骨: 公式と同じく位置は x を反転して 1/16、回転は x と y を反転。回す順番は X→Y→Z */
+  let m=M4Mul(M4T((t[0]-p0[0]/16)*S,(t[1]+p0[1]/16)*S,(t[2]+p0[2]/16)*S),
+    e&&e.r?M4Euler(-e.r[0]*RAD,-e.r[1]*RAD,e.r[2]*RAD):M4Euler(...(cur[name]||[0,0,0]).map(v=>v*RAD)));
+  if(e&&e.s)m=M4Mul(m,M4Scale3(+e.s[0],+e.s[1],+e.s[2]));
   const p=NODE_PARENT[name];
   if(p&&p!=='Root')m=M4Mul(parentWorld(p),m);
   return m;
@@ -984,6 +998,7 @@ function render(){
     const cid=curCos[layer];
     if(cid&&ATTACH[cid]&&attachBufs[cid]){
       const parts=attachBufs[cid];
+      if(layer==='cape')bendCape(cid);
       for(let pi=0;pi<parts.length;pi++){
         const p=parts[pi];
         /* 尻尾などアニメ付きコスメ(back_6-9): 公式はanimation.cosmetic.*で関節を揺らす。
@@ -1149,6 +1164,57 @@ function drawSnow(now){
   }
   gl.depthMask(true);gl.blendFunc(gl.ONE,gl.ZERO);
 }
+/* ================= エモート: 公式クライアント(ビルド qj933q)のキーフレーム ================= */
+const EMOTES={"wave":{"name":"Wave","anim":{"loop":false,"animation_length":2.75,"bones":{"TorsoNode":{"rotation":{"0.0":{"post":[0,0,0],"lerp_mode":"catmullrom"},"0.25":{"post":[0,0,0],"lerp_mode":"catmullrom"},"0.5":{"post":[0,0,-12.5],"lerp_mode":"catmullrom"},"2.25":{"post":[0,0,-12.5],"lerp_mode":"catmullrom"},"2.75":{"post":[0,0,0],"lerp_mode":"catmullrom"}}},"LeftArm":{"rotation":{"0.25":{"post":[0,0,0],"lerp_mode":"catmullrom"},"0.5":{"post":[-7.5,0,15],"lerp_mode":"catmullrom"},"1.75":{"post":[-13.0477,-0.3624,13.3571],"lerp_mode":"catmullrom"},"2.25":{"post":[-7.4929,-0.3262,12.5214],"lerp_mode":"catmullrom"},"2.75":{"post":[0,0,0],"lerp_mode":"catmullrom"}}},"RightArm":{"rotation":{"0.0":{"post":[0,0,0],"lerp_mode":"catmullrom"},"0.5":{"post":[180,0,45],"lerp_mode":"catmullrom"},"0.75":{"post":[180,0,17.5],"lerp_mode":"catmullrom"},"1.0":{"post":[180,0,45],"lerp_mode":"catmullrom"},"1.25":{"post":[180,0,17.5],"lerp_mode":"catmullrom"},"1.5":{"post":[180,0,45],"lerp_mode":"catmullrom"},"1.75":{"post":[180,0,17.5],"lerp_mode":"catmullrom"},"2.0":{"post":[180,0,45],"lerp_mode":"catmullrom"},"2.25":{"post":[179,0,17.5],"lerp_mode":"catmullrom"},"2.75":{"post":[0,0,0],"lerp_mode":"catmullrom"}}}}}},"clap":{"name":"Clap","anim":{"loop":false,"animation_length":2.6667,"bones":{"LeftArm":{"rotation":{"0.0":[0,0,0],"0.25":[90,-22.5,0],"0.375":[90,22.5,0],"0.4167":[90,22.5,0],"0.5833":[90,-22.5,0],"0.6667":[90,-27.5,0],"0.7917":[90,22.5,0],"0.8333":[90,22.5,0],"1.0":[90,-22.5,0],"1.0833":[90,-27.5,0],"1.2083":[90,22.5,0],"1.25":[90,22.5,0],"1.4167":[90,-22.5,0],"1.5":[90,-27.5,0],"1.625":[90,22.5,0],"1.6667":[90,22.5,0],"1.8333":[90,-22.5,0],"1.9167":[90,-27.5,0],"2.0417":[90,22.5,0],"2.0833":[90,22.5,0],"2.4583":[0,0,0],"2.5833":[-5,0,0],"2.6667":[0,0,0]}},"RightArm":{"rotation":{"0.0417":[0,0,0],"0.25":[90,22.5,0],"0.375":[90,-22.5,0],"0.4167":[90,-22.5,0],"0.5833":[90,22.5,0],"0.6667":[90,27.5,0],"0.7917":[90,-22.5,0],"0.8333":[90,-22.5,0],"1.0":[90,22.5,0],"1.0833":[90,27.5,0],"1.2083":[90,-22.5,0],"1.25":[90,-22.5,0],"1.4167":[90,22.5,0],"1.5":[90,27.5,0],"1.625":[90,-22.5,0],"1.6667":[90,-22.5,0],"1.8333":[90,22.5,0],"1.9167":[90,27.5,0],"2.0417":[90,-22.5,0],"2.0833":[90,-22.5,0],"2.375":[0,0,0],"2.5":[-5,0,0],"2.5833":[0,0,0]}}}}},"point":{"name":"Point","anim":{"loop":false,"animation_length":1.75,"bones":{"LeftArm":{"rotation":{"0.0":[0,0,0],"0.125":[5,0,0],"0.5":[-12.3964,1.6189,7.3241],"1.375":[-12.2128,2.6851,12.2126],"1.75":[0,0,0]}},"RightArm":{"rotation":{"0.0":[0,0,0],"0.125":[-10,0,0],"0.375":[90,0,0],"1.25":[90,0,0],"1.5":[0,0,0]},"position":{"0.25":[0,0,0],"0.4583":[0,0,2],"1.0":[0,0,2.5],"1.25":[0,0,2.5],"1.625":[0,0,0]}}}}},"shrug":{"name":"Shrug","anim":{"loop":false,"animation_length":1.0417,"bones":{"LeftArm":{"rotation":{"0.125":[0,0,0],"0.2917":[0,0,22.5],"0.375":[0,0,25],"0.4583":[0,0,22.5],"0.7083":[0,0,22.5],"0.9583":[0,0,0]},"position":{"0.0":[0,0,0],"0.125":[0,-1,0],"0.25":[0,2,0],"0.2917":[0,2.5,0],"0.75":[0,2,0],"0.875":[0,0,0],"0.9583":[0,-0.25,0],"1.0417":[0,0,0]}},"RightArm":{"rotation":{"0.125":[0,0,0],"0.2917":[0,0,-22.5],"0.375":[0,0,-25],"0.4583":[0,0,-22.5],"0.7083":[0,0,-22.5],"0.9583":[0,0,0]},"position":{"0.0":[0,0,0],"0.125":[0,-1,0],"0.25":[0,2,0],"0.2917":[0,2.5,0],"0.75":[0,2,0],"0.875":[0,0,0],"0.9583":[0,-0.25,0],"1.0417":[0,0,0]}}}}},"cheer":{"name":"Cheer","anim":{"loop":false,"animation_length":2.5417,"bones":{"TorsoNode":{"rotation":{"0.0":[0,0,0],"0.1667":[-7.5,0,0],"0.25":[-12.5,0,0],"0.5":[7.5,0,0],"2.0":[10,0,0],"2.25":[0,0,0]},"position":{"0.0":[0,0,0],"0.1667":[0,-0.5,0],"0.5":[0,0,0]}},"LeftArm":{"rotation":{"0.0":[0,0,0],"0.0833":[-5,0,0],"0.5":[174,0,-22.5],"1.0":[175.0189,-0.4352,-27.4811],"2.0":[175,0,-22.5],"2.375":[0,0,0],"2.4583":[-5,0,0],"2.5417":[0,0,0]},"position":{"0.2917":[0,0,0],"0.5":[-0.38123,0.92036,0.08716],"0.75":[0.00123,-0.00036,0.00284],"1.0":[-0.38123,0.92036,0.08716],"1.25":[0.00123,-0.00036,0.00284],"1.5":[-0.38123,0.92036,0.08716],"1.75":[0.00123,-0.00036,0.00284],"2.0":[-0.38123,0.92036,0.08716],"2.375":[0,0,0]}},"RightArm":{"rotation":{"0.0":[0,0,0],"0.0833":[-5,0,0],"0.5":[174.3789,1.9113,22.4229],"1.5":[175.5625,2.3063,27.4107],"2.0":[175.3789,1.9113,22.4229],"2.2917":[0,0,0],"2.375":[-5,0,0],"2.4583":[0,0,0]},"position":{"0.2917":[0,0,0],"0.5":[0.38268,0.92036,0.08052],"0.75":[-0.00268,-0.00036,-0.00052],"1.0":[0.38268,0.92036,0.08052],"1.25":[-0.00268,-0.00036,-0.00052],"1.5":[0.38268,0.92036,0.08052],"1.75":[-0.00268,-0.00036,-0.00052],"2.0":[0.38268,0.92036,0.08052],"2.2917":[0,0,0]}}}}},"sit":{"name":"Sit","anim":{"loop":"hold_on_last_frame","animation_length":0.5833,"bones":{"TorsoNode":{"position":{"0.0833":[0,0,0],"0.1667":[0,-1.336,0],"0.3333":[0,-8,0],"0.4167":[0,-10,0],"0.5":[0,-9.5,0],"0.5833":[0,-10,0]}},"LeftArm":{"rotation":{"0.0":[0,0,0],"0.25":[0,0,7.5],"0.5833":[-7.5,0,7.5]}},"RightArm":{"rotation":{"0.0":[0,0,0],"0.25":[0,0,-5],"0.5833":[-7.5,0,-5]}},"LeftLeg":{"rotation":{"0.0":[0,0,0],"0.25":[90,-7.5,0],"0.3333":[95,-7.5,0],"0.4167":[90,-7.5,0]},"position":{"0.0833":[0,0,0],"0.3333":[0,-10,0]}},"RightLeg":{"rotation":{"0.0":[0,0,0],"0.25":[90,7.5,0],"0.3333":[95,7.5,0],"0.4167":[90,7.5,0]},"position":{"0.0833":[0,0,0],"0.3333":[0,-10,0]}}}}},"beeFly":{"name":"Bee Fly","anim":{"loop":true,"animation_length":0.5417,"bones":{"TorsoNode":{"position":{"0.0":{"post":[0,2,0],"lerp_mode":"catmullrom"},"0.25":{"post":[0,2.5,0],"lerp_mode":"catmullrom"},"0.5417":{"post":[0,2,0],"lerp_mode":"catmullrom"}}},"LeftArm":{"rotation":{"0.0":[0,0,112.5],"0.0417":{"pre":[0,0,112.5],"post":[0,0,67.5]},"0.0833":{"pre":[0,0,67.5],"post":[0,0,112.5]},"0.125":{"pre":[0,0,112.5],"post":[0,0,67.5]},"0.1667":{"pre":[0,0,67.5],"post":[0,0,112.5]},"0.2083":{"pre":[0,0,112.5],"post":[0,0,67.5]},"0.25":{"pre":[0,0,67.5],"post":[0,0,112.5]},"0.2917":{"pre":[0,0,112.5],"post":[0,0,67.5]},"0.3333":{"pre":[0,0,67.5],"post":[0,0,112.5]},"0.375":{"pre":[0,0,112.5],"post":[0,0,67.5]},"0.4167":{"pre":[0,0,67.5],"post":[0,0,112.5]},"0.4583":{"pre":[0,0,112.5],"post":[0,0,67.5]},"0.5":{"pre":[0,0,67.5],"post":[0,0,112.5]},"0.5417":{"pre":[0,0,112.5],"post":[0,0,67.5]}},"position":{"0.0":[0,0,0],"0.3333":[0,0,-0.1]}},"RightArm":{"rotation":{"0.0":[0,0,-112.5],"0.0417":{"pre":[0,0,-112.5],"post":[0,0,-67.5]},"0.0833":{"pre":[0,0,-67.5],"post":[0,0,-112.5]},"0.125":{"pre":[0,0,-112.5],"post":[0,0,-67.5]},"0.1667":{"pre":[0,0,-67.5],"post":[0,0,-112.5]},"0.2083":{"pre":[0,0,-112.5],"post":[0,0,-67.5]},"0.25":{"pre":[0,0,-67.5],"post":[0,0,-112.5]},"0.2917":{"pre":[0,0,-112.5],"post":[0,0,-67.5]},"0.3333":{"pre":[0,0,-67.5],"post":[0,0,-112.5]},"0.375":{"pre":[0,0,-112.5],"post":[0,0,-67.5]},"0.4167":{"pre":[0,0,-67.5],"post":[0,0,-112.5]},"0.4583":{"pre":[0,0,-112.5],"post":[0,0,-67.5]},"0.5":{"pre":[0,0,-67.5],"post":[0,0,-112.5]},"0.5417":{"pre":[0,0,-112.5],"post":[0,0,-67.5]}},"position":{"0.0":[0,0,0],"0.3333":[0,0,-0.1]}},"LeftLeg":{"rotation":[-2.4976,0.109,2.4976],"position":{"0.0":[0,2.5,0],"0.125":[0,2.5,0],"0.25":[0,2.25,0],"0.375":[0,2.25,0],"0.5417":[0,2.5,0]}},"RightLeg":{"rotation":[-7.5,0,0],"position":{"0.0":{"post":[0,4,2],"lerp_mode":"catmullrom"},"0.125":{"post":[0,4.5,2],"lerp_mode":"catmullrom"},"0.25":{"post":[0,3.5,2],"lerp_mode":"catmullrom"},"0.4167":{"post":[0,4,2],"lerp_mode":"catmullrom"},"0.5417":{"post":[0,3.5,2],"lerp_mode":"catmullrom"}}}}}},"bow":{"name":"Bow","anim":{"loop":"hold_on_last_frame","animation_length":1.1667,"bones":{"TorsoNode":{"rotation":{"0.0":{"post":[0,0,0],"lerp_mode":"catmullrom"},"0.2083":{"post":[5,0,0],"lerp_mode":"catmullrom"},"0.6667":{"post":[-67.5,0,0],"lerp_mode":"catmullrom"}}},"LeftArm":{"rotation":{"0.3333":{"pre":[0,0,0],"post":[0,0,0],"lerp_mode":"catmullrom"},"0.8333":{"post":[-5,0,0],"lerp_mode":"catmullrom"},"1.1667":{"post":[0,0,0],"lerp_mode":"catmullrom"}}},"RightArm":{"rotation":{"0.3333":{"pre":[0,0,0],"post":[0,0,0],"lerp_mode":"catmullrom"},"0.7083":{"post":[-10,0,0],"lerp_mode":"catmullrom"},"1.1667":{"post":[0,0,0],"lerp_mode":"catmullrom"}}},"RightLeg":{"rotation":{"0.0":{"post":[0,0,0],"lerp_mode":"catmullrom"},"0.3333":{"post":[10,0,0],"lerp_mode":"catmullrom"}},"position":{"0.0":{"post":[0,0,0],"lerp_mode":"catmullrom"},"0.3333":{"post":[0,-0.5,1],"lerp_mode":"catmullrom"}}}}}},"jesterDance":{"name":"Jester Dance","anim":{"loop":true,"animation_length":1,"bones":{"TorsoNode":{"rotation":{"0.0":{"post":[0,0,-22.5],"lerp_mode":"catmullrom"},"0.25":{"post":[0,0,-22.5],"lerp_mode":"catmullrom"},"0.5":{"post":[0,0,22.5],"lerp_mode":"catmullrom"},"0.75":{"post":[0,0,22.5],"lerp_mode":"catmullrom"},"1.0":{"post":[0,0,-22.5],"lerp_mode":"catmullrom"}},"position":{"0.0":{"post":[0,0,0],"lerp_mode":"catmullrom"},"0.25":{"post":[0,-1,0],"lerp_mode":"catmullrom"},"0.375":{"post":[0,1,0],"lerp_mode":"catmullrom"},"0.5":{"post":[0,0,0],"lerp_mode":"catmullrom"},"0.75":{"post":[0,-1,0],"lerp_mode":"catmullrom"},"0.875":{"post":[0,1,0],"lerp_mode":"catmullrom"},"1.0":{"post":[0,0,0],"lerp_mode":"catmullrom"}}},"LeftArm":{"rotation":{"0.0":{"post":[170.9929,-20.7048,-65.8513],"lerp_mode":"catmullrom"},"0.25":{"post":[170.9929,-20.7048,-65.8513],"lerp_mode":"catmullrom"},"0.5":{"post":[137.2658,-15.6999,-16.3249],"lerp_mode":"catmullrom"},"0.75":{"post":[137.2658,-15.6999,-16.3249],"lerp_mode":"catmullrom"},"1.0":{"post":[170.9929,-20.7048,-65.8513],"lerp_mode":"catmullrom"}}},"RightArm":{"rotation":{"0.0":{"post":[159.059,8.4211,20.941],"lerp_mode":"catmullrom"},"0.25":{"post":[159.059,8.4211,20.941],"lerp_mode":"catmullrom"},"0.5":{"post":[170.9929,20.7048,65.8513],"lerp_mode":"catmullrom"},"0.75":{"post":[170.9929,20.7048,65.8513],"lerp_mode":"catmullrom"},"1.0":{"post":[159.059,8.4211,20.941],"lerp_mode":"catmullrom"}}},"LeftLeg":{"rotation":{"0.0":[0,0,0],"0.25":[0,-1,0],"0.375":{"post":[0,1,0],"lerp_mode":"catmullrom"},"0.5":{"post":[0,0,67.5],"lerp_mode":"catmullrom"},"0.75":{"post":[0,-1,67.5],"lerp_mode":"catmullrom"},"0.875":{"post":[0,1,0],"lerp_mode":"catmullrom"},"1.0":[0,0,0]},"position":{"0.0":{"post":[0,0,0],"lerp_mode":"catmullrom"},"0.25":[0,1,0],"0.2917":[0,0,0]}},"RightLeg":{"rotation":{"0.0":{"post":[0,0,-67.5],"lerp_mode":"catmullrom"},"0.25":{"post":[0,-1,-67.5],"lerp_mode":"catmullrom"},"0.375":{"post":[0,1,0],"lerp_mode":"catmullrom"},"0.5":[0,0,0],"0.75":[0,-1,0],"0.875":{"post":[0,1,0],"lerp_mode":"catmullrom"},"1.0":{"post":[0,0,-67.5],"lerp_mode":"catmullrom"}},"position":{"0.0":[0,0,0],"0.5":{"pre":[0,0,0],"post":[0,0,0],"lerp_mode":"catmullrom"},"0.75":[0,1,0],"0.7917":[0,0,0]}}}}},"shiver":{"name":"Shiver","anim":{"loop":true,"animation_length":0.25,"bones":{"TorsoNode":{"position":{"0.0":[-0.1,0,0],"0.0417":[0.1,0,0],"0.0625":{"pre":[0.05,0,0],"post":[0.05,-0.25,0]},"0.125":[-0.1,-0.25,0],"0.1458":{"pre":[-0.0334,-0.25,0],"post":[-0.0334,0,0]},"0.1875":{"pre":[0.1,0,0],"post":[0.1,-0.25,0]},"0.25":{"pre":[-0.1,-0.25,0],"post":[-0.1,0,0]}}},"LeftArm":{"rotation":{"0.0":[0,90,-67.5],"0.0625":[0,90,-60],"0.1042":[0,90,-67.5],"0.1875":[0,90,-60],"0.25":[0,90,-67.5]},"position":[0,0,2]},"RightArm":{"rotation":{"0.0":[0,-90,67.5],"0.0833":[0,-90,62.5],"0.125":[0,-90,67.5],"0.1875":[0,-90,62.5],"0.25":[0,-90,67.5]},"position":[0,0,1]},"Head":{"rotation":{"0.0":[0,1,0],"0.0833":[0,-1,0],"0.125":[0,1,0],"0.2083":[0,-1,0],"0.25":[0,1,0]}},"LeftLeg":{"position":{"0.0":[-0.1,0,0],"0.0417":[0.1,0,0],"0.125":[-0.1,0,0],"0.1875":[0.1,0,0],"0.25":[-0.1,0,0]}},"RightLeg":{"position":{"0.0":[-0.1,0,0],"0.0417":[0.1,0,0],"0.125":[-0.1,0,0],"0.1875":[0.1,0,0],"0.25":[-0.1,0,0]}}}}},"snowAngel":{"name":"Snow Angel","anim":{"loop":true,"animation_length":1,"bones":{"TorsoNode":{"rotation":[90,0,0],"position":{"0.0":{"post":[0,-10,2],"lerp_mode":"catmullrom"},"0.5":{"post":[0,-10,2.5],"lerp_mode":"catmullrom"},"1.0":{"post":[0,-10,2],"lerp_mode":"catmullrom"}}},"LeftArm":{"rotation":{"0.0":{"post":[0,0,12.5],"lerp_mode":"catmullrom"},"0.2083":{"post":[0,0,12.5],"lerp_mode":"catmullrom"},"0.5":{"post":[0,0,135],"lerp_mode":"catmullrom"},"0.7083":{"post":[0,0,135],"lerp_mode":"catmullrom"},"1.0":{"post":[0,0,12.5],"lerp_mode":"catmullrom"}},"position":{"0.0":{"post":[0,0,0],"lerp_mode":"catmullrom"},"0.2083":{"post":[0,0,0],"lerp_mode":"catmullrom"},"0.5":{"post":[-0.92388,0.38268,0],"lerp_mode":"catmullrom"},"0.7083":{"post":[-0.92388,0.38268,0],"lerp_mode":"catmullrom"},"1.0":{"post":[0,0,0],"lerp_mode":"catmullrom"}}},"RightArm":{"rotation":{"0.0":{"post":[0,0,-12.5],"lerp_mode":"catmullrom"},"0.2083":{"post":[0,0,-12.5],"lerp_mode":"catmullrom"},"0.5":{"post":[0,0,-135],"lerp_mode":"catmullrom"},"0.7083":{"post":[0,0,-135],"lerp_mode":"catmullrom"},"1.0":{"post":[0,0,-12.5],"lerp_mode":"catmullrom"}},"position":{"0.0":{"post":[0,0,0],"lerp_mode":"catmullrom"},"0.2083":{"post":[0,0,0],"lerp_mode":"catmullrom"},"0.5":{"post":[0.92388,0.38268,0],"lerp_mode":"catmullrom"},"0.7083":{"post":[0.92388,0.38268,0],"lerp_mode":"catmullrom"},"1.0":{"post":[0,0,0],"lerp_mode":"catmullrom"}}},"LeftLeg":{"rotation":{"0.0":{"post":[90,-5,0],"lerp_mode":"catmullrom"},"0.2083":{"post":[90,-5,0],"lerp_mode":"catmullrom"},"0.5":{"post":[90,-50,0],"lerp_mode":"catmullrom"},"0.7083":{"post":[90,-50,0],"lerp_mode":"catmullrom"},"1.0":{"post":[90,-5,0],"lerp_mode":"catmullrom"}},"position":{"0.0":{"post":[0,-10.025,2],"lerp_mode":"catmullrom"},"0.5":{"post":[0,-10.025,2.5],"lerp_mode":"catmullrom"},"1.0":{"post":[0,-10.025,2],"lerp_mode":"catmullrom"}}},"RightLeg":{"rotation":{"0.0":{"post":[90,5,0],"lerp_mode":"catmullrom"},"0.2083":{"post":[90,5,0],"lerp_mode":"catmullrom"},"0.5":{"post":[90,50,0],"lerp_mode":"catmullrom"},"0.7083":{"post":[90,50,0],"lerp_mode":"catmullrom"},"1.0":{"post":[90,5,0],"lerp_mode":"catmullrom"}},"position":{"0.0":{"post":[0,-10.025,2],"lerp_mode":"catmullrom"},"0.5":{"post":[0,-10.025,2.5],"lerp_mode":"catmullrom"},"1.0":{"post":[0,-10.025,2],"lerp_mode":"catmullrom"}}},"Head":{"position":{"0.0":{"post":[0,-0.25,0],"lerp_mode":"catmullrom"},"0.5":{"post":[0,0,0],"lerp_mode":"catmullrom"},"1.0":{"post":[0,-0.25,0],"lerp_mode":"catmullrom"}}}}}}};
+const emoteState={id:null,start:0};
+/* 今の時刻での、骨ごとの値。くり返さないエモートは、少し間をあけて再生し直す */
+function emoteBone(name){
+  const E=emoteState.id&&EMOTES[emoteState.id];if(!E||curMob)return null;
+  const a=E.anim,b=a.bones[name];if(!b)return null;
+  const len=a.animation_length,t=Math.max(0,nowSec()-emoteState.start);
+  const u=a.loop===true?t%len:a.loop==='hold_on_last_frame'?Math.min(t,len):Math.min(t%(len+0.6),len);
+  return{r:b.rotation?keyValue(b.rotation,u):null,p:b.position?keyValue(b.position,u):null,s:b.scale?keyValue(b.scale,u):null};
+}
+window.__emote={list:EMOTES,state:emoteState,set(id){emoteState.id=EMOTES[id]?id:null;emoteState.start=nowSec();}};
+/* ================= マントの角度となびき =================
+   公式と同じく、縦に 9 つの区切りを順につないで曲げる。角度は真下を 0°、後ろ向きを正とする。
+   なびきの動き方は、このビューアー用の近似。 */
+const capeSet={angle:10,wave:0,speed:1};
+const CAPE_SEG=9,CAPE_TILT=10*Math.PI/180,CAPE_HINGE=[0.68104,-0.09046];   /* 元の形の傾きと、付け根(y,z) */
+const capeSrc={};
+function capeAngles(){
+  const base=capeSet.angle*Math.PI/180,w=capeSet.wave/100,t=nowSec()*capeSet.speed,out=[];
+  for(let i=0;i<=CAPE_SEG;i++){
+    const k=i/CAPE_SEG;
+    const ripple=Math.sin(t*7-i*0.75)*0.32+Math.sin(t*3.1-i*0.4+1.7)*0.14;
+    out.push(Math.max(0,Math.min(0.875*Math.PI,base+w*k*ripple+w*0.12*Math.sin(t*2.2))));
+  }
+  return out;
+}
+function bendCape(id){
+  const p=ATTACH[id]&&ATTACH[id].parts[0],b=attachBufs[id]&&attachBufs[id][0];if(!p||!b)return;
+  const c0=Math.cos(CAPE_TILT),s0=Math.sin(CAPE_TILT),[hy,hz]=CAPE_HINGE;
+  let src=capeSrc[id];
+  if(!src){
+    /* 頂点を、付け根からの長さ d と、厚み方向 q に分ける */
+    src=[];let max=0;
+    for(let i=0;i<p.pos.length;i+=3){
+      const y=p.pos[i+1]-hy,z=p.pos[i+2]-hz,d=-y*c0-z*s0,q=-y*s0+z*c0;
+      src.push([p.pos[i],d,q]);max=Math.max(max,d);
+    }
+    capeSrc[id]=src={v:src,len:max/CAPE_SEG,out:new Float32Array(p.pos.length)};
+  }
+  const A=capeAngles(),L=src.len,line=[[hy,hz]];
+  for(let i=0;i<CAPE_SEG;i++)line.push([line[i][0]-Math.cos(A[i])*L,line[i][1]-Math.sin(A[i])*L]);
+  src.v.forEach(([x,d,q],n)=>{
+    const f=Math.max(0,Math.min(CAPE_SEG,d/L)),i=Math.min(CAPE_SEG,Math.round(f)),extra=d-i*L,a=A[i];
+    src.out[n*3]=x*S;
+    src.out[n*3+1]=(line[i][0]-Math.sin(a)*q-Math.cos(a)*extra)*S;
+    src.out[n*3+2]=(line[i][1]+Math.cos(a)*q-Math.sin(a)*extra)*S;
+  });
+  gl.bindBuffer(gl.ARRAY_BUFFER,b.pos);gl.bufferData(gl.ARRAY_BUFFER,src.out,gl.DYNAMIC_DRAW);
+}
+window.__cape=capeSet;
 const renderCharacter=render;
 render=function(){
   renderCharacter();
@@ -2335,10 +2401,11 @@ async function gif(seconds,t0){
   return new Blob([new Uint8Array(out)],{type:'image/gif'});
 }
 async function make(kind,seconds){
-  const t0=performance.now()/1000,busy=window.__thumbBusy;
+  const t0=performance.now()/1000,busy=window.__thumbBusy,E=window.__emote&&window.__emote.state,was=E&&E.start;
   window.__thumbBusy=true;
+  if(E)E.start=t0;
   try{return kind==='gif'?await gif(seconds,t0):await video(kind,seconds,t0);}
-  finally{window.__clock=null;window.__thumbBusy=busy;}
+  finally{window.__clock=null;window.__thumbBusy=busy;if(E)E.start=was;}
 }
 window.__makeAnim=make;
 btn.onclick=async()=>{
@@ -2353,12 +2420,50 @@ btn.onclick=async()=>{
   btn.disabled=false;
 };
 const EN={head:'🎬 Save animation',format:'Format',length:'Length',save:'Save',
-  hint:'Pet, aura, tail, enchantment and mob walking stay animated. The background follows “Include background in saved PNG” in the Look tab (MP4 has no transparency, so it always has a background).'};
+  hint:'Emotes, cape, pet, aura, tail, enchantment and mob walking stay animated. The background follows “Include background in saved PNG” in the Look tab (MP4 has no transparency, so it always has a background).'};
 function relabel(){if(!isEn())return;document.querySelectorAll('[data-an]').forEach(e=>e.textContent=EN[e.dataset.an]);}
 relabel();
 const lb=el('langBtn');if(lb)lb.addEventListener('click',()=>setTimeout(relabel,50));
 })();
 </script>
+<script>
+/* ================= エモートとマントの操作 ================= */
+(function(){
+const el=id=>document.getElementById(id),E=window.__emote,C=window.__cape;
+const isEn=()=>typeof LANG!=='undefined'&&LANG==='en';
+const JA={wave:'手を振る',clap:'拍手',point:'指差し',shrug:'肩をすくめる',cheer:'応援',sit:'座る',beeFly:'ハチ飛び',bow:'おじぎ',
+  jesterDance:'道化のダンス',shiver:'ふるえる',snowAngel:'スノーエンジェル'};
+const sync=()=>{for(const b of el('emoteList').children)b.classList.toggle('on',(b.dataset.e||null)===E.state.id);};
+for(const id of ['',...Object.keys(E.list)]){
+  const b=document.createElement('button');b.type='button';b.dataset.e=id;
+  T(b,id?JA[id]||E.list[id].name:'なし',id?E.list[id].name:'None');
+  b.onclick=()=>{E.set(id);sync();};el('emoteList').appendChild(b);
+}
+sync();
+/* ポーズを選んだり関節を動かしたら、エモートは止める */
+const stop=()=>{if(E.state.id){E.set('');sync();}};
+el('poses').addEventListener('click',stop);el('joints').addEventListener('input',stop);el('poseReset').addEventListener('click',stop);
+const SL=[['angle','角度','Angle',0,150,1,v=>v+'°'],['wave','なびき','Flutter',0,100,1,v=>v+'%'],['speed','速さ','Speed',0.2,3,0.1,v=>(+v).toFixed(1)+'×']];
+const rows=SL.map(([k,ja,en,min,max,step,fmt])=>{
+  const row=document.createElement('label');row.style.cssText='display:flex;gap:8px;align-items:center;margin-top:6px';
+  const name=document.createElement('span');name.style.cssText='width:56px';T(name,ja,en);
+  const inp=document.createElement('input');inp.type='range';inp.min=min;inp.max=max;inp.step=step;inp.style.cssText='flex:1;min-width:0';inp.dataset.c=k;
+  const val=document.createElement('span');val.style.cssText='width:40px;text-align:right';
+  const show=()=>{inp.value=C[k];val.textContent=fmt(C[k]);};
+  inp.oninput=()=>{C[k]=+inp.value;val.textContent=fmt(C[k]);};
+  row.append(name,inp,val);el('capeSliders').appendChild(row);show();return show;
+});
+for(const[ja,en,angle,wave,speed]of[['立ち','Idle',10,0,1],['そよ風','Breeze',18,35,0.8],['歩き','Walk',38,50,1],['走り','Run',72,70,1.4],['飛行','Flying',105,85,1.8]]){
+  const b=document.createElement('button');b.type='button';T(b,ja,en);
+  b.onclick=()=>{Object.assign(C,{angle,wave,speed});rows.forEach(f=>f());};el('capePresets').appendChild(b);
+}
+const EN={head:'💃 Emotes',cape:'🧣 Cape angle and flutter',capeHint:'Applies while a cape is worn (pick one in the Look tab).'};
+function relabel(){if(!isEn())return;document.querySelectorAll('[data-em]').forEach(e=>e.textContent=EN[e.dataset.em]);}
+relabel();
+const lb=el('langBtn');if(lb)lb.addEventListener('click',()=>setTimeout(relabel,50));
+})();
+</script>
+
 
 
 
