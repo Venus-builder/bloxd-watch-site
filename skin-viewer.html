@@ -96,7 +96,7 @@ label.chk{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--sub
 <a class="langbtn" id="langBtn" href="#" role="button"></a>
 <div class="wrap">
   <div style="margin-bottom:12px"><a id="backLink" data-i="back" href="https://venus-builder.github.io/bloxd-watch-site/" style="display:inline-flex;align-items:center;gap:7px;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:8px 16px;font-size:13.5px;font-weight:600;color:var(--tx);text-decoration:none">← bloxd.io 更新ウォッチ に戻る</a></div>
-  <h1><span data-i="h1">Bloxd スキンビューア</span> <span class="tag" data-i="tagReal">実素材版</span> <span class="tag" id="verStamp" style="font-weight:700">v2026.12.03-17:47</span></h1>
+  <h1><span data-i="h1">Bloxd スキンビューア</span> <span class="tag" data-i="tagReal">実素材版</span> <span class="tag" id="verStamp" style="font-weight:700">v2026.12.03-22:31</span></h1>
   <p class="lead" data-i="lead">bloxd.io の配信 JS に同梱されていた<b>公式プレイヤーモデル(Player_Model.glb)と公式テクスチャアトラス(Player_Atlas.png)</b>をそのまま抽出し、ゲームと同じ「コスメ層 + アトラスUV」方式で描画するデモです。表示中のキャラは公式テクスチャの生データです。</p>
   <div class="flow">
     <div class="chip" data-i="chip1"><b>①素材</b>配信JS内のbase64から実アトラス(2048×2048・660部品)と実GLBモデルを抽出</div>
@@ -994,7 +994,7 @@ function render(){
     for(const mi of LAYER_MESHES[layer]) drawMesh(mi,parentWorld(MESH_NODE[mi]),cell);
   }
   /* 帽子・背中・衣装: 公式アタッチable GLB(全スロット。IDがATTACHにあれば定義のdest先に各partを描画) */
-  for(const layer of ['back','cape','body','legs','shoes','eyes','head','hat']){
+  for(const layer of ['back','cape','body','hands','legs','shoes','eyes','head','hat']){
     const cid=curCos[layer];
     if(cid&&ATTACH[cid]&&attachBufs[cid]){
       const parts=attachBufs[cid];
@@ -1252,8 +1252,8 @@ frame();
 
 /* ---------- スキンプリセット(公式デフォルト8人) ---------- */
 const skinBox=document.getElementById('skins');
-const LABELS={skin:'肌',head:'髪',eyebrows:'眉',eyes:'目',body:'トップス',legs:'ズボン',shoes:'靴'};
-const LABELS_EN={skin:'skin',head:'hair',eyebrows:'eyebrows',eyes:'eyes',body:'top',legs:'pants',shoes:'shoes'};
+const LABELS={skin:'肌',head:'髪',eyebrows:'眉',eyes:'目',body:'トップス',legs:'ズボン',shoes:'靴',hands:'手'};
+const LABELS_EN={skin:'skin',head:'hair',eyebrows:'eyebrows',eyes:'eyes',body:'top',legs:'pants',shoes:'shoes',hands:'hands'};
 const lab=k=>L(LABELS[k],LABELS_EN[k]);
 /* NPCは2種類だけ既定で非表示にする:
    ①浮遊部品NPC(頭・腕だけ等、全身メッシュが無い) ②共有プレースホルダセル(5,1=空)しか
@@ -1622,7 +1622,7 @@ function setMob(name){
       if(o.player&&o.player.cosmetics)o=o.player.cosmetics;
       else if(o.cosmetics)o=o.cosmetics;
       if(typeof o!=='object'||!o)throw E(()=>L('JSONの形式が違います(cosmeticsのオブジェクトを貼ってください)','Wrong JSON format (paste the cosmetics object).'));
-      const KEYS=['skin','hat','back','head','eyebrows','eyes','body','legs','shoes'];
+      const KEYS=['skin','hat','back','head','eyebrows','eyes','body','legs','shoes','hands'];
       /* 別オブジェクトの色指定(cosmeticColours/colours)も取り込む */
       const colmap=o.cosmeticColours||o.colours||o.colourGroups||{};
       const picked={},unk=[];let hit=0;
@@ -1715,7 +1715,7 @@ document.getElementById('btnSkin').onclick=()=>{
 /* ================= パーツ組み合わせエディタ + スキン画像取得 ================= */
 (function(){
 const $=id=>document.getElementById(id);
-const LAYER_DEFS=[['skin','肌'],['head','髪'],['eyebrows','眉'],['eyes','目'],['body','トップス'],['legs','ズボン'],['shoes','靴'],['hat','帽子'],['back','背中'],['cape','マント'],['pet','ペット'],['aura','オーラ']];
+const LAYER_DEFS=[['skin','肌'],['head','髪'],['eyebrows','眉'],['eyes','目'],['body','トップス'],['hands','手'],['legs','ズボン'],['shoes','靴'],['hat','帽子'],['back','背中'],['cape','マント'],['pet','ペット'],['aura','オーラ']];
 const LISTS={};
 for(const [lay] of LAYER_DEFS){
   LISTS[lay]=lay==='pet'?['none','pet_reindeer','pet_brown_reindeer']:lay==='aura'?['none','aura_snowfall']
@@ -1930,7 +1930,7 @@ function applyProfile(j,who){
   const found=extractCos(j);
   const keys=Object.keys(found);
   if(keys.length<3)return false;
-  const c=Object.assign({skin:'skin_none',hat:'hat_none',head:'head_none',eyebrows:'eyebrows_none',eyes:'eyes_none',back:'back_none',cape:'cape_none',pet:'pet_none',aura:'aura_none',body:'body_none',legs:'legs_none',shoes:'shoes_none'},found);
+  const c=Object.assign({skin:'skin_none',hat:'hat_none',head:'head_none',eyebrows:'eyebrows_none',eyes:'eyes_none',back:'back_none',cape:'cape_none',pet:'pet_none',aura:'aura_none',body:'body_none',legs:'legs_none',shoes:'shoes_none',hands:'hands_none'},found);
   setCosmetics(c,()=>L('取得済み — ','Fetched — ')+who);
   if(window.__tagFromProfile)window.__tagFromProfile(j,who);
   window.__syncCstm();
