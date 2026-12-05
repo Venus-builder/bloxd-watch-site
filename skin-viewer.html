@@ -96,7 +96,7 @@ label.chk{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--sub
 <a class="langbtn" id="langBtn" href="#" role="button"></a>
 <div class="wrap">
   <div style="margin-bottom:12px"><a id="backLink" data-i="back" href="https://venus-builder.github.io/bloxd-watch-site/" style="display:inline-flex;align-items:center;gap:7px;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:8px 16px;font-size:13.5px;font-weight:600;color:var(--tx);text-decoration:none">← bloxd.io 更新ウォッチ に戻る</a></div>
-  <h1><span data-i="h1">Bloxd スキンビューア</span> <span class="tag" data-i="tagReal">実素材版</span> <span class="tag" id="verStamp" style="font-weight:700">v2026.12.05-17:38</span></h1>
+  <h1><span data-i="h1">Bloxd スキンビューア</span> <span class="tag" data-i="tagReal">実素材版</span> <span class="tag" id="verStamp" style="font-weight:700">v2026.12.05-17:52</span></h1>
   <p class="lead" data-i="lead">bloxd.io の配信 JS に同梱されていた<b>公式プレイヤーモデル(Player_Model.glb)と公式テクスチャアトラス(Player_Atlas.png)</b>をそのまま抽出し、ゲームと同じ「コスメ層 + アトラスUV」方式で描画するデモです。表示中のキャラは公式テクスチャの生データです。</p>
   <div class="flow">
     <div class="chip" data-i="chip1"><b>①素材</b>配信JS内のbase64から実アトラス(2048×2048・660部品)と実GLBモデルを抽出</div>
@@ -162,6 +162,7 @@ label.chk{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--sub
               <div class="row" style="margin-top:6px"><label style="display:inline-flex;gap:5px;align-items:center;font-size:12px"><input type="checkbox" id="bgPng"><span data-bg="png">PNG保存にも背景を入れる</span></label></div>
               <div class="msg" id="bgMsg"></div>
             </div>
+            <div id="shadeUI" style="margin:12px 0 0;border-top:1px solid var(--line,#3a3f5c);padding-top:10px"></div>
             <div id="tagUI" style="margin:12px 0 0;border-top:1px solid var(--line,#3a3f5c);padding-top:10px">
               <p class="hint" style="margin:0 0 6px"><b data-tg="head">🏷 ネームタグ</b></p>
               <div class="row"><label style="display:inline-flex;gap:5px;align-items:center;font-size:12px"><input type="checkbox" id="tagOn" checked><span data-tg="show">表示する</span></label></div>
@@ -411,8 +412,8 @@ function viewProj(){
 
 /* ---------- シェーダ ---------- */
 const VS=`attribute vec3 aPos;attribute vec3 aNorm;attribute vec2 aUV;
-uniform mat4 uMVP;uniform mat4 uM;uniform float uLocalK;uniform float uItemLocal;varying vec2 vUV;varying vec3 vN;varying vec3 vL;
-void main(){gl_Position=uMVP*vec4(aPos,1.0);vUV=aUV;vN=mat3(uM[0].xyz,uM[1].xyz,uM[2].xyz)*aNorm;
+uniform mat4 uMVP;uniform mat4 uM;uniform mat4 uLight;varying vec3 vW;varying vec4 vSP;uniform float uLocalK;uniform float uItemLocal;varying vec2 vUV;varying vec3 vN;varying vec3 vL;
+void main(){vec4 wp=uM*vec4(aPos,1.0);vW=wp.xyz;vSP=uLight*wp;gl_Position=uMVP*vec4(aPos,1.0);vUV=aUV;vN=mat3(uM[0].xyz,uM[1].xyz,uM[2].xyz)*aNorm;
 /* 光の筋の座標: 防具は体の上の位置(ブロック)、持ち物はアイテム自身の座標。公式と同じく y 軸まわりに裏返す */
 vec3 q=(uItemLocal>0.5?aPos:(uM*vec4(aPos,1.0)).xyz)*uLocalK;vL=vec3(-q.x,q.y,-q.z);}`;
 const FS=`
@@ -424,6 +425,22 @@ precision mediump float;
 varying vec2 vUV;varying vec3 vN;
 uniform sampler2D uTex;uniform vec2 uCell;uniform float uCM;uniform vec3 uCol;uniform float uA;
 uniform float uMode;uniform float uArmIdx;uniform vec2 uItemCell;uniform vec2 uItemAtlas;uniform vec2 uCellWH;
+/* ---------- 影のシェーダ(このビューアー独自。公式の Shader Pack ではない) ---------- */
+uniform float uPass;uniform float uShade;uniform sampler2D uShadow;uniform vec3 uSun;uniform float uStr;uniform float uTexel;
+varying vec3 vW;varying vec4 vSP;
+vec4 packDepth(float v){vec4 e=fract(v*vec4(1.0,255.0,65025.0,16581375.0));return e-e.yzww*vec4(1.0/255.0,1.0/255.0,1.0/255.0,0.0);}
+float unpackDepth(vec4 e){return dot(e,vec4(1.0,1.0/255.0,1.0/65025.0,1.0/16581375.0));}
+/* 日なたの割合(0=影, 1=日なた)。まわり 16 点を平均して、ふちをやわらかくする */
+float sunLit(float bias,float soft){
+  vec3 p=vSP.xyz*0.5+0.5;
+  if(p.x<=0.0||p.x>=1.0||p.y<=0.0||p.y>=1.0||p.z>=1.0)return 1.0;
+  float sum=0.0;
+  for(int i=0;i<4;i++)for(int j=0;j<4;j++){
+    vec2 o=(vec2(float(i),float(j))-1.5)*uTexel*soft;
+    sum+=step(p.z-bias,unpackDepth(texture2D(uShadow,p.xy+o)));
+  }
+  return sum/16.0;
+}
 /* ---------- エンチャントの光: 公式クライアント(EnchantmentMaterialPlugin)の式 ---------- */
 uniform vec3 uEnch;uniform float uTick;varying vec3 vL;
 const float PHI=1.6180339887;
@@ -473,6 +490,10 @@ vec3 enchant(vec3 colour,vec3 base){
   return mix(colour,hsv2rgbE(hsv),m);
 }
 void main(){
+  if(uPass>1.5){   /* 地面: 影の所だけを、半透明の黒で塗る */
+    float fade=1.0-smoothstep(130.0,200.0,length(vW.xz));
+    gl_FragColor=vec4(0.0,0.0,0.0,(1.0-sunLit(0.0015,2.5))*uStr*0.6*fade);return;
+  }
   vec4 c;
   if(uMode<0.5)c=texture2D(uTex,(uCell+vUV)/32.0);
   else if(uMode<1.5)c=texture2D(uTex,vec2((vUV.x+uArmIdx)/64.0,vUV.y));
@@ -483,19 +504,71 @@ void main(){
   else c=texture2D(uTex,vUV);
   if(uCM>0.5)c.rgb*=uCol/255.0;
   if(c.a<0.05)discard;
+  if(uPass>0.5){gl_FragColor=packDepth(gl_FragCoord.z);return;}
   vec3 N=normalize(vN);
   float d=max(dot(N,normalize(vec3(-0.25,0.8,0.75))),0.0);
   float b=0.98+0.04*d;   /* ほぼフルブライト:ゲームと同じ鮮やかさ(旧0.72+0.42*dは全体的にくすんだ) */
   vec3 o=c.rgb*b;
+#ifdef HAS_DERIV
+  if(uShade>0.5){
+    /* 法線が 0 の部品があるので、面の向きは画面上の変化から求める */
+    vec3 fn=normalize(cross(dFdx(vW),dFdy(vW)));
+    float ndl=max(dot(fn,uSun),0.0);
+    float lit=ndl>0.0?sunLit(max(0.004*(1.0-ndl),0.0012),1.0):0.0;
+    vec3 amb=mix(vec3(1.0),vec3(0.60,0.63,0.74),uStr);
+    o=c.rgb*(amb+vec3(0.52,0.47,0.38)*uStr*ndl*lit);
+  }
+#endif
   if(uEnch.r+uEnch.g+uEnch.b>0.0)o=enchant(o,c.rgb);
   gl_FragColor=vec4(o,c.a*uA);
 }`;
 function sh(t,ty){const s=gl.createShader(ty);gl.shaderSource(s,t);gl.compileShader(s);return s;}
-const prog=gl.createProgram();gl.attachShader(prog,sh(VS,gl.VERTEX_SHADER));gl.attachShader(prog,sh(FS,gl.FRAGMENT_SHADER));gl.linkProgram(prog);gl.useProgram(prog);
+const HAS_DERIV=!!gl.getExtension('OES_standard_derivatives');
+const prog=gl.createProgram();gl.attachShader(prog,sh(VS,gl.VERTEX_SHADER));gl.attachShader(prog,sh((HAS_DERIV?'#extension GL_OES_standard_derivatives : enable\n#define HAS_DERIV\n':'')+FS,gl.FRAGMENT_SHADER));gl.linkProgram(prog);gl.useProgram(prog);
 const loc={aPos:gl.getAttribLocation(prog,'aPos'),aNorm:gl.getAttribLocation(prog,'aNorm'),aUV:gl.getAttribLocation(prog,'aUV'),
  uMVP:gl.getUniformLocation(prog,'uMVP'),uM:gl.getUniformLocation(prog,'uM'),uTex:gl.getUniformLocation(prog,'uTex'),uCell:gl.getUniformLocation(prog,'uCell'),
  uCM:gl.getUniformLocation(prog,'uCM'),uCol:gl.getUniformLocation(prog,'uCol'),uA:gl.getUniformLocation(prog,'uA'),
- uMode:gl.getUniformLocation(prog,'uMode'),uArmIdx:gl.getUniformLocation(prog,'uArmIdx'),uItemCell:gl.getUniformLocation(prog,'uItemCell'),uItemAtlas:gl.getUniformLocation(prog,'uItemAtlas'),uCellWH:gl.getUniformLocation(prog,'uCellWH')};
+ uMode:gl.getUniformLocation(prog,'uMode'),uArmIdx:gl.getUniformLocation(prog,'uArmIdx'),uItemCell:gl.getUniformLocation(prog,'uItemCell'),uItemAtlas:gl.getUniformLocation(prog,'uItemAtlas'),uCellWH:gl.getUniformLocation(prog,'uCellWH'),
+ uLight:gl.getUniformLocation(prog,'uLight'),uPass:gl.getUniformLocation(prog,'uPass'),uShade:gl.getUniformLocation(prog,'uShade'),
+ uShadow:gl.getUniformLocation(prog,'uShadow'),uSun:gl.getUniformLocation(prog,'uSun'),uStr:gl.getUniformLocation(prog,'uStr'),uTexel:gl.getUniformLocation(prog,'uTexel')};
+/* ---------- 影: 設定と、太陽から見た深度を描く先 ---------- */
+const shade={on:false,az:50,el:50,str:70};
+try{Object.assign(shade,JSON.parse(localStorage.getItem('skinShade')||'{}'));}catch(e){}
+const SM=Math.min(2048,gl.getParameter(gl.MAX_TEXTURE_SIZE));
+const shadowTex=gl.createTexture(),shadowFB=gl.createFramebuffer(),shadowRB=gl.createRenderbuffer();
+gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,shadowTex);
+gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,SM,SM,0,gl.RGBA,gl.UNSIGNED_BYTE,null);
+for(const [k,v] of [[gl.TEXTURE_MIN_FILTER,gl.NEAREST],[gl.TEXTURE_MAG_FILTER,gl.NEAREST],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,k,v);
+gl.bindRenderbuffer(gl.RENDERBUFFER,shadowRB);gl.renderbufferStorage(gl.RENDERBUFFER,gl.DEPTH_COMPONENT16,SM,SM);
+gl.bindFramebuffer(gl.FRAMEBUFFER,shadowFB);
+gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,shadowTex,0);
+gl.framebufferRenderbuffer(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.RENDERBUFFER,shadowRB);
+const SHADE_OK=HAS_DERIV&&gl.checkFramebufferStatus(gl.FRAMEBUFFER)===gl.FRAMEBUFFER_COMPLETE;
+gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.bindTexture(gl.TEXTURE_2D,null);gl.activeTexture(gl.TEXTURE0);
+gl.uniform1i(loc.uShadow,1);gl.uniform1f(loc.uTexel,1/SM);
+let shadowPass=false,shading=false,lightVP=null,groundGeo=null;
+function sunDir(){const a=shade.az*Math.PI/180,e=shade.el*Math.PI/180;return[Math.cos(e)*Math.sin(a),Math.sin(e),Math.cos(e)*Math.cos(a)];}
+function lightMatrix(L){
+  const h=200,n=50,f=600,xl=Math.hypot(L[0],L[2]),X=[L[2]/xl,0,-L[0]/xl];
+  const Y=[L[1]*X[2]-L[2]*X[1],L[2]*X[0]-L[0]*X[2],L[0]*X[1]-L[1]*X[0]];
+  const eye=[L[0]*300,30+L[1]*300,L[2]*300],d=v=>-(v[0]*eye[0]+v[1]*eye[1]+v[2]*eye[2]);
+  const V=[X[0],Y[0],L[0],0, X[1],Y[1],L[1],0, X[2],Y[2],L[2],0, d(X),d(Y),d(L),1];
+  return M4Mul([1/h,0,0,0, 0,1/h,0,0, 0,0,-2/(f-n),0, 0,0,-(f+n)/(f-n),1],V);
+}
+/* 地面の影。体より先に描き、奥行きは書かない(体が必ず上に重なる) */
+function drawGround(){
+  if(cam.ty+cam.dist*Math.sin(cam.pitch)<2)return;   /* 下から見上げているときは描かない */
+  if(!groundGeo){
+    const buf=(t,a)=>{const b=gl.createBuffer();gl.bindBuffer(t,b);gl.bufferData(t,a,gl.STATIC_DRAW);return b;},R=220,Y=-0.2;
+    groundGeo=[buf(gl.ARRAY_BUFFER,new Float32Array([-R,Y,-R, R,Y,-R, R,Y,R, -R,Y,R])),buf(gl.ARRAY_BUFFER,new Float32Array(12)),
+      buf(gl.ARRAY_BUFFER,new Float32Array(8)),buf(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array([0,2,1,0,3,2])),6];
+  }
+  bindGeom(groundGeo[0],groundGeo[1],groundGeo[2],groundGeo[3],6);
+  setMat(new Float32Array([1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1]));
+  gl.uniform1f(loc.uPass,2);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);
+  gl.drawElements(gl.TRIANGLES,6,gl.UNSIGNED_SHORT,0);
+  gl.depthMask(true);gl.blendFunc(gl.ONE,gl.ZERO);gl.uniform1f(loc.uPass,0);
+}
 gl.enable(gl.DEPTH_TEST);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ZERO);   /* αはテストのみ */
 gl.clearColor(0,0,0,0);
 
@@ -1003,12 +1076,13 @@ let curItemR='none',curItemL='none',activeHand='R';
 const activeItem=()=>activeHand==='R'?curItemR:curItemL;
 function render(){
   resize();
-  gl.viewport(0,0,cv.width,cv.height);
+  gl.viewport(0,0,shadowPass?SM:cv.width,shadowPass?SM:cv.height);
   gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
   if(!atlasImg.complete||!curCos)return;
-  vp=viewProj();
+  vp=shadowPass?lightVP:viewProj();
   gl.depthFunc(gl.LEQUAL);
   gl.uniform1i(loc.uTex,0);
+  if(shading&&!shadowPass)drawGround();
   /* モブ表示: 公式GLBメッシュを公式アトラスで描画(プレイヤー層/防具/手持ちは描かない) */
   if(curMob&&mobBufs[curMob]){
     MOBS[curMob].meshes.forEach((m,i)=>drawMobMesh(i,mobParentWorld(m.p)));
@@ -1356,8 +1430,24 @@ render=function(){
   if(curMob||!curCos||curCos.npc||curCos.npcAt||!atlasImg.complete)return;
   const now=nowSec();
   if(curCos.pet)drawPet(curCos.pet,now);
-  if(curCos.aura==='aura_snowfall')drawSnow(now);
+  if(curCos.aura==='aura_snowfall'&&!shadowPass)drawSnow(now);
 };
+/* 影あり: 先に太陽から見た深度を描いてから、ふつうに描く(サムネ作りの間は影なし) */
+const renderPlain=render;
+render=function(){
+  shading=SHADE_OK&&shade.on&&!window.__noShade;
+  gl.uniform1f(loc.uPass,0);gl.uniform1f(loc.uShade,shading?1:0);
+  if(!shading){renderPlain();return;}
+  const L=sunDir();lightVP=lightMatrix(L);
+  gl.uniformMatrix4fv(loc.uLight,false,lightVP);gl.uniform3f(loc.uSun,L[0],L[1],L[2]);gl.uniform1f(loc.uStr,shade.str/100);
+  gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,null);gl.activeTexture(gl.TEXTURE0);
+  gl.bindFramebuffer(gl.FRAMEBUFFER,shadowFB);gl.clearColor(1,1,1,1);gl.uniform1f(loc.uPass,1);
+  shadowPass=true;
+  try{renderPlain();}finally{shadowPass=false;gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.clearColor(0,0,0,0);gl.uniform1f(loc.uPass,0);}
+  gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,shadowTex);gl.activeTexture(gl.TEXTURE0);
+  renderPlain();
+};
+window.__shade={set:shade,ok:SHADE_OK,gl};
 window.__stepMob=()=>stepMob();
 function stepMob(){
   const t=nowSec();
@@ -1920,6 +2010,7 @@ async function buildThumbs(lay,onProgress){
   const face=(lay==='head'||lay==='eyes'||lay==='eyebrows'||lay==='hat');
   const saved=curCos;
   const saveCam={dist:cam.dist,ty:cam.ty,pitch:cam.pitch,yaw:cam.yaw,tx:cam.tx,tz:cam.tz};
+  window.__noShade=true;
   window.__thumbBusy=true;   /* rAFの通常描画を一時停止(バッチ描画中のちらつき防止) */
   /* attachable(帽子・背中・衣装)の専用テクスチャは初回描画時に非同期ロードのため
      1回きりのrenderでは描かれない→ここで全先読みしてから撮影する */
@@ -1961,6 +2052,7 @@ async function buildThumbs(lay,onProgress){
     curCos=saved;
     Object.assign(cam,saveCam);
     window.__thumbBusy=false;
+    window.__noShade=false;
     render();
   }
   return out;
@@ -2624,5 +2716,30 @@ const lb=el('langBtn');if(lb)lb.addEventListener('click',()=>setTimeout(relabel,
 
 
 
+<script>
+/* ================= 影の操作 ================= */
+(function(){
+const box=document.getElementById('shadeUI'),S0=window.__shade;if(!box||!S0)return;
+const C=S0.set,save=()=>{try{localStorage.setItem('skinShade',JSON.stringify(C));}catch(e){}};
+const mk=(tag,css,parent)=>{const e=document.createElement(tag);if(css)e.style.cssText=css;if(parent)parent.appendChild(e);return e;};
+const head=mk('p','margin:0 0 6px',box);head.className='hint';T(mk('b','',head),'☀ 影(シェーダー)','☀ Shadows (shader)');
+if(!S0.ok){const p=mk('p','',box);p.className='hint';T(p,'この環境では影を使えません。','Shadows are not available on this device.');return;}
+const lab=mk('label','display:inline-flex;gap:5px;align-items:center;font-size:12px',box);
+const chk=mk('input','',lab);chk.type='checkbox';chk.id='shadeOn';chk.checked=!!C.on;T(mk('span','',lab),'影をつける','Cast shadows');
+const rows=mk('div','font-size:12px',box);
+for(const [k,ja,en,min,max,unit] of [['az','太陽の向き','Sun direction',-180,180,'°'],['el','太陽の高さ','Sun height',25,85,'°'],['str','濃さ','Strength',0,100,'%']]){
+  const row=mk('label','display:flex;gap:8px;align-items:center;margin-top:6px',rows);
+  T(mk('span','width:84px',row),ja,en);
+  const inp=mk('input','flex:1;min-width:0',row);inp.type='range';inp.min=min;inp.max=max;inp.step=1;inp.value=C[k];inp.id='shade_'+k;
+  const val=mk('span','width:40px;text-align:right',row);val.textContent=C[k]+unit;
+  inp.oninput=()=>{C[k]=+inp.value;val.textContent=C[k]+unit;save();};
+}
+const note=mk('p','margin-top:6px',box);note.className='hint';
+T(note,'このビューアー独自の影です(ゲーム公式の Shader Pack ではありません)。','This viewer’s own shadow effect, not the game’s official shader pack.');
+const sync=()=>{rows.style.display=C.on?'':'none';};
+chk.onchange=()=>{C.on=chk.checked;sync();save();};
+sync();
+})();
+</script>
 </body>
 </html>
