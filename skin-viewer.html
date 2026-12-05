@@ -96,7 +96,7 @@ label.chk{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--sub
 <a class="langbtn" id="langBtn" href="#" role="button"></a>
 <div class="wrap">
   <div style="margin-bottom:12px"><a id="backLink" data-i="back" href="https://venus-builder.github.io/bloxd-watch-site/" style="display:inline-flex;align-items:center;gap:7px;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:8px 16px;font-size:13.5px;font-weight:600;color:var(--tx);text-decoration:none">← bloxd.io 更新ウォッチ に戻る</a></div>
-  <h1><span data-i="h1">Bloxd スキンビューア</span> <span class="tag" data-i="tagReal">実素材版</span> <span class="tag" id="verStamp" style="font-weight:700">v2026.12.05-17:52</span></h1>
+  <h1><span data-i="h1">Bloxd スキンビューア</span> <span class="tag" data-i="tagReal">実素材版</span> <span class="tag" id="verStamp" style="font-weight:700">v2026.12.05-18:18</span></h1>
   <p class="lead" data-i="lead">bloxd.io の配信 JS に同梱されていた<b>公式プレイヤーモデル(Player_Model.glb)と公式テクスチャアトラス(Player_Atlas.png)</b>をそのまま抽出し、ゲームと同じ「コスメ層 + アトラスUV」方式で描画するデモです。表示中のキャラは公式テクスチャの生データです。</p>
   <div class="flow">
     <div class="chip" data-i="chip1"><b>①素材</b>配信JS内のbase64から実アトラス(2048×2048・660部品)と実GLBモデルを抽出</div>
@@ -159,7 +159,7 @@ label.chk{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--sub
               <div class="row" id="bgList"></div>
               <div class="row" style="margin-top:6px;align-items:center;gap:8px"><label style="display:inline-flex;gap:5px;align-items:center;font-size:12px"><span data-bg="colour">好きな色</span><input type="color" id="bgColour" value="#3b2a6b" style="width:34px;height:24px;padding:0;border:0;background:none"></label></div>
               <div class="row" style="margin-top:6px;align-items:center;gap:6px;font-size:12px"><span data-bg="image">画像</span><input type="file" id="bgFile" accept="image/*" style="flex:1;min-width:0"></div>
-              <div class="row" style="margin-top:6px"><label style="display:inline-flex;gap:5px;align-items:center;font-size:12px"><input type="checkbox" id="bgPng"><span data-bg="png">PNG保存にも背景を入れる</span></label></div>
+              <div class="row" style="margin-top:6px"><label style="display:inline-flex;gap:5px;align-items:center;font-size:12px"><input type="checkbox" id="bgPng"><span data-bg="png">保存(PNG・GIF)にも背景を入れる</span></label></div>
               <div class="msg" id="bgMsg"></div>
             </div>
             <div id="shadeUI" style="margin:12px 0 0;border-top:1px solid var(--line,#3a3f5c);padding-top:10px"></div>
@@ -195,8 +195,13 @@ label.chk{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--sub
             <p class="hint" id="mobState" style="margin-top:8px"></p>
           </section>
           <section class="cptab" data-tab="out">
+            <div id="outOpts" style="margin-bottom:10px;border-bottom:1px solid var(--line,#3a3f5c);padding-bottom:10px;font-size:12px">
+              <label style="display:inline-flex;gap:8px;align-items:center"><span data-bg="outbg">保存の背景(PNG・GIF)</span>
+                <select id="outBg"><option value="0" data-bg="clear">透過する</option><option value="1" data-bg="fill">背景を入れる</option></select></label>
+              <div id="outGroundRow"></div>
+            </div>
             <div class="row">
-              <button id="btnPNG" class="primary" data-i="btnPNG">透過PNGで保存</button>
+              <button id="btnPNG" class="primary" data-i="btnPNG">PNGで保存</button>
               <button id="btnSkin" data-i="btnSkin">64x64風スキン画像を保存</button>
             </div>
             <div id="animUI" style="margin-top:12px;border-top:1px solid var(--line,#3a3f5c);padding-top:10px">
@@ -206,7 +211,7 @@ label.chk{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--sub
                 <label><span data-an="length">長さ</span> <select id="animSec"><option value="2">2 s</option><option value="4" selected>4 s</option><option value="6">6 s</option><option value="10">10 s</option></select></label>
                 <button id="btnAnim" class="primary" data-an="save">保存する</button>
               </div>
-              <p class="hint" data-an="hint" style="margin-top:6px">エモート・マント・ペット・オーラ・尻尾・エンチャント・モブの歩きが動いたまま入ります。背景は「見た目」タブの「PNG保存にも背景を入れる」に合わせます(MP4 は透過できないので、いつも背景が入ります)。</p>
+              <p class="hint" data-an="hint" style="margin-top:6px">エモート・マント・ペット・オーラ・尻尾・エンチャント・モブの歩きが動いたまま入ります。背景は、上の「保存の背景」で選びます(MP4 は透過できないので、いつも背景が入ります)。</p>
               <div class="msg" id="animMsg"></div>
             </div>
             <p class="hint" data-i="outHint" style="margin-top:8px">スキン画像は現在のプリセットの各部品セルを1枚に並べたものです。</p>
@@ -256,7 +261,7 @@ cosBob:'Back to bob',
 mobHint:'Mobs built into the official model (real GLB + real atlas inside the bundle). While one is shown, the player-related tabs are temporarily disabled. "Walk" is a simple animation that swings the legs and arms.',
 mobWalk:'Walk',
 mobBack:'Back to player',
-btnPNG:'Save transparent PNG',
+btnPNG:'Save PNG',
 btnSkin:'Save 64x64-style skin image',
 outHint:'The skin image lays out the part cells of the current preset on a single sheet.',
 howH2:'Findings on Bloxd\'s implementation (verified against real data)',
@@ -371,6 +376,42 @@ MODEL_DATA.MOB_LABELS={"Zombie":"ゾンビ","Skeleton":"スケルトン","Mummy"
 /* ================= ビューア本体 ================= */
 const cv=document.getElementById('cv');
 const gl=cv.getContext('webgl',{alpha:true,antialias:true,premultiplyAlpha:false,preserveDrawingBuffer:true});
+/* ---------- 描画の記録(シェーダーパック用): 描いた部品を、別の描き方でも描けるように覚える ---------- */
+const REC=window.__rec={on:false,list:[]};
+(function(){
+  const o={},wrap=(n,f)=>{o[n]=gl[n].bind(gl);gl[n]=f;};
+  let arr=null,elem=null,unit=0,mirror='ccw',cull=false,face='back',blend=false;const tex=[],att=[],val={};
+  wrap('bindBuffer',(t,b)=>{if(t===gl.ARRAY_BUFFER)arr=b;else elem=b;o.bindBuffer(t,b);});
+  wrap('bufferData',(t,d,u)=>{const b=t===gl.ARRAY_BUFFER?arr:elem;if(b&&ArrayBuffer.isView(d)){b._data=d.slice();b._ver=(b._ver||0)+1;}o.bufferData(t,d,u);});
+  wrap('vertexAttribPointer',(l,...a)=>{att[l]=arr;o.vertexAttribPointer(l,...a);});
+  wrap('activeTexture',u=>{unit=u-gl.TEXTURE0;o.activeTexture(u);});
+  wrap('bindTexture',(t,x)=>{tex[unit]=x;o.bindTexture(t,x);});
+  wrap('texImage2D',(...a)=>{const x=tex[unit];if(x){x._src=a.length===6?a[5]:null;x._ver=(x._ver||0)+1;}o.texImage2D(...a);});
+  wrap('frontFace',m=>{mirror=m===gl.CW?'cw':'ccw';o.frontFace(m);});
+  wrap('enable',c=>{if(c===gl.CULL_FACE)cull=true;o.enable(c);});
+  wrap('disable',c=>{if(c===gl.CULL_FACE)cull=false;o.disable(c);});
+  wrap('cullFace',m=>{face=m===gl.FRONT?'front':'back';o.cullFace(m);});
+  wrap('depthMask',m=>{blend=!m;o.depthMask(m);});
+  for(const n of ['uniform1f','uniform2f','uniform3f','uniformMatrix4fv'])
+    wrap(n,(l,...a)=>{if(l&&l._n)val[l._n]=n==='uniformMatrix4fv'?Array.from(a[1]):a;o[n](l,...a);});
+  const al={};wrap('getAttribLocation',(p,n)=>{const l=o.getAttribLocation(p,n);al[n]=l;return l;});
+  wrap('getUniformLocation',(p,n)=>{const l=o.getUniformLocation(p,n);if(l)l._n=n;return l;});
+  wrap('drawElements',(m,count,type,offset)=>{
+    o.drawElements(m,count,type,offset);
+    if(!REC.on)return;
+    const v=(n,d)=>val[n]||d,mode=v('uMode',[0])[0],t=tex[0];
+    if(!t||!t._src||!att[al.aPos]||!elem)return;
+    let cell;
+    if(mode<0.5){const c=v('uCell',[0,0]);cell=[c[0]/32,c[1]/32,1/32,1/32];}
+    else if(mode<1.5)cell=[v('uArmIdx',[0])[0]/64,0,1/64,1];
+    else if(mode<2.5){const c=v('uItemCell',[0,0]),a=v('uItemAtlas',[1,1]),w=v('uCellWH',[1,1]);cell=[c[0]/a[0],c[1]/a[1],w[0]/a[0],w[1]/a[1]];}
+    else cell=[0,0,1,1];
+    const col=v('uCol',[255,255,255]),e=v('uEnch',[0,0,0]);
+    REC.list.push({pos:att[al.aPos],uv:att[al.aUV],idx:elem,count,first:offset/2,tex:t,mode,cell,alpha:v('uA',[1])[0],M:val.uM,
+      tint:[col[0]/255,col[1]/255,col[2]/255,v('uCM',[0])[0]],ench:[e[0],e[1],e[2],e[0]+e[1]+e[2]>0?1:0],
+      cull:cull?face:'none',front:mirror,blend});
+  });
+})();
 const S=40;                       /* 1ユニット=40px */
 const MESHES=MODEL_DATA.MESHES, CELLS=MODEL_DATA.CELLS, PRESETS=MODEL_DATA.PRESETS, CELL_TINT=MODEL_DATA.CELL_TINT||{}, NPCRIGS=MODEL_DATA.NPCRIGS||{};
 
@@ -403,7 +444,7 @@ function viewProj(){
   const lift=cam.dist>100&&window.__tagLift?window.__tagLift():0, pet=cam.dist>100&&!window.__thumbBusy&&!curMob&&curCos&&curCos.pet&&curCos.pet!=='pet_none';
   /* ペットがいるときは、操作パネルに隠れないように、ペットの側へ寄せて少し引く */
   const dist=cam.dist+lift*1.6+(pet?30:0), ty=cam.ty+lift*0.5, tx=cam.tx-(pet?28:0);
-  const ex=tx+dist*cp*sy, ey=ty+dist*sp, ez=cam.tz+dist*cp*cy;
+  const ex=tx+dist*cp*sy, ey=ty+dist*sp, ez=cam.tz+dist*cp*cy;window.__eye=[ex,ey,ez];
   const zx=ex-tx,zy=ey-ty,zz=ez-cam.tz, zl=Math.hypot(zx,zy,zz);
   const Z=[zx/zl,zy/zl,zz/zl], X=[cy,0,-sy], Y=[Z[1]*X[2]-Z[2]*X[1],Z[2]*X[0]-Z[0]*X[2],Z[0]*X[1]-Z[1]*X[0]];
   const V=[X[0],Y[0],Z[0],0, X[1],Y[1],Z[1],0, X[2],Y[2],Z[2],0, -(X[0]*ex+X[1]*ey+X[2]*ez), -(Y[0]*ex+Y[1]*ey+Y[2]*ez), -(Z[0]*ex+Z[1]*ey+Z[2]*ez), 1];
@@ -532,7 +573,7 @@ const loc={aPos:gl.getAttribLocation(prog,'aPos'),aNorm:gl.getAttribLocation(pro
  uLight:gl.getUniformLocation(prog,'uLight'),uPass:gl.getUniformLocation(prog,'uPass'),uShade:gl.getUniformLocation(prog,'uShade'),
  uShadow:gl.getUniformLocation(prog,'uShadow'),uSun:gl.getUniformLocation(prog,'uSun'),uStr:gl.getUniformLocation(prog,'uStr'),uTexel:gl.getUniformLocation(prog,'uTexel')};
 /* ---------- 影: 設定と、太陽から見た深度を描く先 ---------- */
-const shade={on:false,az:50,el:50,str:70};
+const shade={on:false,az:50,el:50,str:70,ground:true};
 try{Object.assign(shade,JSON.parse(localStorage.getItem('skinShade')||'{}'));}catch(e){}
 const SM=Math.min(2048,gl.getParameter(gl.MAX_TEXTURE_SIZE));
 const shadowTex=gl.createTexture(),shadowFB=gl.createFramebuffer(),shadowRB=gl.createRenderbuffer();
@@ -1082,7 +1123,7 @@ function render(){
   vp=shadowPass?lightVP:viewProj();
   gl.depthFunc(gl.LEQUAL);
   gl.uniform1i(loc.uTex,0);
-  if(shading&&!shadowPass)drawGround();
+  if(shading&&!shadowPass&&shade.ground)drawGround();
   /* モブ表示: 公式GLBメッシュを公式アトラスで描画(プレイヤー層/防具/手持ちは描かない) */
   if(curMob&&mobBufs[curMob]){
     MOBS[curMob].meshes.forEach((m,i)=>drawMobMesh(i,mobParentWorld(m.p)));
@@ -2510,13 +2551,15 @@ el('bgFile').onchange=e=>{
   im.onerror=()=>{el('bgMsg').textContent=isEn()?'Could not read that image':'この画像は読み込めませんでした';};
   im.src=url;
 };
-el('bgPng').checked=st.png;el('bgPng').onchange=e=>{st.png=e.target.checked;save();};
+const setPng=v=>{st.png=v;el('bgPng').checked=v;el('outBg').value=v?'1':'0';save();};
+el('bgPng').checked=st.png;el('outBg').value=st.png?'1':'0';
+el('bgPng').onchange=e=>setPng(e.target.checked);el('outBg').onchange=e=>setPng(e.target.value==='1');
 /* PNG 保存: 選んだときだけ背景を敷く(既定は今までどおり透過) */
 const withTag=window.__withTag;
 window.__withBg=src=>{const c=document.createElement('canvas');c.width=src.width;c.height=src.height;const g=c.getContext('2d');BG[st.id].paint(g,c.width,c.height);g.drawImage(src,0,0);return c;};
 window.__withTag=src=>{const c=withTag(src);return st.png?window.__withBg(c):c;};
 window.__setBg=set;
-const EN={head:'🌄 Background',colour:'Custom colour',image:'Image',png:'Include background in saved PNG'};
+const EN={head:'🌄 Background',colour:'Custom colour',image:'Image',png:'Include background in saved PNG / GIF',outbg:'Saved background (PNG / GIF)',clear:'Transparent',fill:'With background'};
 function relabel(){if(!isEn())return;document.querySelectorAll('[data-bg]').forEach(e=>e.textContent=EN[e.dataset.bg]);for(const b of el('bgList').children)b.textContent=BG[b.dataset.b].en;}
 if(st.data){img=new Image();img.onload=apply;img.src=st.data;}
 apply();relabel();
@@ -2558,7 +2601,7 @@ function download(blob,name){
 }
 /* 1 コマ: 時刻を決めて描き、ネームタグ(と、選んでいれば背景)を重ねる */
 function shot(t,needBg){
-  window.__clock=t;window.__stepMob();window.__VD.render();
+  window.__clock=t;window.__stepMob();window.__exportClear=!needBg&&!el('bgPng').checked;window.__VD.render();window.__exportClear=false;
   let c=window.__withTag(cv);
   if(needBg&&!el('bgPng').checked)c=window.__withBg(c);
   return c;
@@ -2625,7 +2668,7 @@ async function gif(seconds,t0){
     for(let p=(i*7)%97*4;p<d.length;p+=4*97)if(d[p+3]>=128)sample.push(d[p]<<16|d[p+1]<<8|d[p+2]);
     if(i%5===0){say('コマを描いています… '+Math.round(i/N*50)+'%','Drawing frames… '+Math.round(i/N*50)+'%');await sleep(0);}
   }
-  const pal=medianCut(sample.length?sample:[0],255);
+  const pal=medianCut(sample.length?sample:[0],254);pal.push([0,0,0]);   /* 影用の黒 */
   const cache=new Int16Array(32768).fill(-1);
   const near=(r,gg,b)=>{const key=(r>>3)<<10|(gg>>3)<<5|(b>>3);let v=cache[key];if(v>=0)return v;
     let best=1e9;pal.forEach((p,i)=>{const dr=r-p[0],dg=gg-p[1],db=b-p[2],e=2*dr*dr+4*dg*dg+3*db*db;if(e<best){best=e;v=i;}});return cache[key]=v;};
@@ -2637,7 +2680,9 @@ async function gif(seconds,t0){
   for(let i=0;i<N;i++){
     const d=frames[i],idx=new Uint8Array(W*H);
     for(let p=0,q=0;q<idx.length;p+=4,q++){
-      if(d[p+3]<128){idx[q]=255;continue;}
+      const a=d[p+3];
+      if(a>12&&a<200&&d[p]<12&&d[p+1]<12&&d[p+2]<12){idx[q]=a/255*16>BAYER[(q/W&3)*4+(q%W&3)]+0.5?pal.length-1:255;continue;}
+      if(a<128){idx[q]=255;continue;}
       const n=(BAYER[(q/W&3)*4+(q%W&3)]-7.5)*0.6,cl=v=>Math.max(0,Math.min(255,v+n|0));
       idx[q]=near(cl(d[p]),cl(d[p+1]),cl(d[p+2]));
     }
@@ -2669,7 +2714,7 @@ btn.onclick=async()=>{
   btn.disabled=false;
 };
 const EN={head:'🎬 Save animation',format:'Format',length:'Length',save:'Save',
-  hint:'Emotes, cape, pet, aura, tail, enchantment and mob walking stay animated. The background follows “Include background in saved PNG” in the Look tab (MP4 has no transparency, so it always has a background).'};
+  hint:'Emotes, cape, pet, aura, tail, enchantment and mob walking stay animated. Choose the background with “Saved background” above (MP4 has no transparency, so it always has a background).'};
 function relabel(){if(!isEn())return;document.querySelectorAll('[data-an]').forEach(e=>e.textContent=EN[e.dataset.an]);}
 relabel();
 const lb=el('langBtn');if(lb)lb.addEventListener('click',()=>setTimeout(relabel,50));
@@ -2722,12 +2767,12 @@ const lb=el('langBtn');if(lb)lb.addEventListener('click',()=>setTimeout(relabel,
 const box=document.getElementById('shadeUI'),S0=window.__shade;if(!box||!S0)return;
 const C=S0.set,save=()=>{try{localStorage.setItem('skinShade',JSON.stringify(C));}catch(e){}};
 const mk=(tag,css,parent)=>{const e=document.createElement(tag);if(css)e.style.cssText=css;if(parent)parent.appendChild(e);return e;};
-const head=mk('p','margin:0 0 6px',box);head.className='hint';T(mk('b','',head),'☀ 影(シェーダー)','☀ Shadows (shader)');
+const head=mk('p','margin:0 0 6px',box);head.className='hint';T(mk('b','',head),'☀ 影・シェーダー','☀ Shadows and shaders');
 if(!S0.ok){const p=mk('p','',box);p.className='hint';T(p,'この環境では影を使えません。','Shadows are not available on this device.');return;}
 const lab=mk('label','display:inline-flex;gap:5px;align-items:center;font-size:12px',box);
-const chk=mk('input','',lab);chk.type='checkbox';chk.id='shadeOn';chk.checked=!!C.on;T(mk('span','',lab),'影をつける','Cast shadows');
+const chk=mk('input','',lab);chk.type='checkbox';chk.id='shadeOn';chk.checked=!!C.on;T(mk('span','',lab),'影・シェーダーを使う','Use shadows / shaders');
 const rows=mk('div','font-size:12px',box);
-for(const [k,ja,en,min,max,unit] of [['az','太陽の向き','Sun direction',-180,180,'°'],['el','太陽の高さ','Sun height',25,85,'°'],['str','濃さ','Strength',0,100,'%']]){
+for(const [k,ja,en,min,max,unit] of [['az','太陽の向き','Sun direction',-180,180,'°'],['el','太陽の高さ','Sun height',8,85,'°'],['str','濃さ','Strength',0,100,'%']]){
   const row=mk('label','display:flex;gap:8px;align-items:center;margin-top:6px',rows);
   T(mk('span','width:84px',row),ja,en);
   const inp=mk('input','flex:1;min-width:0',row);inp.type='range';inp.min=min;inp.max=max;inp.step=1;inp.value=C[k];inp.id='shade_'+k;
@@ -2735,10 +2780,534 @@ for(const [k,ja,en,min,max,unit] of [['az','太陽の向き','Sun direction',-18
   inp.oninput=()=>{C[k]=+inp.value;val.textContent=C[k]+unit;save();};
 }
 const note=mk('p','margin-top:6px',box);note.className='hint';
-T(note,'このビューアー独自の影です(ゲーム公式の Shader Pack ではありません)。','This viewer’s own shadow effect, not the game’s official shader pack.');
-const sync=()=>{rows.style.display=C.on?'':'none';};
+T(note,'「標準の影」は、このビューアー独自の影です。','“Standard shadows” is this viewer’s own effect.');
+/* 地面の影(影のタブと出力タブの 2 か所を、そろえる) */
+const grounds=[];
+const addGround=(parent,ja,en)=>{const l=mk('label','display:flex;gap:5px;align-items:center;margin-top:6px;font-size:12px',parent);
+  const c=mk('input','',l);c.type='checkbox';c.checked=C.ground;T(mk('span','',l),ja,en);grounds.push(c);
+  c.onchange=()=>{C.ground=c.checked;grounds.forEach(x=>x.checked=C.ground);save();};return l;};
+addGround(rows,'地面(影・床)を出す','Show the ground (shadow / floor)');
+const outRow=document.getElementById('outGroundRow');
+const outL=outRow&&addGround(outRow,'地面(影・床)を入れる(影がオンのとき)','Include the ground shadow / floor (when shadows are on)');
+const sync=()=>{rows.style.display=C.on?'':'none';if(outRow){outRow.style.opacity=C.on?1:0.5;outL.querySelector('input').disabled=!C.on;}};
 chk.onchange=()=>{C.on=chk.checked;sync();save();};
 sync();
+})();
+</script>
+<script>
+/* ================= シェーダーパック(zip)の読み込み =================
+   bloxd.io の Shader Pack(apiVersion 5)と同じ書き方の zip を、このビューアー独自の WebGPU の描画で動かす。
+   ゲームのエンジンやコンパイラは使っていないので、光や空の値は近似で、ゲーム内の見た目とは同じにならない。 */
+(function(){
+const REC=window.__rec, C=shade, el=id=>document.getElementById(id);
+const store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true;}catch(e){return false;}};
+let packs=[];try{packs=JSON.parse(localStorage.getItem('skinPacks')||'[]');}catch(e){}
+if(C.pack===undefined)C.pack='';
+if(C.floor===undefined)C.floor='shadow';
+if(C.sky===undefined)C.sky=false;
+const save=()=>store('skinShade',C);
+let device=null,built=null,building=null,gpuCanvas=null,gpuCtx=null,lastError='';
+
+/* ---------- zip を読む ---------- */
+async function unzip(buf){
+  const v=new DataView(buf),u=new Uint8Array(buf);let e=u.length-22;
+  while(e>=0&&v.getUint32(e,true)!==0x06054b50)e--;
+  if(e<0)throw new Error('zip ではありません / not a zip file');
+  const n=v.getUint16(e+10,true);let p=v.getUint32(e+16,true),total=0;const files=[];
+  for(let i=0;i<n;i++){
+    const method=v.getUint16(p+10,true),size=v.getUint32(p+20,true),full=v.getUint32(p+24,true),nl=v.getUint16(p+28,true),
+      xl=v.getUint16(p+30,true),cl=v.getUint16(p+32,true),off=v.getUint32(p+42,true),name=new TextDecoder().decode(u.subarray(p+46,p+46+nl));
+    p+=46+nl+xl+cl;
+    if(!/(\.wgsl|(^|\/)pack\.json)$/i.test(name))continue;
+    total+=full;if(total>1<<20)throw new Error('大きすぎます / too large');
+    const start=off+30+v.getUint16(off+26,true)+v.getUint16(off+28,true),data=u.subarray(start,start+size);
+    let out=data;
+    if(method===8)out=new Uint8Array(await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());
+    else if(method!==0)throw new Error('対応していない圧縮 / unsupported compression');
+    files.push({name,text:new TextDecoder().decode(out)});
+  }
+  return files;
+}
+async function addPack(file){
+  const files=await unzip(await file.arrayBuffer());
+  const meta=files.find(f=>/pack\.json$/i.test(f.name)),wgsl=files.filter(f=>/\.wgsl$/i.test(f.name)).sort((a,b)=>a.name<b.name?-1:1);
+  if(!meta||!wgsl.length)throw new Error('pack.json と .wgsl が必要です / needs pack.json and .wgsl');
+  const m=JSON.parse(meta.text.replace(/^﻿/,''));
+  if(m.apiVersion!==5)throw new Error('apiVersion '+m.apiVersion+' には未対応(5 のみ) / only apiVersion 5');
+  const name=String(m.name||file.name.replace(/\.zip$/i,'')).slice(0,60);
+  const p={name,code:wgsl.map(f=>f.text).join('\n')};
+  await compile(p);   /* 先に確かめる(失敗したら一覧に入れない) */
+  packs=packs.filter(q=>q.name!==name);packs.push(p);
+  return {p,saved:store('skinPacks',packs)};
+}
+
+/* ---------- パックに足すコード(パックの API を、このビューアー用に作ったもの) ---------- */
+function preprocess(code,defs){
+  const stack=[];return code.split(/\r?\n/).map(l=>{
+    let m;
+    if((m=l.match(/^\s*#(ifdef|ifndef)\s+(\w+)/))){stack.push((m[1]==='ifdef')===defs.has(m[2]));return'';}
+    if(/^\s*#else/.test(l)){stack.push(!stack.pop());return'';}
+    if(/^\s*#endif/.test(l)){stack.pop();return'';}
+    return stack.every(Boolean)?l:'';
+  }).join('\n');
+}
+const HEADER=`diagnostic(off, derivative_uniformity);
+const bloxdPi: f32 = 3.1415926535898;
+const bloxdTau: f32 = 6.2831853071796;
+const bloxdChunkSize: i32 = 32;
+const bloxdCloudTextureSize: i32 = 512;
+struct Frame { vp: mat4x4f, light: mat4x4f, invVp: mat4x4f, eye: vec3f, seconds: f32, sun: vec3f, strength: f32, screen: vec2f, texel: f32, fade: f32 }
+struct Draw { model: mat4x4f, cell: vec4f, tint: vec4f, ench: vec4f, info: vec4f }
+@group(0) @binding(0) var<uniform> uF: Frame;
+@group(0) @binding(1) var uNoise: texture_2d<f32>;
+@group(0) @binding(2) var uShadowMap: texture_depth_2d;
+@group(0) @binding(3) var uCloud: texture_2d<f32>;
+@group(1) @binding(0) var<uniform> uD: Draw;
+@group(2) @binding(0) var uTex: texture_2d<f32>;
+struct BloxdFlags { opaque: bool, emissive: bool, vegetation: bool, dirt: bool, sand: bool, rock: bool, slab: bool, stairs: bool, flat: bool, placed: bool, held: bool, dropped: bool, thrown: bool, lifeform: bool }
+struct BloxdVertexIn { position: vec3f, normal: vec3f, localPosition: vec3f, flags: BloxdFlags }
+struct BloxdVertex { position: vec3f }
+struct BloxdSurfaceIn { colour: vec3f, alpha: f32, enchantTier: u32, enchantColour: vec4f, enchantSpeed: f32, overlayColour: vec4f, position: vec3f, normal: vec3f, localPosition: vec3f, flags: BloxdFlags, textureId: u32, textureRotation: u32, uv: vec2f, mipLevel: f32 }
+struct BloxdSurface { colour: vec3f,
+#ifdef BLOXD_ALPHA
+  alpha: f32,
+#endif
+  emission: vec3f, enchantColour: vec4f, overlayColour: vec4f }
+struct BloxdLightIn { litColour: vec3f, directional: f32, diffuse: vec3f, emissive: vec3f, ambient: vec3f, blockLight: vec3f, skyLight: f32, ambientLightColour: vec3f, skyLightColour: vec3f, heldLight: vec3f, fogColour: vec3f, fogAlpha: f32, position: vec3f, normal: vec3f, localPosition: vec3f, flags: BloxdFlags, textureId: u32, textureRotation: u32, uv: vec2f, mipLevel: f32 }
+struct BloxdLight { colour: vec3f }
+struct BloxdOpaqueBehind { hit: bool, position: vec3f, distance: f32 }
+struct BloxdSkyIn { position: vec3f, direction: vec3f, screenPosition: vec2f, luminance: f32, turbidity: f32, rayleigh: f32, yCameraOffset: f32, tint: vec3f, fogColour: vec3f, fogAlpha: f32, sunOpacity: f32, moonOpacity: f32, starOpacity: f32, skyLightColour: vec3f, ambientLightColour: vec3f }
+struct BloxdSky { colour: vec3f }
+var<private> pvPos: vec3f;
+var<private> pvNormal: vec3f;
+fn bloxdEyePosition() -> vec3f { return uF.eye; }
+fn bloxdRenderOffset() -> vec3i { return vec3i(0); }
+fn bloxdSunDirection() -> vec3f { return uF.sun; }
+fn bloxdShadowDirection() -> vec3f { return uF.sun; }
+fn bloxdSeconds() -> f32 { return uF.seconds; }
+fn bloxdLit() -> bool { return true; }
+fn bloxdWorldPosition(position: vec3f) -> vec3f { return position; }
+fn bloxdValueNoise2dLattice(point: vec2i) -> vec4f { return textureLoad(uNoise, point & vec2i(255), 0); }
+fn bloxdValueNoise2d(p: vec2f) -> vec4f {
+  let i = vec2i(floor(p)); let t = floor(fract(p) * 256.0) / 256.0; let s = t * t * (3.0 - 2.0 * t);
+  return mix(mix(bloxdValueNoise2dLattice(i), bloxdValueNoise2dLattice(i + vec2i(1, 0)), s.x),
+             mix(bloxdValueNoise2dLattice(i + vec2i(0, 1)), bloxdValueNoise2dLattice(i + vec2i(1, 1)), s.x), s.y);
+}
+fn bloxdValueNoise3d(p: vec3f) -> vec4f {
+  let z = floor(p.z); let t = p.z - z; let shift = vec2f(37.0, 81.0);
+  return mix(bloxdValueNoise2d(p.xy + z * shift), bloxdValueNoise2d(p.xy + (z + 1.0) * shift), t * t * (3.0 - 2.0 * t));
+}
+fn bloxdValueNoise2dSlope(p: vec2f) -> vec3f {
+  let i = vec2i(floor(p)); let t = fract(p); let s = t * t * (3.0 - 2.0 * t); let d = 6.0 * t * (1.0 - t);
+  let a = bloxdValueNoise2dLattice(i).x; let b = bloxdValueNoise2dLattice(i + vec2i(1, 0)).x;
+  let c = bloxdValueNoise2dLattice(i + vec2i(0, 1)).x; let e = bloxdValueNoise2dLattice(i + vec2i(1, 1)).x;
+  return vec3f(mix(mix(a, b, s.x), mix(c, e, s.x), s.y), d.x * mix(b - a, e - c, s.y), d.y * mix(c - a, e - b, s.x));
+}
+fn pvGrad(c: vec3i) -> vec3f { return bloxdValueNoise2dLattice(c.xy + c.z * vec2i(15, 109)).xyz * 2.0 - 1.0; }
+fn pvPerlin3(p: vec3f) -> f32 {
+  let i = vec3i(floor(p)); let f = fract(p); let s = f * f * (3.0 - 2.0 * f);
+  var v: array<f32, 8>;
+  for (var k = 0; k < 8; k++) { let o = vec3i(k & 1, (k >> 1) & 1, (k >> 2) & 1); v[k] = dot(pvGrad(i + o), f - vec3f(o)); }
+  let a = mix(mix(v[0], v[1], s.x), mix(v[2], v[3], s.x), s.y);
+  let b = mix(mix(v[4], v[5], s.x), mix(v[6], v[7], s.x), s.y);
+  return saturate(0.5 + 0.6 * mix(a, b, s.z));
+}
+fn bloxdGradientNoise2d(p: vec2f) -> f32 { return pvPerlin3(vec3f(p, 0.37)); }
+fn bloxdGradientNoise3d(p: vec3f) -> f32 { return pvPerlin3(p); }
+fn bloxdGradientNoise4d(p: vec4f) -> f32 { return pvPerlin3(p.xyz + p.w * vec3f(0.71, 0.53, 0.37)); }
+fn bloxdGradientNoise2dPeriodic(p: vec2f, period: vec2f, seed: vec2i) -> vec2f {
+  let n = max(vec2i(round(period)), vec2i(1)); let q = p / period * vec2f(n);
+  let i = vec2i(floor(q)); let f = fract(q); let s = f * f * (3.0 - 2.0 * f);
+  var v: array<vec2f, 4>;
+  for (var k = 0; k < 4; k++) { let o = vec2i(k & 1, k >> 1); let c = ((i + o) % n + n) % n; let g = bloxdValueNoise2dLattice(c + seed) * 2.0 - 1.0; let d = f - vec2f(o); v[k] = vec2f(dot(g.xy, d), dot(g.zw, d)); }
+  return saturate(0.5 + 0.7 * mix(mix(v[0], v[1], s.x), mix(v[2], v[3], s.x), s.y));
+}
+fn bloxdCloudTexel(texel: vec2i) -> f32 { return textureLoad(uCloud, texel & vec2i(511), 0).x; }
+fn bloxdCloudSignedDistance(texel: vec2i) -> f32 { return 0.0; }
+fn bloxdCloudSignedDistanceAhead(texel: vec2i, direction: vec2f) -> f32 { return 0.0; }
+fn bloxdFragmentBlockPosition(position: vec3f, normal: vec3f) -> vec3i { return vec3i(floor(position - normal / 64.0)); }
+fn bloxdTextureSize(mipLevel: f32) -> vec2u { return max(vec2u(round(uD.cell.zw * vec2f(textureDimensions(uTex)))), vec2u(1u)); }
+fn bloxdTexel(textureId: u32, uv: vec2f, mipLevel: f32) -> vec4f {
+  if (textureId != 0u) { return vec4f(1.0); }
+  var t = uv; if (uD.info.z > 0.5) { t = fract(uv); } t = clamp(t, vec2f(0.0), vec2f(0.99999));
+  return textureLoad(uTex, vec2i((uD.cell.xy + t * uD.cell.zw) * vec2f(textureDimensions(uTex))), 0);
+}
+fn bloxdTexelNeighbourhood(textureId: u32, uv: vec2f, mipLevel: f32) -> array<vec4f, 9> {
+  let s = vec2f(bloxdTextureSize(mipLevel)); var r: array<vec4f, 9>;
+  for (var dy = -1; dy <= 1; dy++) { for (var dx = -1; dx <= 1; dx++) { r[(dy + 1) * 3 + dx + 1] = bloxdTexel(textureId, uv + vec2f(f32(dx), f32(dy)) / s, mipLevel); } }
+  return r;
+}
+fn pvLit(position: vec3f, bias: f32, soft: f32) -> f32 {
+  let c = uF.light * vec4f(position, 1.0); let uv = vec2f(c.x * 0.5 + 0.5, 0.5 - c.y * 0.5);
+  if (uv.x <= 0.0 || uv.x >= 1.0 || uv.y <= 0.0 || uv.y >= 1.0 || c.z >= 1.0) { return 1.0; }
+  let size = vec2f(textureDimensions(uShadowMap)); var sum = 0.0;
+  for (var i = 0; i < 4; i++) { for (var j = 0; j < 4; j++) {
+    let o = (vec2f(f32(i), f32(j)) - 1.5) * soft;
+    sum += step(c.z - bias, textureLoad(uShadowMap, clamp(vec2i(uv * size + o), vec2i(0), vec2i(size) - 1), 0));
+  } }
+  return sum / 16.0;
+}
+fn bloxdShadow() -> f32 {
+  let ndl = dot(pvNormal, uF.sun); if (ndl <= 0.0) { return 0.0; }
+  let lit = pvLit(pvPos, max(0.004 * (1.0 - ndl), 0.0012), 1.0);
+  return mix(1.0, lit * smoothstep(0.0, 0.25, ndl), uF.strength);
+}
+fn bloxdAirShadow(t: f32) -> f32 { return pvLit(mix(uF.eye, pvPos, saturate(t)), 0.002, 4.0); }
+fn bloxdAirShadowSteps(offset: f32, count: u32) -> f32 {
+  let n = clamp(count, 1u, 32u); var s = 0.0;
+  for (var i = 0u; i < n; i++) { s += bloxdAirShadow((f32(i) + saturate(offset)) / f32(n)); }
+  return s / f32(n);
+}
+fn bloxdOpaqueBehind() -> BloxdOpaqueBehind { return BloxdOpaqueBehind(false, vec3f(0.0), 0.0); }
+fn bloxdSetCloudCover(cover: f32) { }
+fn bloxdDefaultSkyLight(sky: BloxdSkyIn) -> BloxdSky {
+  let up = saturate(sky.direction.y); let sunUp = saturate(uF.sun.y * 2.5);
+  var c = mix(vec3f(0.78, 0.87, 0.96), vec3f(0.28, 0.50, 0.90), pow(up, 0.55));
+  let horizon = pow(1.0 - up, 4.0) * (1.0 - sunUp);
+  c = mix(c, vec3f(1.0, 0.60, 0.32), horizon * 0.85) * mix(0.55, 1.0, sunUp);
+  let toSun = max(dot(sky.direction, uF.sun), 0.0);
+  c += vec3f(1.0, 0.85, 0.6) * (pow(toSun, 900.0) * 1.5 + pow(toSun, 12.0) * 0.12);
+  return BloxdSky(c * sky.tint);
+}
+fn bloxdDefaultVertex(vertex: BloxdVertexIn) -> BloxdVertex { return BloxdVertex(vertex.position); }
+fn bloxdDefaultSurface(surface: BloxdSurfaceIn) -> BloxdSurface {
+  return BloxdSurface(surface.colour,
+#ifdef BLOXD_ALPHA
+    surface.alpha,
+#endif
+    vec3f(0.0), surface.enchantColour, surface.overlayColour);
+}
+fn bloxdApplyFog(colour: vec3f, light: BloxdLightIn) -> vec3f { return mix(colour, light.fogColour, light.fogAlpha); }
+fn bloxdShading(light: BloxdLightIn) -> vec3f { return saturate(light.directional * light.diffuse + light.emissive + light.ambient); }
+fn bloxdWorldLight(light: BloxdLightIn) -> vec3f {
+  let a = light.ambientLightColour;
+  return max(max(a + light.blockLight * (1.0 - a), mix(a, light.skyLightColour, light.skyLight)), a + light.heldLight * (1.0 - a));
+}
+fn bloxdLitColour(surface: BloxdSurface, light: BloxdLightIn) -> vec3f {
+  let shaded = bloxdShading(light) * mix(surface.colour, surface.overlayColour.rgb, surface.overlayColour.a);
+  return max(mix(shaded, surface.enchantColour.rgb, surface.enchantColour.a) * bloxdWorldLight(light), vec3f(0.0));
+}
+fn bloxdDefaultLight(surface: BloxdSurface, light: BloxdLightIn) -> BloxdLight { return BloxdLight(bloxdApplyFog(bloxdLitColour(surface, light) + surface.emission, light)); }
+`;
+/* 描画の本体。kind = Model(体・持ち物・モブ)か Terrain(床) */
+function programs(has){
+  const hook=(name,def)=>has(name)?name:def;
+  const stage=(kind,P)=>{
+    const flags=kind==='Model'?'BloxdFlags(false,false,false,false,false,false,false,false,false,false,false,false,false,true)'
+      :'BloxdFlags(true,false,true,true,false,false,false,false,false,true,false,false,false,false)';
+    const nrm=kind==='Model'?'var n = normalize(cross(dpdy(i.world), dpdx(i.world))); if (dot(n, uF.eye - i.world) < 0.0) { n = -n; }':'let n = vec3f(0.0, 1.0, 0.0);';
+    return `
+@vertex fn pvVs${kind}(@location(0) pos: vec3f, @location(1) uv: vec2f) -> PvOut {
+  var o: PvOut; let world = (uD.model * vec4f(pos, 1.0)).xyz;
+  let v = ${hook('bloxd'+kind+'Vertex','bloxdDefaultVertex')}(BloxdVertexIn(world, vec3f(0.0, 1.0, 0.0), pos / 40.0, ${flags}));
+  o.clip = uF.vp * vec4f(v.position, 1.0); o.world = v.position; o.uv = uv; o.local = pos / 40.0; return o;
+}
+@fragment fn pvFs${kind}(i: PvOut) -> @location(0) vec4f {
+  ${nrm}
+  pvPos = i.world; pvNormal = n;
+  let mode = uD.info.x;
+  var c = bloxdTexel(0u, i.uv, 0.0);
+  if (mode > 1.5 && mode < 2.5) { let k = 1.0 - saturate(max(c.r, max(c.g, c.b)) / 0.35); c = vec4f(c.rgb + k * vec3f(0.18, 0.19, 0.22), c.a); }
+  if (uD.tint.w > 0.5) { c = vec4f(c.rgb * uD.tint.rgb, c.a); }
+  let alpha = c.a * uD.info.y;
+  let flags = ${flags};
+  let tier = select(0u, 3u, uD.ench.w > 0.5);
+  let glow = select(vec4f(0.0), vec4f(uD.ench.rgb, 0.18 + 0.14 * sin(uF.seconds * 2.5 + i.local.y * 9.0)), uD.ench.w > 0.5);
+  let sIn = BloxdSurfaceIn(c.rgb, alpha, tier, glow, f32(tier), vec4f(0.0), i.world, n, i.local, flags, 0u, 0u, i.uv, 0.0);
+  let s = ${hook('bloxd'+kind+'Surface','bloxdDefaultSurface')}(sIn);
+  var l = BloxdLightIn(vec3f(0.0), max(dot(n, uF.sun), 0.0), vec3f(0.30), vec3f(0.0), vec3f(0.74), vec3f(0.0), 1.0, vec3f(0.35), vec3f(1.0), vec3f(0.0), vec3f(0.0), 0.0, i.world, n, i.local, flags, 0u, 0u, i.uv, 0.0);
+  l.litColour = bloxdLitColour(s, l);
+  let out = ${hook('bloxd'+kind+'Light','bloxdDefaultLight')}(s, l);
+  if (c.a < 0.05) { discard; }
+  return vec4f(saturate(out.colour), alpha);
+}`;
+  };
+  return `
+struct PvOut { @builtin(position) clip: vec4f, @location(0) world: vec3f, @location(1) uv: vec2f, @location(2) local: vec3f }
+${stage('Model')}${stage('Terrain')}
+fn pvSkyIn(dir: vec3f, screen: vec2f) -> BloxdSkyIn { return BloxdSkyIn(uF.eye + dir * 900.0, dir, screen, 1.0, 10.0, 2.0, 0.0, vec3f(1.0), vec3f(0.0), 0.0, 1.0, 0.0, 0.0, vec3f(1.0), vec3f(0.35)); }
+fn bloxdSky(direction: vec3f) -> vec3f { return ${hook('bloxdSkyLight','bloxdDefaultSkyLight')}(pvSkyIn(normalize(direction), vec2f(0.0))).colour; }
+struct PvShadowOut { @builtin(position) clip: vec4f, @location(0) uv: vec2f }
+@vertex fn pvVsDepth(@location(0) pos: vec3f, @location(1) uv: vec2f) -> PvShadowOut { var o: PvShadowOut; o.clip = uF.light * uD.model * vec4f(pos, 1.0); o.uv = uv; return o; }
+@fragment fn pvFsDepth(i: PvShadowOut) { if (bloxdTexel(0u, i.uv, 0.0).a < 0.05) { discard; } }
+struct PvFull { @builtin(position) clip: vec4f, @location(0) ndc: vec2f }
+@vertex fn pvVsFull(@builtin(vertex_index) i: u32) -> PvFull { var o: PvFull; let p = vec2f(f32((i << 1u) & 2u), f32(i & 2u)) * 2.0 - 1.0; o.clip = vec4f(p, 0.0, 1.0); o.ndc = p; return o; }
+@fragment fn pvFsSky(i: PvFull) -> @location(0) vec4f {
+  let far = uF.invVp * vec4f(i.ndc, 1.0, 1.0); let dir = normalize(far.xyz / far.w - uF.eye);
+  pvPos = uF.eye + dir * 900.0; pvNormal = -dir;
+  let o = ${hook('bloxdSkyLight','bloxdDefaultSkyLight')}(pvSkyIn(dir, i.clip.xy));
+  return vec4f(saturate(o.colour), 1.0);
+}
+/* 影だけの地面 */
+@vertex fn pvVsGround(@location(0) pos: vec3f, @location(1) uv: vec2f) -> PvOut { var o: PvOut; let w = (uD.model * vec4f(pos, 1.0)).xyz; o.clip = uF.vp * vec4f(w, 1.0); o.world = w; o.uv = uv; o.local = pos; return o; }
+@fragment fn pvFsGround(i: PvOut) -> @location(0) vec4f {
+  let a = (1.0 - pvLit(i.world, 0.0015, 2.5)) * uF.strength * 0.6 * (1.0 - smoothstep(3.2, 5.0, length(i.world.xz)));
+  return vec4f(0.0, 0.0, 0.0, a);
+}
+`;
+}
+function fullCode(p){
+  const user=preprocess(p.code,new Set(['BLOXD_ALPHA'])),bare=user.replace(/\/\/[^\n]*/g,'').replace(/\/\*[\s\S]*?\*\//g,'');
+  const has=n=>new RegExp('\\bfn\\s+'+n+'\\s*\\(').test(bare);
+  const ids=[...new Set(bare.match(/\bbloxdTextureId\w+/g)||[])].map((n,i)=>`const ${n}: u32 = ${i+1000}u;`).join('\n');
+  const cloud=has('bloxdCloudTexture')?`@fragment fn pvFsCloud(i: PvFull) -> @location(0) vec4f { return vec4f(bloxdCloudTexture(vec2i(i.clip.xy)), 0.0, 0.0, 1.0); }`:'';
+  const head=preprocess(HEADER,new Set(['BLOXD_ALPHA']))+ids+'\n';
+  return {code:head+user+'\n'+programs(has)+cloud,userStart:head.split('\n').length,userLines:user.split('\n').length,hasCloud:!!cloud};
+}
+
+/* ---------- WebGPU ---------- */
+async function getDevice(){
+  if(device)return device;
+  const a=navigator.gpu&&await navigator.gpu.requestAdapter();
+  if(!a)throw new Error('このブラウザは WebGPU が使えないので、シェーダーパックは使えません / WebGPU is not available');
+  device=await a.requestDevice();
+  device.lost.then(()=>{device=null;built=null;res=null;});
+  return device;
+}
+let res=null;   /* パックによらず共通のもの */
+function resources(){
+  if(res)return res;
+  const d=device,U=GPUShaderStage.VERTEX|GPUShaderStage.FRAGMENT;
+  const g0=d.createBindGroupLayout({entries:[{binding:0,visibility:U,buffer:{}},{binding:1,visibility:U,texture:{sampleType:'float'}},
+    {binding:2,visibility:U,texture:{sampleType:'depth'}},{binding:3,visibility:U,texture:{sampleType:'unfilterable-float'}}]});
+  const g0d=d.createBindGroupLayout({entries:[{binding:0,visibility:U,buffer:{}}]});   /* 影の下絵と雲の焼き付け用 */
+  const g0c=d.createBindGroupLayout({entries:[{binding:0,visibility:U,buffer:{}},{binding:1,visibility:U,texture:{sampleType:'float'}}]});
+  const g1=d.createBindGroupLayout({entries:[{binding:0,visibility:U,buffer:{hasDynamicOffset:true}}]});
+  const g2=d.createBindGroupLayout({entries:[{binding:0,visibility:U,texture:{sampleType:'float'}}]});
+  const noise=d.createTexture({size:[256,256],format:'rgba8unorm',usage:GPUTextureUsage.TEXTURE_BINDING|GPUTextureUsage.COPY_DST});
+  const nd=new Uint8Array(256*256*4);let seed=1234567;
+  for(let i=0;i<nd.length;i++){seed^=seed<<13;seed^=seed>>>17;seed^=seed<<5;nd[i]=(seed>>>8)&255;}
+  d.queue.writeTexture({texture:noise},nd,{bytesPerRow:1024},[256,256]);
+  const shadow=d.createTexture({size:[2048,2048],format:'depth32float',usage:GPUTextureUsage.RENDER_ATTACHMENT|GPUTextureUsage.TEXTURE_BINDING});
+  const frameBuf=d.createBuffer({size:256,usage:GPUBufferUsage.UNIFORM|GPUBufferUsage.COPY_DST});
+  const drawBuf=d.createBuffer({size:256*1024,usage:GPUBufferUsage.UNIFORM|GPUBufferUsage.COPY_DST});
+  return res={g0,g0d,g0c,g1,g2,noise,shadow,frameBuf,drawBuf,
+    bg1:d.createBindGroup({layout:g1,entries:[{binding:0,resource:{buffer:drawBuf,size:128}}]}),
+    bg0d:d.createBindGroup({layout:g0d,entries:[{binding:0,resource:{buffer:frameBuf}}]}),
+    texes:new WeakMap(),bufs:new WeakMap()};
+}
+async function compile(p){
+  const d=await getDevice(),R=resources(),F=fullCode(p);
+  d.pushErrorScope('validation');
+  const mod=d.createShaderModule({code:F.code}),info=await mod.getCompilationInfo();
+  const errs=info.messages.filter(m=>m.type==='error');
+  if(errs.length){
+    await d.popErrorScope();
+    const m=errs[0],line=m.lineNum-F.userStart+1,inUser=line>0&&line<=F.userLines;
+    throw new Error((inUser?'パックの '+line+' 行目: ':'')+m.message.slice(0,200));
+  }
+  const layout=(a)=>d.createPipelineLayout({bindGroupLayouts:a});
+  const main=layout([R.g0,R.g1,R.g2]),depthL=layout([R.g0d,R.g1,R.g2]);
+  const buffers=[{arrayStride:12,attributes:[{shaderLocation:0,offset:0,format:'float32x3'}]},{arrayStride:8,attributes:[{shaderLocation:1,offset:0,format:'float32x2'}]}];
+  const blend={color:{srcFactor:'src-alpha',dstFactor:'one-minus-src-alpha'},alpha:{srcFactor:'one',dstFactor:'one-minus-src-alpha'}};
+  const pipe=(kind,o={})=>d.createRenderPipelineAsync({layout:main,vertex:{module:mod,entryPoint:'pvVs'+kind,buffers},
+    fragment:{module:mod,entryPoint:'pvFs'+kind,targets:[{format:'rgba8unorm',...(o.blend?{blend}:{})}]},
+    primitive:{topology:'triangle-list',cullMode:o.cull||'none',frontFace:o.front||'ccw'},
+    depthStencil:{format:'depth24plus',depthWriteEnabled:!o.blend,depthCompare:'less-equal'}});
+  const B={R,mod,pipes:new Map(),pipe};
+  B.model=(blendOn,cull,front)=>B.pipes.get([blendOn,cull,front].join());
+  for(const bl of [false,true])for(const cull of ['none','front','back'])for(const front of ['ccw','cw'])B.pipes.set([bl,cull,front].join(),await pipe('Model',{blend:bl,cull,front}));
+  B.terrain=await pipe('Terrain');
+  B.ground=await pipe('Ground',{blend:true});
+  B.depth=await d.createRenderPipelineAsync({layout:depthL,vertex:{module:mod,entryPoint:'pvVsDepth',buffers},fragment:{module:mod,entryPoint:'pvFsDepth',targets:[]},
+    primitive:{topology:'triangle-list'},depthStencil:{format:'depth32float',depthWriteEnabled:true,depthCompare:'less'}});
+  B.sky=await d.createRenderPipelineAsync({layout:layout([R.g0]),vertex:{module:mod,entryPoint:'pvVsFull'},fragment:{module:mod,entryPoint:'pvFsSky',targets:[{format:'rgba8unorm'}]},
+    primitive:{topology:'triangle-list'},depthStencil:{format:'depth24plus',depthWriteEnabled:false,depthCompare:'always'}});
+  /* 雲の模様は、読み込んだときに 1 回だけ焼く */
+  const cloud=d.createTexture({size:[512,512],format:'r32float',usage:GPUTextureUsage.RENDER_ATTACHMENT|GPUTextureUsage.TEXTURE_BINDING});
+  {const enc=d.createCommandEncoder(),pass=enc.beginRenderPass({colorAttachments:[{view:cloud.createView(),loadOp:'clear',storeOp:'store',clearValue:[0,0,0,0]}]});
+   if(F.hasCloud){
+     const cp=await d.createRenderPipelineAsync({layout:layout([R.g0c]),vertex:{module:mod,entryPoint:'pvVsFull'},fragment:{module:mod,entryPoint:'pvFsCloud',targets:[{format:'r32float'}]},primitive:{topology:'triangle-list'}});
+     pass.setPipeline(cp);pass.setBindGroup(0,d.createBindGroup({layout:R.g0c,entries:[{binding:0,resource:{buffer:R.frameBuf}},{binding:1,resource:R.noise.createView()}]}));pass.draw(3);
+   }
+   pass.end();d.queue.submit([enc.finish()]);}
+  B.bg0=d.createBindGroup({layout:R.g0,entries:[{binding:0,resource:{buffer:R.frameBuf}},{binding:1,resource:R.noise.createView()},{binding:2,resource:R.shadow.createView()},{binding:3,resource:cloud.createView()}]});
+  const verr=await d.popErrorScope();
+  if(verr)throw new Error(verr.message.slice(0,200));
+  return B;
+}
+async function activate(){
+  const p=packs.find(q=>q.name===C.pack);
+  if(!p||!C.on){built=null;return;}
+  const job=building={};built=null;say('読み込み中…','Loading…');
+  try{
+    const b=await compile(p);if(building!==job)return;
+    built=b;say('「'+p.name+'」を適用中','Using “'+p.name+'”');
+  }catch(e){if(building!==job)return;built=null;lastError=e.message;say('使えませんでした: '+e.message,'Could not use it: '+e.message);}
+}
+
+/* GPU 側の写し(変わったときだけ送り直す) */
+function gpuBuffer(src,index){
+  const R=built.R;let e=R.bufs.get(src);
+  if(!e||e.ver!==src._ver){
+    const a=src._data,bytes=Math.ceil(a.byteLength/4)*4;
+    if(!e||e.buf.size<bytes){e={buf:device.createBuffer({size:bytes,usage:(index?GPUBufferUsage.INDEX:GPUBufferUsage.VERTEX)|GPUBufferUsage.COPY_DST})};R.bufs.set(src,e);}
+    const u=new Uint8Array(bytes);u.set(new Uint8Array(a.buffer,a.byteOffset,a.byteLength));device.queue.writeBuffer(e.buf,0,u);e.ver=src._ver;
+  }
+  return e.buf;
+}
+function gpuTexture(src){
+  const R=built.R;let e=R.texes.get(src);
+  if(!e||e.ver!==src._ver){
+    const s=src._src,w=s.naturalWidth||s.width,h=s.naturalHeight||s.height;
+    const t=device.createTexture({size:[w,h],format:'rgba8unorm',usage:GPUTextureUsage.TEXTURE_BINDING|GPUTextureUsage.COPY_DST|GPUTextureUsage.RENDER_ATTACHMENT});
+    if(s.data)device.queue.writeTexture({texture:t},s.data,{bytesPerRow:w*4},[w,h]);
+    else{
+      let c=s;if(!(s instanceof HTMLCanvasElement)){c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(s,0,0);}
+      device.queue.copyExternalImageToTexture({source:c},{texture:t},[w,h]);
+    }
+    e={ver:src._ver,bind:device.createBindGroup({layout:R.g2,entries:[{binding:0,resource:t.createView()}]})};R.texes.set(src,e);
+  }
+  return e.bind;
+}
+
+/* ---------- 行列 ---------- */
+const Z01=[1,0,0,0, 0,1,0,0, 0,0,0.5,0, 0,0,0.5,1];   /* WebGL の奥行き(-1〜1)を WebGPU(0〜1)に */
+const mul=(a,b)=>M4Mul(a,b);
+function invert(m){
+  const a=Array.from(m),b=[1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1];
+  for(let c=0;c<4;c++){
+    let p=c;for(let r=c+1;r<4;r++)if(Math.abs(a[c*4+r])>Math.abs(a[c*4+p]))p=r;
+    for(let k=0;k<4;k++){[a[k*4+c],a[k*4+p]]=[a[k*4+p],a[k*4+c]];[b[k*4+c],b[k*4+p]]=[b[k*4+p],b[k*4+c]];}
+    const d=a[c*4+c];for(let k=0;k<4;k++){a[k*4+c]/=d;b[k*4+c]/=d;}
+    for(let r=0;r<4;r++){if(r===c)continue;const f=a[c*4+r];for(let k=0;k<4;k++){a[k*4+r]-=f*a[k*4+c];b[k*4+r]-=f*b[k*4+c];}}
+  }
+  return b;
+}
+const U40=[40,0,0,0, 0,40,0,0, 0,0,40,0, 0,0,0,1],D40=[1/40,0,0,0, 0,1/40,0,0, 0,0,1/40,0, 0,0,0,1];
+
+/* ---------- 床(このビューアーで作った草の模様) ---------- */
+let floorGeo=null;
+function floor(){
+  if(floorGeo)return floorGeo;
+  const R=6,pos=[],uv=[],idx=[];
+  for(let x=-R;x<R;x++)for(let z=-R;z<R;z++){
+    const n=pos.length/3;
+    for(const [dx,dz] of [[0,0],[1,0],[1,1],[0,1]]){pos.push((x+dx+0.5)*40,-0.2,(z+dz+0.5)*40);uv.push(dx,dz);}
+    idx.push(n,n+2,n+1, n,n+3,n+2);
+  }
+  const data=new Uint8Array(16*16*4);let s=99;
+  for(let i=0;i<256;i++){s=(s*1103515245+12345)>>>0;const k=((s>>>16)%32)-16;data.set([92+k,150+k,62+(k>>1),255],i*4);}
+  const wrap=a=>({_data:a,_ver:1});
+  return floorGeo={pos:wrap(new Float32Array(pos)),uv:wrap(new Float32Array(uv)),idx:wrap(new Uint16Array(idx)),n:idx.length,tex:{_src:{data,width:16,height:16},_ver:1}};
+}
+
+/* ---------- 1 コマ描く ---------- */
+let size=[0,0],color=null,depth=null,blit=null;
+function drawPack(list){
+  const R=built.R,d=device,w=cv.width,h=cv.height;
+  if(!gpuCanvas){gpuCanvas=document.createElement('canvas');gpuCtx=gpuCanvas.getContext('webgpu');}
+  if(size[0]!==w||size[1]!==h||gpuCtx.__d!==d){
+    gpuCanvas.width=w;gpuCanvas.height=h;gpuCtx.configure({device:d,format:'rgba8unorm',alphaMode:'premultiplied',usage:GPUTextureUsage.RENDER_ATTACHMENT});
+    depth=d.createTexture({size:[w,h],format:'depth24plus',usage:GPUTextureUsage.RENDER_ATTACHMENT});size=[w,h];gpuCtx.__d=d;
+  }
+  const L=sunDir(),vpG=mul(Z01,mul(viewProj(),U40)),light=mul(Z01,mul(lightMatrix(L),U40)),eye=window.__eye.map(v=>v/40);
+  const f=new Float32Array(64);f.set(vpG,0);f.set(light,16);f.set(invert(vpG),32);
+  f.set([eye[0],eye[1],eye[2],(typeof nowSec==='function'?nowSec():performance.now()/1000)%3600,L[0],L[1],L[2],C.str/100,w,h,1/2048,0],48);
+  d.queue.writeBuffer(R.frameBuf,0,f);
+  const ground=C.ground&&eye[1]>0.05,block=ground&&C.floor==='block',G=floor();
+  const draws=list.slice(0,1000);
+  const all=draws.concat([{M:[1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1],cell:[0,0,1,1],tint:[1,1,1,0],ench:[0,0,0,0],mode:3,alpha:1,tile:1}]);
+  const u=new Float32Array(all.length*64);
+  all.forEach((x,i)=>{u.set(mul(D40,x.M),i*64);u.set(x.cell,i*64+16);u.set(x.tint,i*64+20);u.set(x.ench,i*64+24);u.set([x.mode,x.alpha,x.tile||0,0],i*64+28);});
+  d.queue.writeBuffer(R.drawBuf,0,u);
+  const enc=d.createCommandEncoder();
+  const geo=(pass,x)=>{pass.setVertexBuffer(0,gpuBuffer(x.pos));pass.setVertexBuffer(1,gpuBuffer(x.uv));pass.setIndexBuffer(gpuBuffer(x.idx,true),'uint16');};
+  let pass=enc.beginRenderPass({colorAttachments:[],depthStencilAttachment:{view:R.shadow.createView(),depthClearValue:1,depthLoadOp:'clear',depthStoreOp:'store'}});
+  pass.setPipeline(built.depth);pass.setBindGroup(0,R.bg0d);
+  draws.forEach((x,i)=>{if(x.blend)return;geo(pass,x);pass.setBindGroup(1,R.bg1,[i*256]);pass.setBindGroup(2,gpuTexture(x.tex));pass.drawIndexed(x.count,1,x.first);});
+  pass.end();
+  pass=enc.beginRenderPass({colorAttachments:[{view:gpuCtx.getCurrentTexture().createView(),loadOp:'clear',storeOp:'store',clearValue:[0,0,0,0]}],
+    depthStencilAttachment:{view:depth.createView(),depthClearValue:1,depthLoadOp:'clear',depthStoreOp:'store'}});
+  pass.setBindGroup(0,built.bg0);
+  if(C.sky&&!window.__exportClear&&!window.__noSky){pass.setPipeline(built.sky);pass.draw(3);}
+  const gi=draws.length;
+  if(ground){
+    geo(pass,G);pass.setBindGroup(1,R.bg1,[gi*256]);pass.setBindGroup(2,gpuTexture(G.tex));
+    pass.setPipeline(block?built.terrain:built.ground);pass.drawIndexed(G.n);
+  }
+  draws.forEach((x,i)=>{pass.setPipeline(built.model(x.blend,x.cull,x.front));geo(pass,x);pass.setBindGroup(1,R.bg1,[i*256]);pass.setBindGroup(2,gpuTexture(x.tex));pass.drawIndexed(x.count,1,x.first);});
+  pass.end();d.queue.submit([enc.finish()]);
+  present();
+}
+/* WebGPU の絵を、いつもの画面(WebGL)に貼る。保存やサムネの仕組みは、そのまま使える */
+function present(){
+  if(!blit){
+    const p=gl.createProgram();
+    gl.attachShader(p,sh('attribute vec2 p;varying vec2 t;void main(){t=vec2(p.x*0.5+0.5,0.5-p.y*0.5);gl_Position=vec4(p,0.0,1.0);}',gl.VERTEX_SHADER));
+    gl.attachShader(p,sh('precision mediump float;varying vec2 t;uniform sampler2D s;void main(){gl_FragColor=texture2D(s,t);}',gl.FRAGMENT_SHADER));
+    gl.bindAttribLocation(p,0,'p');gl.linkProgram(p);
+    const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+    const t=gl.createTexture();blit={p,b,t};
+  }
+  gl.useProgram(blit.p);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,blit.t);
+  gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,gpuCanvas);
+  gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);
+  for(const [k,v] of [[gl.TEXTURE_MIN_FILTER,gl.NEAREST],[gl.TEXTURE_MAG_FILTER,gl.NEAREST],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,k,v);
+  gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,cv.width,cv.height);gl.disable(gl.DEPTH_TEST);gl.blendFunc(gl.ONE,gl.ZERO);
+  gl.bindBuffer(gl.ARRAY_BUFFER,blit.b);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
+  gl.drawArrays(gl.TRIANGLES,0,3);
+  gl.enable(gl.DEPTH_TEST);gl.useProgram(prog);
+}
+const renderBase=render;
+render=function(){
+  if(!built||!C.on||!C.pack||window.__noShade||!device){renderBase();return;}
+  const was=C.on;C.on=false;REC.list=[];REC.on=true;   /* ふつうに描きながら、描いた部品を記録する */
+  try{renderBase();}finally{REC.on=false;C.on=was;}
+  if(!REC.list.length)return;
+  try{drawPack(REC.list);}catch(e){console.warn('shader pack',e);built=null;say('描けませんでした: '+e.message,'Could not draw: '+e.message);}
+};
+if(window.__VD)window.__VD.render=render;
+
+/* ---------- 操作 ---------- */
+const box=el('shadeUI');if(!box||!window.__shade.ok)return;
+const mk=(tag,css,parent)=>{const e=document.createElement(tag);if(css)e.style.cssText=css;if(parent)parent.appendChild(e);return e;};
+const rows=el('shade_az').parentElement.parentElement,line=()=>mk('label','display:flex;gap:8px;align-items:center;margin-top:6px');
+const l1=line();T(mk('span','width:84px',l1),'シェーダー','Shader');
+const sel=mk('select','flex:1;min-width:0',l1);sel.id='packSel';
+rows.insertBefore(l1,rows.firstChild);
+const l2=mk('label','display:flex;gap:8px;align-items:center;margin-top:6px',rows);T(mk('span','width:84px',l2),'パックを追加','Add a pack');
+const file=mk('input','flex:1;min-width:0;font-size:11px',l2);file.type='file';file.accept='.zip';file.id='packFile';
+const extra=mk('div','',rows);
+const l3=mk('label','display:flex;gap:8px;align-items:center;margin-top:6px',extra);T(mk('span','width:84px',l3),'地面の種類','Ground type');
+const fsel=mk('select','flex:1;min-width:0',l3);fsel.id='packFloor';
+for(const [v,ja,en] of [['shadow','影だけ','Shadow only'],['block','草の床(パックの地形の効果)','Grass floor (terrain effects)']]){const o=mk('option','',fsel);o.value=v;T(o,ja,en);}
+const l4=mk('label','display:flex;gap:5px;align-items:center;margin-top:6px',extra);
+const sky=mk('input','',l4);sky.type='checkbox';sky.id='packSky';T(mk('span','',l4),'パックの空を背景にする','Use the pack’s sky as background');
+const del=mk('button','margin-top:6px',extra);del.type='button';T(del,'このパックを一覧から消す','Remove this pack from the list');
+const msg=mk('p','margin-top:6px',rows);msg.className='hint';msg.id='packMsg';
+const note=mk('p','margin-top:4px',rows);note.className='hint';
+T(note,'zip のパック(Shader Pack・apiVersion 5)は、このビューアー独自の方法で動かすため、ゲーム内の見た目とは違います。水の効果は出ません。WebGPU が必要です。',
+  'Zip packs (Shader Pack, apiVersion 5) run on this viewer’s own renderer, so they look different from the game. Water effects are not shown. Needs WebGPU.');
+function say(ja,en){T(msg,ja,en);}
+function list(){
+  sel.textContent='';
+  for(const [v,ja,en] of [['','標準の影','Standard shadows'],...packs.map(p=>[p.name,p.name,p.name])]){const o=mk('option','',sel);o.value=v;T(o,ja,en);}
+  if(!packs.some(p=>p.name===C.pack))C.pack='';
+  sel.value=C.pack;fsel.value=C.floor;sky.checked=C.sky;extra.style.display=C.pack?'':'none';
+}
+list();
+sel.onchange=()=>{C.pack=sel.value;save();list();say('','');activate();};
+fsel.onchange=()=>{C.floor=fsel.value;save();};
+sky.onchange=()=>{C.sky=sky.checked;save();};
+del.onclick=()=>{packs=packs.filter(p=>p.name!==C.pack);store('skinPacks',packs);C.pack='';built=null;save();list();say('','');};
+file.onchange=async()=>{
+  const f=file.files[0];if(!f)return;say('確かめています…','Checking…');
+  try{const {p,saved}=await addPack(f);C.pack=p.name;save();list();await activate();
+    if(!saved)say('適用しました(大きいので、次回は読み込み直してください)','Applied (too large to remember; add it again next time)');}
+  catch(e){say('読み込めませんでした: '+e.message,'Could not load: '+e.message);}
+  file.value='';
+};
+el('shadeOn').addEventListener('change',()=>activate());
+/* 透過で PNG を保存するときは、空を外して描き直してから保存する */
+const png=el('btnPNG'),oldClick=png.onclick;
+png.onclick=e=>{
+  if(!(built&&C.sky&&!el('bgPng').checked))return oldClick.call(png,e);
+  window.__exportClear=true;try{render();oldClick.call(png,e);}finally{window.__exportClear=false;render();}
+};
+window.__packs={add:addPack,activate,get built(){return !!built;},get error(){return lastError;},compile,list:()=>packs.map(p=>p.name),refresh:list};
+activate();
 })();
 </script>
 </body>
