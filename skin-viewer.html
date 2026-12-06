@@ -146,13 +146,31 @@ input[type=range]{accent-color:var(--ac2)}.jrow input[type=range]{accent-color:#
 @media(max-width:900px){.ctrlpanel{background:var(--panel)}}
 @media(min-width:901px){.wrap{padding-top:12px}h1{font-size:22px}.lead{margin:6px 0 0}.flow{flex-wrap:nowrap;overflow-x:auto;margin:8px 0 0;gap:6px;scrollbar-width:thin}.chip{white-space:nowrap}.grid{margin-top:10px}#backLink{padding:5px 12px!important;font-size:12.5px!important}.wrap>div:first-child{margin-bottom:6px!important}}
 
+/* ===== 調整2: 黄色を減らし、本家の「上下に帯のあるボタン」+ 青の選択色へ ===== */
+:root{--ac:#8fc8ff;--ac2:#4f94f1}
+button{border:1px solid var(--line);border-top:3px solid #7f90c8;border-bottom:3px solid #1a2036;background:#46568a;padding-top:3px;padding-bottom:3px}
+button:hover{background:#5668a3}
+button:active{transform:translateY(1px);box-shadow:none}
+button.on,.cptabs button.on{background:#4f94f1;border-top-color:#a9d0ff;border-bottom-color:#2a5fb0;color:#fff}
+button.on:hover{background:#63a3ff}
+/* 金色は「決定系」(追加・保存・出力・主ボタン)だけ */
+button.primary,#itemAdd,.cptab button[id*=save],.cptab button[id*=Save],.cptab button[id*=dl],.cptab button[id*=export]{background:#ffb914;border-top-color:#fcd373;border-bottom-color:#b6830e;color:#fff}
+.langbtn{background:#4f94f1!important;border-top:3px solid #a9d0ff!important;border-bottom:3px solid #2a5fb0!important}
+.card h3,.howto h2,.chip b,.cpstat,.catv,.jrow .ax,.pickHead b{color:var(--ac)}
+input[type=range],.jrow input[type=range]{accent-color:#4f94f1}
+.tag{background:#4f94f1;border-top:3px solid #a9d0ff;border-bottom:3px solid #2a5fb0;padding:0 10px}
+#backLink{border-top:3px solid #7f90c8!important;border-bottom:3px solid #1a2036!important;background:#46568a!important}
+/* 本家のサイドバーのように、パネルを少し暗く・見出しを帯に */
+.ctrlpanel{background:#2a3148}
+.cphead{background:#303a59;margin:-10px -12px 10px;padding:8px 12px;border-bottom:1px solid var(--line)}
+.joint,.card{background:#303a59}
 </style>
 </head>
 <body>
 <a class="langbtn" id="langBtn" href="#" role="button"></a>
 <div class="wrap">
   <div style="margin-bottom:12px"><a id="backLink" data-i="back" href="https://venus-builder.github.io/bloxd-watch-site/" style="display:inline-flex;align-items:center;gap:7px;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:8px 16px;font-size:13.5px;font-weight:600;color:var(--tx);text-decoration:none">← bloxd.io 更新ウォッチ に戻る</a></div>
-  <h1><span data-i="h1">Bloxd スキンビューア</span> <span class="tag" data-i="tagReal">実素材版</span> <span class="tag" id="verStamp" style="font-weight:700">v2026.12.06-22:52</span></h1>
+  <h1><span data-i="h1">Bloxd スキンビューア</span> <span class="tag" data-i="tagReal">実素材版</span> <span class="tag" id="verStamp" style="font-weight:700">v2026.12.06-23:20</span></h1>
   <p class="lead" data-i="lead">bloxd.io の配信 JS に同梱されていた<b>公式プレイヤーモデル(Player_Model.glb)と公式テクスチャアトラス(Player_Atlas.png)</b>をそのまま抽出し、ゲームと同じ「コスメ層 + アトラスUV」方式で描画するデモです。表示中のキャラは公式テクスチャの生データです。</p>
   <div class="flow">
     <div class="chip" data-i="chip1"><b>①素材</b>配信JS内のbase64から実アトラス(2048×2048・660部品)と実GLBモデルを抽出</div>
