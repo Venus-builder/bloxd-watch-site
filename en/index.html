@@ -69,14 +69,27 @@ pre{white-space:pre-wrap;word-break:break-word;font:12px/1.55 ui-monospace,Conso
 <p><a class="rbtn" href="ref/">📚 Detailed analysis documents</a><a class="rbtn" href="seedmap/map.html">🗺️ Seed map</a><a class="rbtn" href="guide/enchant.html">✨ Enchantment quick table</a> <a class="rbtn" href="guide/enchant-best.html">🏆 Best enchantment combinations</a> <a class="rbtn" href="guide/world.html">🌍 How worlds are generated</a></p></div></div>
 <main>
 <section class="status">
-<div class="stat"><b>Last checked</b><span id="lc">2026-12-06 00:00 UTC</span></div>
-<div class="stat"><b>Current build</b><span>03psyh</span></div>
-<div class="stat"><b>Updates detected</b><span>83</span></div>
-<div class="stat"><b>Last update</b><span>2026-12-04 18:00 UTC</span></div>
+<div class="stat"><b>Last checked</b><span id="lc">2026-12-06 21:16 UTC</span></div>
+<div class="stat"><b>Current build</b><span>g2svyd</span></div>
+<div class="stat"><b>Updates detected</b><span>84</span></div>
+<div class="stat"><b>Last update</b><span>2026-12-06 21:16 UTC</span></div>
 </section>
 <h2>✨ Updates and in-game changes</h2>
 <article class="upd latest">
-<div class="meta"><span class="new">Latest</span><time>2026-12-04 18:00 UTC</time><span class="build">tjvbl → 03psyh</span></div>
+<div class="meta"><span class="new">Latest</span><time>2026-12-06 21:16 UTC</time><span class="build">03psyh → g2svyd</span></div>
+<h3>Build updated from 03psyh to g2svyd</h3>
+<div class="chips"></div>
+
+
+<p class="muted">An English summary has not been written for this update yet. The Japanese version has one if it is available.</p>
+
+
+<details class="dev"><summary>🔧 Technical details (you can usually skip this)</summary><dl>
+<dt>Build</dt><dd>03psyh / 04fd175c → g2svyd / 62c6887b</dd>
+<dt>main.js strings</dt><dd>5600 added / 6682 removed. Renamed variables create many apparent differences, so this is not the same as in-game changes.</dd>
+<dt>Chunks</dt><dd>0 added / 0 removed / 744 changed (every file name changes when the build changes, so the "changed" count means little)</dd></dl></details></article>
+<article class="upd">
+<div class="meta"><time>2026-12-04 18:00 UTC</time><span class="build">tjvbl → 03psyh</span></div>
 <h3>No in-game wording change; code rebuilt. Build tjvbl to 03psyh.</h3>
 <div class="chips"></div>
 <div class="pts"><div class="pt player"><div class="ico">🔍</div><div class="ptb">
@@ -734,40 +747,22 @@ pre{white-space:pre-wrap;word-break:break-word;font:12px/1.55 ui-monospace,Conso
 <dt>Build</dt><dd>7zvlu / 7df130a9 → c6gaap / 4d6587ec</dd>
 <dt>main.js strings</dt><dd>4660 added / 5676 removed. Renamed variables create many apparent differences, so this is not the same as in-game changes.</dd>
 <dt>Chunks</dt><dd>0 added / 0 removed / 396 changed (every file name changes when the build changes, so the "changed" count means little)</dd></dl></details></article>
-<article class="upd">
-<div class="meta"><time>2026-11-24 20:30 UTC</time><span class="build">yma3ej → 7zvlu</span></div>
-<h3>Only the wording of payment history messages changed (undone to removed). Build 7zvlu.</h3>
-<div class="chips"><span class="chip chg">~ 10 rewritten</span></div>
-<div class="pts"><div class="pt player"><div class="ico">💳</div><div class="ptb">
-<div class="ptt"><span class="who">Players</span><h4>Payment history: &quot;undone&quot; is now &quot;removed&quot; (10 messages)</h4></div>
-<p>Messages shown when a purchase or gift is reversed (SuperGems taken back, refunded or charged back) were reworded. The meaning is the same.</p>
-<span class="cert">Confidence: Wording is certain</span></div></div><div class="pt player"><div class="ico">🔧</div><div class="ptb">
-<div class="ptt"><span class="who">Under the hood</span><h4>A rebuild (7zvlu)</h4></div>
-<p>Same number of files; only hashes changed. main.js grew by about 27 KB.</p>
-<span class="cert">Confidence: Numbers are certain</span></div></div></div>
-
-
-
-<details class="en"><summary>📖 Original in-game text (added, rewritten and removed lines)</summary><details class="sec"><summary><span>paymentHistory</span><em>+0 ~10 -0</em></summary><ul class="diff"><li class="c"><i>~</i><div><code>premiumCurrencyGiftReceivedRevoked</code><p class="from">The gift of {{items}} from {{playerName}} was taken back because their payment was cancelled</p><p>The gift of {{items}} from {{playerName}} was removed because its payment was taken back</p></div></li><li class="c"><i>~</i><div><code>storePurchaseRevoked</code><p class="from">Your purchase of {{items}} was undone because the SuperGems you paid with were taken back</p><p>Your purchase of {{items}} was removed because the SuperGems you paid with were taken back</p></div></li><li class="c"><i>~</i><div><code>storePurchaseRevokedRefund</code><p class="from">Your purchase of {{items}} was undone because your SuperGem payment was refunded</p><p>Your purchase of {{items}} was removed because your SuperGem payment was refunded</p></div></li><li class="c"><i>~</i><div><code>storePurchaseRevokedChargeback</code><p class="from">Your purchase of {{items}} was undone because your SuperGem payment was charged back</p><p>Your purchase of {{items}} was removed because your SuperGem payment was charged back</p></div></li><li class="c"><i>~</i><div><code>storePurchaseGiftSentRevoked</code><p class="from">Your gift of {{items}} to {{playerName}} was undone because the SuperGems you paid with were taken back</p><p>Your gift of {{items}} was removed from {{playerName}} because the SuperGems you paid with were taken back</p></div></li><li class="c"><i>~</i><div><code>storePurchaseGiftSentRevokedRefund</code><p class="from">Your gift of {{items}} to {{playerName}} was undone because your SuperGem payment was refunded</p><p>Your gift of {{items}} was removed from {{playerName}} because your SuperGem payment was refunded</p></div></li><li class="c"><i>~</i><div><code>storePurchaseGiftSentRevokedChargeback</code><p class="from">Your gift of {{items}} to {{playerName}} was undone because your SuperGem payment was charged back</p><p>Your gift of {{items}} was removed from {{playerName}} because your SuperGem payment was charged back</p></div></li><li class="c"><i>~</i><div><code>storePurchaseGiftReceivedRevoked</code><p class="from">The gift of {{items}} from {{playerName}} was undone because the payment for the SuperGems they paid with was cancelled</p><p>The gift of {{items}} from {{playerName}} was removed because its payment was taken back</p></div></li><li class="c"><i>~</i><div><code>storePurchaseGiftReceivedRevokedRefund</code><p class="from">The gift of {{items}} from {{playerName}} was undone because your payment for the SuperGems you gave them was refunded</p><p>The gift of {{items}} from {{playerName}} was removed because you refunded the SuperGems you gave them</p></div></li><li class="c"><i>~</i><div><code>storePurchaseGiftReceivedRevokedChargeback</code><p class="from">The gift of {{items}} from {{playerName}} was undone because your payment for the SuperGems you gave them was charged back</p><p>The gift of {{items}} from {{playerName}} was removed because you charged back the SuperGems you gave them</p></div></li></ul></details></details>
-<details class="dev"><summary>🔧 Technical details (you can usually skip this)</summary><dl>
-<dt>Build</dt><dd>yma3ej / f92ebd70 → 7zvlu / 7df130a9</dd>
-<dt>main.js strings</dt><dd>5114 added / 5101 removed. Renamed variables create many apparent differences, so this is not the same as in-game changes.</dd>
-<dt>Chunks</dt><dd>0 added / 0 removed / 396 changed (every file name changes when the build changes, so the "changed" count means little)</dd></dl></details></article>
 <details class="trace"><summary><span>🔍 Server traces (automatic check)</span></summary>
-<div class="en"><p class="muted">Observations of publicly served files, taken at every update. The inside of the server is not visible. Checked at 2026-12-06 21:01 UTC.</p>
+<div class="en"><p class="muted">Observations of publicly served files, taken at every update. The inside of the server is not visible. Checked at 2026-12-06 21:16 UTC.</p>
 <dl><dt>Origin "Server" header</dt><dd>nginx/1.24.0 (Ubuntu) (from the 404 page of a missing file)</dd>
 <dt>Source maps</dt><dd>none served (all 404)</dd>
 <dt>Workers</dt><dd>none</dd>
 <dt>Game chunk</dt><dd>not found (of ? chunks)</dd></dl>
-<p class="muted">Recent changes:</p><ul><li>2026-12-04 18:01 UTC Build: tjvbl → 03psyh</li><li>2026-12-04 17:01 UTC Build: d74n7s → tjvbl</li><li>2026-12-04 15:31 UTC Build: gn1nl → d74n7s</li><li>2026-12-03 16:31 UTC Build: rnibpp → gn1nl</li><li>2026-12-02 16:01 UTC Build: 31brog → rnibpp</li><li>2026-12-01 19:01 UTC Build: 1zrnn8 → 31brog</li><li>2026-12-01 16:01 UTC Build: 2goem → 1zrnn8</li><li>2026-12-01 02:01 UTC Build: qj933q → 2goem</li></ul></div></details>
+<p class="muted">Recent changes:</p><ul><li>2026-12-06 21:16 UTC Build: 03psyh → g2svyd</li><li>2026-12-04 18:01 UTC Build: tjvbl → 03psyh</li><li>2026-12-04 17:01 UTC Build: d74n7s → tjvbl</li><li>2026-12-04 15:31 UTC Build: gn1nl → d74n7s</li><li>2026-12-03 16:31 UTC Build: rnibpp → gn1nl</li><li>2026-12-02 16:01 UTC Build: 31brog → rnibpp</li><li>2026-12-01 19:01 UTC Build: 1zrnn8 → 31brog</li><li>2026-12-01 16:01 UTC Build: 2goem → 1zrnn8</li></ul></div></details>
 <details class="trace"><summary><span>📐 Game number changes (automatic check)</span></summary>
 <div class="en"><p class="muted">Weapon, bow and armor numbers (damage, range, knockback, defence and so on) and ore generation are compared with the previous build every time the build changes. This catches balance changes that are not visible in the text. Recording began at 890cfc; 209 items are tracked now.</p>
 <p class="muted">No number has changed since recording began.</p></div></details>
 <details class="trace"><summary><span>🔢 Block and item ID changes</span></summary>
-<div class="en"><p class="muted">Every block and item has a numeric ID in the game. When a new one is inserted, the IDs after it shift. Check this if your world code or saved data uses raw IDs. The source is a third-party list (imu31465/Bloxd-Entries-Data) produced by running the game code. It currently has 10201 entries (their build 03psyh, the same build as ours).</p>
+<div class="en"><p class="muted">Every block and item has a numeric ID in the game. When a new one is inserted, the IDs after it shift. Check this if your world code or saved data uses raw IDs. The source is a third-party list (imu31465/Bloxd-Entries-Data) produced by running the game code. It currently has 10201 entries (their build 03psyh, which differs from the build we see (g2svyd; waiting for their update)).</p>
 <p class="muted">2026-12-04 18:01 UTC (tjvbl → 03psyh, 10201 → 10201 entries)</p><ul></ul><p class="muted">2026-12-04 17:01 UTC (d74n7s → tjvbl, 10201 → 10201 entries)</p><ul></ul><p class="muted">2026-12-04 15:31 UTC (gn1nl → d74n7s, 10201 → 10201 entries)</p><ul></ul><p class="muted">2026-12-03 16:31 UTC (rnibpp → gn1nl, 10201 → 10201 entries)</p><ul></ul><p class="muted">2026-12-02 16:01 UTC (31brog → rnibpp, 10118 → 10201 entries)</p><ul><li>Added: Dash Road 12 (8579), Dash Lane Line 12 (8580), Dash Road 14 (8581), Dash Lane Line 14 (8582), Dash Road 16 (8583), Dash Lane Line 16 (8584), Dash Road 18 (8585), Dash Lane Line 18 (8586), Dash Road 20 (8587), Dash Lane Line 20 (8588), Dash Road 22 (8589), Dash Lane Line 22 (8590), Dash Road 24 (8591), Dash Lane Line 24 (8592), Dash Road 26 (8593), Dash Lane Line 26 (8594), Dash Road 28 (8595), Dash Lane Line 28 (8596), Dash Road 30 (8597), Dash Lane Line 30 (8598), Dash Centre Line 12 (8599), Dash Centre Line 14 (8600), Dash Centre Line 16 (8601), Dash Centre Line 18 (8602), Dash Centre Line 20 (8603), Dash Centre Line 22 (8604), Dash Centre Line 24 (8605), Dash Centre Line 26 (8606), Dash Centre Line 28 (8607), Dash Centre Line 30 (8608), Dash Road 32 (8609), Dash Lane Line 32 (8610), Dash Centre Line 32 (8611), Dash Road 34 (8612), Dash Lane Line 34 (8613), Dash Centre Line 34 (8614), Dash Road 36 (8615), Dash Lane Line 36 (8616), Dash Centre Line 36 (8617), Dash Road 38 (8618), Dash Lane Line 38 (8619), Dash Centre Line 38 (8620), Dash Road 40 (8621), Dash Lane Line 40 (8622), Dash Centre Line 40 (8623), Dash Road 42 (8624), Dash Lane Line 42 (8625), Dash Centre Line 42 (8626), Dash Road 44 (8627), Dash Lane Line 44 (8628), Dash Centre Line 44 (8629), INTERNAL_MESH_Dash Off Roader Silhouette (10169), INTERNAL_MESH_Dash Hovercraft Silhouette (10170), INTERNAL_MESH_Dash Armored Car Silhouette (10171), INTERNAL_MESH_Dash Motorcycle Silhouette (10172), INTERNAL_MESH_Dash Muscle Car Silhouette (10173), INTERNAL_MESH_Dash Truck Silhouette (10174), INTERNAL_MESH_Dash Monster Truck Silhouette (10175), INTERNAL_MESH_Dash F1 Racer Silhouette (10176), INTERNAL_MESH_Dash Police Interceptor Silhouette (10177), INTERNAL_MESH_Dash Amphibious Buggy Silhouette (10178), INTERNAL_MESH_Dash City Mini Silhouette (10179), INTERNAL_MESH_Dash Driver 0 (10180), INTERNAL_MESH_Dash Driver 1 (10181), INTERNAL_MESH_Dash Driver 2 (10182), INTERNAL_MESH_Dash Driver 3 (10183), INTERNAL_MESH_Dash Driver 4 (10184), City Mini (10185), INTERNAL_MESH_City Mini (10186), Muscle Car (10187), INTERNAL_MESH_Muscle Car (10188), Police Car (10189), INTERNAL_MESH_Police Car (10190), F1 Racer (10191), INTERNAL_MESH_F1 Racer (10192), Truck (10193), INTERNAL_MESH_Truck (10194), Monster Truck (10195), INTERNAL_MESH_Monster Truck (10196), Amphibious Buggy (10197), INTERNAL_MESH_Amphibious Buggy (10198), Motorcycle (10199), INTERNAL_MESH_Motorcycle (10200)</li><li>IDs that shifted: 1539 (mostly +51). Examples: Wood Pickaxe: 8579 → 8630, Stone Pickaxe: 8580 → 8631, Iron Pickaxe: 8581 → 8632</li></ul><p class="muted">2026-12-01 19:01 UTC (1zrnn8 → 31brog, 10118 → 10118 entries)</p><ul></ul><p class="muted">2026-12-01 16:01 UTC (2goem → 1zrnn8, 10114 → 10118 entries)</p><ul><li>Added: Red Present (8575), Green Present (8576), Blue Present (8577), Yellow Present (8578)</li><li>IDs that shifted: 1539 (mostly +4). Examples: Wood Pickaxe: 8575 → 8579, Stone Pickaxe: 8576 → 8580, Iron Pickaxe: 8577 → 8581</li></ul><p class="muted">2026-12-01 02:01 UTC (qj933q → 2goem, 10114 → 10114 entries)</p><ul></ul></div></details>
 <h2>🕒 Check history</h2>
-<div class="tablewrap"><table><tr><td>2026-12-06 00:00 UTC</td><td><span class="tag ok">no change</span></td><td>03psyh</td></tr>
+<div class="tablewrap"><table><tr><td>2026-12-06 21:16 UTC</td><td><span class="tag chg">updated</span></td><td>strings +5600/-6682</td></tr>
+<tr><td>2026-12-06 00:00 UTC</td><td><span class="tag ok">no change</span></td><td>03psyh</td></tr>
 <tr><td>2026-12-05 00:00 UTC</td><td><span class="tag ok">no change</span></td><td>03psyh</td></tr>
 <tr><td>2026-12-04 18:00 UTC</td><td><span class="tag chg">updated</span></td><td>strings +7730/-6022</td></tr>
 <tr><td>2026-12-04 17:00 UTC</td><td><span class="tag chg">updated</span></td><td>strings +6092/-7561</td></tr>
@@ -865,8 +860,7 @@ pre{white-space:pre-wrap;word-break:break-word;font:12px/1.55 ui-monospace,Conso
 <tr><td>2026-11-08 00:00 UTC</td><td><span class="tag ok">no change</span></td><td>v98qt8</td></tr>
 <tr><td>2026-11-07 00:00 UTC</td><td><span class="tag ok">no change</span></td><td>v98qt8</td></tr>
 <tr><td>2026-11-06 16:00 UTC</td><td><span class="tag chg">updated</span></td><td>strings +13323/-7504</td></tr>
-<tr><td>2026-11-06 00:00 UTC</td><td><span class="tag ok">no change</span></td><td>sgjjk6r</td></tr>
-<tr><td>2026-11-05 18:30 UTC</td><td><span class="tag chg">updated</span></td><td>strings +5767/-5434</td></tr></table></div>
+<tr><td>2026-11-06 00:00 UTC</td><td><span class="tag ok">no change</span></td><td>sgjjk6r</td></tr></table></div>
 <footer class="muted">Checks run automatically about every 30 minutes (and within a minute of a new build when the watcher is up). The table keeps only the times something changed, plus one "no change" per day. The skin viewer tool is Japanese only (a separate page with the official model embedded).</footer>
 </main>
 <script>
