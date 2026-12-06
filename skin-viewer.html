@@ -90,13 +90,69 @@ label.chk{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--sub
 .howto code{background:#10131f;border:1px solid var(--line);border-radius:5px;padding:1px 6px;font-size:12.5px;color:#c9d2ff}
 .note{color:var(--sub);font-size:13px}
 .langbtn{position:fixed;top:10px;right:12px;z-index:99999;display:inline-block;padding:4px 12px;border-radius:6px;background:#4de2d4;color:#06201e;font:700 13px/1.6 system-ui,"Yu Gothic UI",sans-serif;text-decoration:none;border:1px solid rgba(0,0,0,.25);box-shadow:0 2px 0 rgba(0,0,0,.35)}.langbtn:hover{filter:brightness(1.08)}@media (prefers-color-scheme:light){.langbtn{background:#0b8c83;color:#fff}}
+/* ===== bloxd.io 本家風UI(見た目だけ。色・角・影・文字ふちは本家の画面に合わせた近似) ===== */
+:root{--bg:#22283b;--bg2:#2a3148;--panel:#303a59;--line:#0f0f0f;--tx:#fff;--sub:#b9c2e0;--ac:#ffd24a;--ac2:#ffb914;--bx:rgba(0,0,0,.32) 2.4px 3px 0 0;--ol:#1a2036}
+body{background:var(--bg);color:var(--tx);font-family:Rubik,-apple-system,BlinkMacSystemFont,"Segoe UI","Yu Gothic UI",Meiryo,Roboto,Arial,sans-serif;font-weight:600;line-height:1.5}
+h1,.card h3,.howto h2,.cphead,.cptitle{text-shadow:-1px -1px 0 var(--ol),-1px 0 0 var(--ol),-1px 1px 0 var(--ol),0 -1px 0 var(--ol),0 1px 0 var(--ol),1px -1px 0 var(--ol),1px 0 0 var(--ol),1px 1px 0 var(--ol)}
+.wrap{max-width:1320px}
+h1{font-size:26px}
+.tag{background:#3b6fd4;color:#fff;border:1px solid var(--line);border-radius:0;box-shadow:var(--bx);font-weight:700}
+.tag#verStamp{background:var(--panel);color:var(--sub)}
+.lead{color:var(--sub);font-weight:500;font-size:13.5px}
+.chip{background:var(--bg2);border:1px solid var(--line);border-radius:0;font-weight:500;font-size:12px;padding:6px 10px;color:var(--sub)}
+.chip b{color:var(--ac)}
+#backLink{background:var(--panel)!important;border:1px solid var(--line)!important;border-radius:0!important;box-shadow:var(--bx);text-shadow:-1px -1px 0 var(--ol),1px 1px 0 var(--ol)}
+.langbtn{background:var(--ac2)!important;color:#fff!important;border:1px solid var(--line)!important;border-radius:0!important;box-shadow:var(--bx)!important;text-shadow:-1px -1px 0 var(--ol),1px 1px 0 var(--ol)}
+/* ボタン: 本家の NewButton(角ばり・濃い縁・横下にずれた影・文字ふち)。選択中は金色 */
+button{background:#3d4a73;color:#fff;border:1px solid var(--line);border-radius:0;box-shadow:var(--bx);font-weight:600;border-top-color:#6f7fb4;border-bottom-color:#1c2237;text-shadow:-1px -1px 0 var(--ol),1px 1px 0 var(--ol)}
+button:hover{background:#4a5a8d}
+button:active{transform:translate(1px,2px);box-shadow:none}
+button.primary,button.on,.cptabs button.on{background:var(--ac2);border-color:var(--line);border-top-color:#fcd373;border-bottom-color:#b6830e;color:#fff}
+button.on:hover,button.primary:hover{background:#ffc43a}
+.cptabs button:disabled{opacity:.4}
+/* パネル類 */
+.cvbox{background:linear-gradient(180deg,#9fd0f6 0%,#c8e6fb 55%,#dff1e2 100%);border:1px solid var(--line);border-radius:0;box-shadow:var(--bx)}
+canvas{border-radius:0}
+.card,.howto,.joint,.pickBox{background:var(--panel);border:1px solid var(--line);border-radius:0;box-shadow:var(--bx)}
+.card h3,.howto h2{color:var(--ac)}
+.howto{font-weight:500}
+.howto code{background:var(--bg);border-radius:0;color:#cfe0ff}
+.hint,.note{color:var(--sub);font-weight:500}
+.msg{color:#9de6ff}.msg.ok{color:#8bf58b}
+#zoomCtl button{border-radius:0;width:42px;height:42px;background:#3d4a73;color:#fff}
+input[type=text],textarea,select,.ctrlpanel input[type=text],.ctrlpanel textarea,.cstmrow select,#itemName{background:var(--bg)!important;color:#fff!important;border:1px solid var(--line)!important;border-radius:0!important;font-weight:600;font-family:inherit}
+select{padding:3px 5px}
+input[type=range]{accent-color:var(--ac2)}.jrow input[type=range]{accent-color:#ffb914}.catv{color:var(--ac)}
+.jrow .ax{color:var(--ac)}
+.catl{color:var(--sub)}.catv{color:var(--ac)}
+.cpstat{color:var(--ac)}
+.pickOv{background:rgba(26,31,46,.8)}
+.pickItem{background:var(--bg2);border-radius:0}
+.pickItem:hover{border-color:var(--ac2)}
+.pickItem img{border-radius:0}
+.pickHead b{color:var(--ac)}
+/* コントロールパネル: キャンバスの上に重ねず、PCでは右側の専用の列に置く(キャラが隠れない) */
+.ctrlpanel{background:var(--panel);border:1px solid var(--line);border-radius:0;box-shadow:var(--bx);backdrop-filter:none;padding:10px 12px 12px;font-size:13px}
+.cphead{font-size:14px;color:#fff;cursor:default;padding:2px 2px 8px}
+.cpwrap{font-size:13px;scrollbar-width:thin;scrollbar-color:#6f7fb4 var(--bg)}
+.ctrlpanel button{font-size:12.5px;padding:5px 10px}
+.cptabs button{font-size:13px;padding:6px 4px}
+@media(min-width:901px){
+  .grid{grid-template-columns:1fr}
+  .stage{max-width:none;display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:14px;align-items:start}
+  .ctrlpanel{position:sticky!important;left:auto!important;top:10px!important;bottom:auto!important;width:auto;max-height:calc(100vh - 20px);z-index:6}
+  .cphead{cursor:default}
+}
+@media(max-width:900px){.ctrlpanel{background:var(--panel)}}
+@media(min-width:901px){.wrap{padding-top:12px}h1{font-size:22px}.lead{margin:6px 0 0}.flow{flex-wrap:nowrap;overflow-x:auto;margin:8px 0 0;gap:6px;scrollbar-width:thin}.chip{white-space:nowrap}.grid{margin-top:10px}#backLink{padding:5px 12px!important;font-size:12.5px!important}.wrap>div:first-child{margin-bottom:6px!important}}
+
 </style>
 </head>
 <body>
 <a class="langbtn" id="langBtn" href="#" role="button"></a>
 <div class="wrap">
   <div style="margin-bottom:12px"><a id="backLink" data-i="back" href="https://venus-builder.github.io/bloxd-watch-site/" style="display:inline-flex;align-items:center;gap:7px;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:8px 16px;font-size:13.5px;font-weight:600;color:var(--tx);text-decoration:none">← bloxd.io 更新ウォッチ に戻る</a></div>
-  <h1><span data-i="h1">Bloxd スキンビューア</span> <span class="tag" data-i="tagReal">実素材版</span> <span class="tag" id="verStamp" style="font-weight:700">v2026.12.05-18:18</span></h1>
+  <h1><span data-i="h1">Bloxd スキンビューア</span> <span class="tag" data-i="tagReal">実素材版</span> <span class="tag" id="verStamp" style="font-weight:700">v2026.12.06-22:52</span></h1>
   <p class="lead" data-i="lead">bloxd.io の配信 JS に同梱されていた<b>公式プレイヤーモデル(Player_Model.glb)と公式テクスチャアトラス(Player_Atlas.png)</b>をそのまま抽出し、ゲームと同じ「コスメ層 + アトラスUV」方式で描画するデモです。表示中のキャラは公式テクスチャの生データです。</p>
   <div class="flow">
     <div class="chip" data-i="chip1"><b>①素材</b>配信JS内のbase64から実アトラス(2048×2048・660部品)と実GLBモデルを抽出</div>
