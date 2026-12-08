@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>テクスチャ&シェーダービューアー | bloxd.io 更新ウォッチ</title>
+<style>
+:root{--bg:#22283b;--bg2:#2a3148;--panel:#303a59;--line:#0f0f0f;--tx:#fff;--sub:#b9c2e0;--ac:#8fc8ff;--blue:#4f94f1;--gold:#ffb914;--ol:#1a2036;--bx:rgba(0,0,0,.32) 2.4px 3px 0 0}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--tx);font-family:Rubik,-apple-system,BlinkMacSystemFont,"Segoe UI","Yu Gothic UI",Meiryo,Roboto,Arial,sans-serif;font-weight:600;font-size:13px}
+.ol{text-shadow:-1px -1px 0 var(--ol),-1px 0 0 var(--ol),-1px 1px 0 var(--ol),0 -1px 0 var(--ol),0 1px 0 var(--ol),1px -1px 0 var(--ol),1px 0 0 var(--ol),1px 1px 0 var(--ol)}
+#stage{position:fixed;inset:0 400px 0 0;background:#000}
+#cv{width:100%;height:100%;display:block;cursor:crosshair}
+#panel{position:fixed;top:0;right:0;bottom:0;width:400px;background:var(--bg2);border-left:1px solid var(--line);display:flex;flex-direction:column}
+#panel.hide{display:none}#panel.hide~#stage{inset:0}
+.head{background:var(--panel);padding:9px 12px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px;font-size:14px}
+.head b{flex:1}
+.tabs{display:flex;gap:4px;padding:8px 10px 0}
+.tabs button{flex:1}
+.body{flex:1;overflow-y:auto;padding:10px 12px 16px;scrollbar-width:thin;scrollbar-color:#6f7fb4 var(--bg)}
+.sec{display:none}.sec.on{display:block}
+button{background:#46568a;color:#fff;border:1px solid var(--line);border-top:3px solid #7f90c8;border-bottom:3px solid #1a2036;border-radius:0;box-shadow:var(--bx);font:inherit;padding:3px 10px;cursor:pointer;text-shadow:-1px -1px 0 var(--ol),1px 1px 0 var(--ol)}
+button:hover{background:#5668a3}button:active{transform:translateY(1px);box-shadow:none}
+button.on{background:var(--blue);border-top-color:#a9d0ff;border-bottom-color:#2a5fb0}
+button.gold{background:var(--gold);border-top-color:#fcd373;border-bottom-color:#b6830e}
+select,input[type=text]{background:var(--bg);color:#fff;border:1px solid var(--line);border-radius:0;font:inherit;padding:4px 6px;min-width:0}
+input[type=range]{accent-color:var(--blue);width:100%}
+h3{font-size:12px;color:var(--ac);margin:12px 0 6px}
+h3:first-child{margin-top:0}
+.row{display:flex;gap:6px;align-items:center;margin:5px 0;flex-wrap:nowrap}.row.wrap{flex-wrap:wrap}
+.row>label{width:92px;color:var(--sub);flex:none}
+.row>select,.row>input[type=text]{flex:1}
+.row .val{width:48px;text-align:right;color:var(--sub);flex:none;font-variant-numeric:tabular-nums}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.hint{color:var(--sub);font-weight:500;font-size:12px;line-height:1.5;margin:6px 0}
+.card{background:var(--panel);border:1px solid var(--line);box-shadow:var(--bx);padding:8px 10px;margin:8px 0}
+#err{display:none;background:#5a1f2b;border:1px solid #0f0f0f;border-left:4px solid #ff5a6e;padding:8px 10px;margin:8px 0;font-weight:500;font-size:12px;white-space:pre-wrap;word-break:break-word}
+#err code{display:block;margin-top:4px;color:#ffd0d6;font-family:Consolas,monospace}
+.ok{color:#8bf58b}
+#hud{position:fixed;left:10px;top:10px;pointer-events:none;line-height:1.5}
+#hud div{background:rgba(26,31,46,.7);padding:2px 8px;margin-bottom:3px;display:inline-block;border:1px solid var(--line)}
+#hud .l{display:block}
+#help{position:fixed;left:10px;bottom:10px;background:rgba(26,31,46,.75);border:1px solid var(--line);padding:6px 10px;font-weight:500;font-size:12px;color:var(--sub);pointer-events:none;max-width:60vw}
+#cross{position:fixed;left:calc(50% - 100px);top:50%;width:2px;height:2px;pointer-events:none}
+#cross:before,#cross:after{content:"";position:absolute;background:#fff;mix-blend-mode:difference}
+#cross:before{left:-8px;width:18px;height:2px;top:0}#cross:after{top:-8px;height:18px;width:2px;left:0}
+#toggle{position:fixed;right:410px;top:10px;z-index:5}
+#panel.hide~#toggle{right:10px}
+#view2d{position:fixed;right:452px;top:10px;z-index:5}.nopanel #view2d{right:52px}
+.map2d #hud,.map2d #help,.map2d #cross{display:none}
+#drop{display:none;position:fixed;inset:0;background:rgba(79,148,241,.25);border:3px dashed var(--blue);z-index:20;align-items:center;justify-content:center;font-size:22px}
+#back{position:fixed;left:10px;bottom:52px;z-index:6;color:#fff;background:rgba(26,31,46,.85);border:1px solid #0f0f0f;padding:4px 10px;text-decoration:none}
+#packbtn{position:fixed;right:410px;bottom:10px;z-index:6;background:#ffb914;color:#1a2036;border:1px solid #0f0f0f;padding:6px 12px;cursor:pointer}.nopanel #packbtn{right:10px}
+#hud{top:10px}
+@media (max-width:720px){#panel{width:62vw}#stage{right:62vw!important}#toggle{right:calc(62vw + 10px)!important}#view2d{right:calc(62vw + 52px)!important}#packbtn{right:calc(62vw + 6px);font-size:11px}#help{display:none}.nopanel #toggle{right:10px!important}.nopanel #view2d{right:52px!important}.nopanel #packbtn{right:10px}}
+</style>
+<style id="langcss">.langbtn{position:fixed;top:10px;right:12px;z-index:99999;display:inline-block;padding:4px 12px;border-radius:6px;background:#4de2d4;color:#06201e;font:700 13px/1.6 system-ui,"Yu Gothic UI",sans-serif;text-decoration:none;border:1px solid rgba(0,0,0,.25);box-shadow:0 2px 0 rgba(0,0,0,.35)}.langbtn:hover{filter:brightness(1.08)}@media (prefers-color-scheme:light){.langbtn{background:#0b8c83;color:#fff}}</style></head>
+<body><a class="langbtn" href="../en/index.html" hreflang="en" title="English top page (this page is not translated yet)">English</a>
+<div id="stage"><canvas id="cv"></canvas><div id="cross"></div></div>
+<div id="hud"></div>
+<div id="help">クリックで操作開始(Esc で解除) / WASD 移動・Space 上・Shift 下 / ホイール 速さ / <b>B</b> シェーダーON/OFF比較 / <b>T</b> 標準テクスチャ比較 / <b>P</b> スクリーンショット</div>
+<div id="panel">
+  <div class="head ol"><b>シェーダー&テクスチャビューア</b><span id="fps" style="font-size:12px;color:#b9c2e0">-</span></div>
+  <div class="tabs" id="tabs"></div>
+  <div class="body" id="body"></div>
+</div>
+<button id="toggle" title="パネルの表示切替">≡</button>
+<button id="view2d" class="gold">2D の地図</button>
+<div id="drop" class="ol">シェーダーパックの zip をここに置いて読み込む</div>
+<a id="back" href="../">← 更新ウォッチ</a>
+<script>window.__COLORS__={"Stone":[150,147,147],"Dirt":[134,93,73],"Andesite":[131,135,139],"Bedrock":[34,34,35],"Sand":[224,212,168],"Grass Block":[104,163,78],"Water":[56,108,205],"Coal Ore":[115,113,113],"Maple Leaves":[50,92,30],"Lava":[233,113,22],"Iron Ore":[159,152,144],"Red Sand":[198,101,33],"Pine Grass Block":[92,153,107],"Cherry Leaves":[246,186,220],"Snow":[230,235,235],"Pine Leaves":[26,48,14],"Gold Ore":[165,151,111],"Autumn Maple Leaves":[191,114,32],"Compressed Messy Stone":[101,101,101],"Grass":[123,174,72],"Magma":[152,67,32],"Maple Log":[129,95,58],"Messy Stone":[133,129,129],"Fruity Maple Leaves":[95,74,31],"Clay":[165,175,184],"Diamond Ore":[119,160,151],"Spectral Leaves":[24,141,144],"Smooth Stone":[143,139,139],"Plum Leaves":[52,103,45],"Pine Log":[66,43,24],"Packed Snow":[187,218,218],"Tall Grass":[117,167,66],"Cedar Leaves":[33,61,18],"Stone Bricks":[135,131,131],"Aspen Leaves":[52,122,24],"Bluebell":[48,172,195],"Cherry Log":[58,37,49],"Fruity Cherry Leaves":[246,170,211],"Moonstone Ore":[159,157,164],"Pine Cone Leaves":[44,50,19],"Spectral Log":[58,57,81],"Pink Tulip":[118,163,105],"Ice":[140,209,253],"Chalk":[248,250,250],"Pine Grass":[81,151,114],"Rocky Dirt":[131,95,78],"Glowing Mushroom":[96,218,252],"Daisy":[193,205,138],"Autumn Aspen Leaves":[245,208,9],"Aspen Log":[188,185,161],"Plum Log":[93,85,76],"Poppy":[135,94,37],"Crystal":[103,241,96],"Cobweb":[236,233,217],"Pine Fern":[63,144,97],"Fruity Plum Leaves":[66,92,60],"Vines":[78,114,46],"Spectral Grass":[27,160,137],"Cedar Log":[58,44,24],"Autumn Fern":[218,183,45],"Fallen Pine Cone":[150,105,54],"Fallen Cherry Leaves":[246,186,220],"Allium":[140,124,170],"Red Tulip":[119,117,41],"Dandelion":[195,197,61],"Fallen Maple Leaves":[191,114,32],"Palm Leaves":[80,164,54],"Cranberries_stage2":[45,78,51],"Orange Tulip":[120,151,38],"Lily Pad":[13,70,1],"Draugr Banner":[43,50,49],"White Tulip":[122,178,103],"Fat Cactus":[104,165,46],"Palm Log":[95,88,46],"Forget-me-not":[71,115,160],"Cactus":[93,155,47],"Shadow Rose":[52,51,31],"Red Mushroom":[218,106,92],"Pumpkin":[182,102,17],"Brown Mushroom":[173,131,103],"Cotton_stage3":[186,176,177],"Fruity Palm Leaves":[92,143,50],"Melon":[241,234,99],"Gray Concrete":[55,58,62],"Cedar Wood Planks":[150,90,70],"Light Gray Wool":[160,160,155],"Brown Wool":[115,75,45],"Black Wool":[32,32,36],"Dark Red Stone":[105,45,45],"Cracked Stone Bricks":[124,121,121],"Mossy Messy Stone":[108,128,92],"Loot Chest":[170,125,55],"Cave Golem Spawner Block":[70,80,92],"Draugr Zombie Spawner Block":[70,80,92],"Draugr Skeleton Spawner Block":[70,80,92],"Draugr Huntress Spawner Block":[70,80,92],"Magma Golem Spawner Block":[92,66,58],"Draugr Banner Flag":[43,50,49]};</script>
+<script src="simpletex.js"></script>
+<script src="static.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
