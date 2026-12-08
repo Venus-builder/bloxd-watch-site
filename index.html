@@ -68,14 +68,969 @@ pre{white-space:pre-wrap;word-break:break-word;font:12px/1.55 ui-monospace,Conso
 <p>bloxd.io の更新を自動で見張って、「ゲームの中で何が変わったか」を日本語でまとめます。非公式の個人用ページで、運営とは無関係です。</p><p><a class="rbtn" href="skin-viewer.html">🧍 スキンビューアー(3Dで見る)</a><a class="rbtn" href="ref/">📚 詳しい分析ドキュメント</a><a class="rbtn" href="seedmap/map.html">🗺️ シードマップ(好きな番号)</a><a class="rbtn" href="guide/enchant.html">✨ エンチャント早見表</a> <a class="rbtn" href="guide/enchant-best.html">🏆 エンチャントの最適な組み合わせ</a> <a class="rbtn" href="guide/world.html">🌍 世界の作られ方(鉱石・チェスト)</a></p></div></div>
 <main>
 <section class="status">
-<div class="stat"><b>最後に確認した時刻</b><span id="lc">2026/12/8 09:01</span></div>
-<div class="stat"><b>現在のビルド</b><span>0b7cto</span></div>
-<div class="stat"><b>検知した更新</b><span>86 回</span></div>
-<div class="stat"><b>最後の更新</b><span>2026/12/8 03:47</span></div>
+<div class="stat"><b>最後に確認した時刻</b><span id="lc">2026/12/9 00:42</span></div>
+<div class="stat"><b>現在のビルド</b><span>i61msn</span></div>
+<div class="stat"><b>検知した更新</b><span>87 回</span></div>
+<div class="stat"><b>最後の更新</b><span>2026/12/9 00:42</span></div>
 </section>
 <h2>✨ 更新と、ゲーム内の変化</h2>
 <article class="upd latest">
-<div class="meta"><span class="new">最新</span><time>2026年12月8日 03:47</time><span class="build">c6caxy → 0b7cto</span></div>
+<div class="meta"><span class="new">最新</span><time>2026年12月9日 00:42</time><span class="build">0b7cto → i61msn</span></div>
+<h3>ビルドが 0b7cto から i61msn に更新</h3>
+<div class="chips"><span class="chip add">＋ 新しい文言 11</span><span class="chip del">－ 削除 1</span></div>
+<div class="pts"><div class="pt player"><div class="ico">📝</div><div class="ptb">
+<div class="ptt"><span class="who">遊ぶ人</span><h4>ゲーム内の文言が変わった場所: paymentHistory、seasonPass、store、dailyDrop、general</h4></div>
+<p>下の「英語の原文」で、追加・変更・削除された文を見られます。</p>
+<span class="cert">確かさ: 自動判定</span></div></div></div>
+
+
+<details class="en"><summary>📖 英語の原文を見る(追加・書き換え・削除された文)</summary><details class="sec"><summary><span>seasonPass</span><em>＋8 〜0 －0</em></summary><ul class="diff"><li class="a"><i>＋</i><div><code>giftLevelsEntry</code><p>Or gift Block Pass tiers</p></div></li><li class="a"><i>＋</i><div><code>giftLevelTitle</code><p>Tier {{level}}</p></div></li><li class="a"><i>＋</i><div><code>giftLevelRecipientAt</code><p>They're at tier {{level}}</p></div></li><li class="a"><i>＋</i><div><code>giftLevelDown</code><p>One tier lower</p></div></li><li class="a"><i>＋</i><div><code>giftLevelUp</code><p>One tier higher</p></div></li><li class="a"><i>＋</i><div><code>giftSkipFinished</code><p>They've finished the Block Pass</p></div></li><li class="a"><i>＋</i><div><code>giftSkipUnavailable</code><p>Tier gifts aren't available right now</p></div></li><li class="a"><i>＋</i><div><code>giftSkipAlreadyReached</code><p>They already have that tier</p></div></li></ul></details><details class="sec"><summary><span>paymentHistory</span><em>＋1 〜0 －0</em></summary><ul class="diff"><li class="a"><i>＋</i><div><code>seasonPassLevel</code><p>Block Pass tier {{level}}</p></div></li></ul></details><details class="sec"><summary><span>store</span><em>＋1 〜0 －0</em></summary><ul class="diff"><li class="a"><i>＋</i><div><code>giftSentWhat</code><p>{{what}} sent to {{name}}!</p></div></li></ul></details><details class="sec"><summary><span>dailyDrop</span><em>＋1 〜0 －0</em></summary><ul class="diff"><li class="a"><i>＋</i><div><code>updateAppToBuy</code><p>Update the app to buy cosmetics</p></div></li></ul></details><details class="sec"><summary><span>general</span><em>＋0 〜0 －1</em></summary><ul class="diff"><li class="d"><i>－</i><div><code>undo</code><p class="from">Undo</p></div></li></ul></details></details>
+<details class="dev"><summary>🔧 開発者向けの詳細(ふつうは見なくて大丈夫)</summary><dl>
+<dt>ビルド</dt><dd>0b7cto / 2022fe5f → i61msn / 7a9e44af</dd>
+<dt>main.js の文字列</dt><dd>追加 6590 / 削除 7432(大型更新(±4000超))。変数名の付け替えで見かけ上の差も大量に出るので、ゲーム内の変化とは別物です。</dd>
+<dt>チャンク(ファイル)</dt><dd>追加 3 / 削除 1 / 変更 751(ビルドが変わると全ファイルの名前が変わるので、「変更」の数に意味はありません)</dd></dl>
+<details><summary>元のレポート</summary><pre># bloxd.io 更新検知 2026-12-08T15:42:07.808Z
+
+- ビルドID: 0b7cto → i61msn
+- main hash: 2022fe5f → 7a9e44af
+- main.js サイズ: 3480171 → 3514112
+- CSS: static/css/0b7cto.main.b398e429.css → static/css/i61msn.main.40f582c2.css
+- main.js 文字列: 追加 6590 / 削除 7432(大型更新(±4000超))
+- チャンク: 追加 3 / 削除 1 / ハッシュ変更 751
+## ゲーム内の変化
+
+- ゲーム内テキスト: 追加 11 / 変更 0 / 削除 1
+- seasonPass: 追加 8 / 変更 0 / 削除 0
+- paymentHistory: 追加 1 / 変更 0 / 削除 0
+- store: 追加 1 / 変更 0 / 削除 0
+- dailyDrop: 追加 1 / 変更 0 / 削除 0
+- general: 追加 0 / 変更 0 / 削除 1
+
+
+## 追加された文字列(先頭80件)
+- `firefox_148`
+- `${PP}`
+- `oqD&lt;axue{,RyMSGlW^Acrb[]6OF@&amp;}Up4zkX?)I7Y3hs_P;%+ZV1jH2NJ*TL&gt;vidfC#EK'Bt|=Qmn9w:&quot;(580/!.$~g`
+- `eA}p)JIfq,G|[vGF]*}Re&gt;UUD2&gt;4TvJhC=F@&gt;|o`
+- `()Bn/n)'oMb:*?,`
+- `!L#9q0,Hz2/Q~O83H131{kb38,$O!'#U1p&amp;}F2/e&lt;`
+- `5151:8_D}#fbe5WY`
+- `/+s4m+iDLr09%@uA6sf,E|fU]rJ`
+- `SA&amp;9Q*r;[c4'.lN&amp;vpda8P_D`
+- `&gt;GU&amp;Di8qOit9''RI!Gqu`
+- `1*KF*&gt;G{(2%XWLp]mPp2ui1XrfoCO|&amp;?wP&lt;V))!6_Hb&lt;TOxA&gt;,Gj_2;Y&gt;yY&lt;q`
+- `adE42Jr&quot;/cIeyFThJP8H_2He?c(x_8YpwK&amp;p.zlHddWKkD;@/7Wu`
+- `B1Y2&gt;T:Ss{):Ya`
+- `y){Uh=G{z#ELyD`
+- `QLi&amp;_veSA&gt;T&quot;W%oA7K?Q?/=1FLhb!ZK6l&gt;tZ}tYY9L&lt;1za|cx*EF&gt;9YTqA$9q`
+- `cM*2BilOpldB5G=I};8F(n$k/T4p=a,FAq`
+- `s1}N[tL]ITiB=OLh5+INcwkQ;#JGF)VYqM&gt;9f0TUx2&gt;&amp;hSd^:r^u`
+- `N27&amp;XLH}/SnJY&lt;`
+- `_]3@O8gY=Cx:X5K6fLB,^I=}%&gt;YN&quot;&lt;3p42HRp2o`
+- `}}4UWQhUk2m&quot;lD&gt;],;$2C&gt;5&quot;{r`
+- `&lt;#R@Rno`
+- `nJB,1ZQjGlQ=5G6hKiMR.jlq~r4|l8{c^2O132o`
+- `+r@|&amp;j:doMPjZ&gt;[k(C({w({Tsi?'6axAxQ%a3&quot;Mf&amp;Gt&amp;^WT}`
+- `&gt;+6ZHmv}h^Ak!Of],Ya}wiZXil~Ba+l7I)YuT9z3hi~(iOdU|y:=9+@eLGY`
+- `u4xpT0BMpdnq&quot;lo}SKsQa&gt;[{vL?b2S[Y:rq@MV3'Jru)P|*X&amp;QUNzjmS(l`
+- `{*UauQQU.f3^:G~]K+pZf;M;QG_^0%W7Q^kmJ77STy]R4@C)6Cq`
+- `_pK}kv'1R^wy!'vXk*'F]tm:DM:yXGS7~{zmg/@cwl`
+- `4+O23vhM^#~?~?Jk4u:,08]3vL&gt;Aj8B6r2p,]*JY12w{xW~Wlq`
+- `oMvNo|besL^|+a`
+- `gyHR}&quot;RffM|X&gt;@#UDb%a`
+- `6t:Z+J_Au`
+- `i]6w~Lm}=Cy]W@~X&gt;trNmIs%(*GKi(p^siX}o+j;8*'#~6_7LGc|wI@Hpl`
+- `)Ko,K+eH3ra:QGX^Sada`
+- `tu[j3Zo`
+- `YC0FpvP%wdj'6&lt;f}t&lt;/Fl8:*V24Cb|nF&amp;tlz(jHX:{nJ+&lt;`
+- `fLR|#(H%Q^Cqg'scGlGpYJDUIT4:$8WYuKy9lis'#Mb:&quot;%IOPYD`
+- `Vkpa=n[j&lt;*QyUxQ7S*6m+1q3hrzngB.k~rd=,'bcA2V&quot;o`
+- `4KKN{+F{L^&amp;`
+- `D}$Ze&gt;yeAd.BCOck0hPQ@XaUsi!BgOF3&amp;,xR?2Cq/22ppF|)`
+- `(L~ugIbHbT|E*)C^_kL9p2Hq`
+- `{}C1J5bcufom6WSIq,4ZzLS3UA}SIZc3eK%a`
+- `/Bne&quot;*4?8MrSDO_7mhF@o0IfW&gt;W5a&lt;`
+- `kMr}S'AD`
+- `s1gHc'::u`
+- `j]F@pLxOG#^uU)7p`
+- `a#Z2pt_fdd.M#'kANk^1b/1ea*DUa7_F|+zU$*83}G0}XVIAMQPQB:rD`
+- `e;o2[wmS&lt;fvbVZk6J]!&amp;}vgk(&gt;Wik)+7fYg1O8o?vG`
+- `]2uz#;KK(lHnE@#?N,_9Z)uT}LPN)a`
+- `uX4uyi^euTdLn@y`
+- `(LQ{i:yd@C@6M@N}|+O1OL3'%d^i.BS`
+- `MY]nbn*]!Sd;8I?6B]&gt;Q_dC}yG/OJl,7p}aV6IB!iAa|DBasv2D`
+- `9yOuJ;=3A,cU0L0k.u$uXX0kgyYpn&lt;`
+- `RQaR|n,O52/[@G'Io2vpx'.3?,Hd+%Srb&gt;D`
+- `[12,*&gt;.q`
+- `sC*4l';;RGgfcGsIaFwaLTx'uRmAmFqhrQ&lt;`
+- `gi5}jmPm%lTBM7!3?1'Rs5qXu`
+- `e2=4HTi6,CSU5(i6`
+- `RK&quot;Z276{VdDm$aaI0&amp;Q45V~*y^3&quot;alFhobtZn+dq/2JX=a.3kQ&lt;`
+- `:CJ=((C]OiMm}Wt)nCD`
+- `)treK:MBHSW1]GJ&amp;|ivn=i1qKc6SY%V&amp;}rKx,NQY)2%^Tv_Feq`
+- `4kT4ptT;q*HZo71kZ*Bno|_Tu`
+- `^F7Z9?eS4*w(F(.}Vr0QWnLqSAXLwOH&amp;k2&gt;Rg8XSn{_`
+- `[KEx8({{zM5Aq&gt;!&amp;&lt;&gt;veG*p3y^kCE5E)Ss]&amp;%K1%G#BZZ+3pr1A}O`
+- `*Y8Hj1p3IfxKLGeAFQO1&gt;1oT;b`
+- `;Yo,UtC3L^Y+rt![UC&quot;=NBJABc2&quot;%B7Ot&lt;PQ)v;jx`
+- `O&gt;BjY=)XqAN&amp;)W^@z2t,zw_;&quot;&gt;T9&quot;l.X4s&gt;}f?_;oM}:Ox[&amp;to`
+- `mGlj1ZX}[SaW$X3cpK6UrVMjAlHeNBz)gG#1L|fuW#wH(+!WQp~u9NUD`
+- `X)nV%1hD`
+- `[*nptiVYwd:l8BGFnP$13m'q@GZiUxo)&lt;,;a`
+- `&lt;2DxNdG{|CMm|@!W%1ij+Jz3;HA'.&lt;`
+- `0&lt;V1C:lHA*S]W@C)bYN,`
+- `K&amp;|=Lkym_JS])WyO9K/aL;CqlAm}ETx60u5{S`
+- `~=K9j1E3eS[C&lt;BW@QC)R(*{f_{_6@DP@=L=u5zi;b2NX8BG`
+- `!&lt;ie9Q4UL^`
+- `gL]&amp;OL~enG4'n|Z7[26Ux&gt;G?{CEl7B#)/ODmqH)(eS&gt;jj&lt;`
+- `&gt;C(22B{?0*5EcGhpZ&lt;?9{n:*o&gt;.di'sOOCw&amp;e:#AA,N#W&lt;#pjC|uGno`
+- `Y*mF9nR?[SW|H)C]yFNa_1#;8M8H@D^Yii]wF`
+- `&quot;P1R1)E1Hc_'VIp]K+]z8tA;=Cf=b?$kJKxQ(i46'27&amp;?&lt;'cX,in0V}eo#H`
+- `[2h@&amp;jC]9ig{QO5&amp;nkAm$zxmoM2Zs5t),q`
+- `mKX9Xw&gt;;lb`
+
+## 削除された文字列(先頭80件)
+- `${xx}`
+- `./localConfigValues.ts.clientRelease`
+- `static/media/localConfigValues.ts.3f6ee800434514cb12b7.clientRelease`
+- `MeWAoDTsHFR|BfUxd5'.}a{%C&amp;_;4lKV~SrkXjz&quot;c!qmJN&gt;#7+tL=@$iG)]nwy1bYO&lt;pEhPZvgIu[(0*?63,28/:^9Q`
+- `]%Dt?[oHmG?X&quot;]*&quot;j}vg,,6*6)8p.AmzNmDVO63&gt;ROqhuP$rfe`
+- `~Lho4c(h*xjR&lt;j5&quot;:&quot;jsxh[&gt;q5eE0_~5+L[(:zbe?)i|j7drNBV+LP['N|`
+- `J}4l!yd]PYI|e`
+- `$_htK0TK^OLg1f{r*G/g{8YI_UWj&gt;j_4B+GgPIbe9U:p@y/c|e`
+- `&gt;BfVAi+kFiWTQ+O5xLIH5={W`
+- `cl&quot;4BttWRO9D^ApC:4QH)&quot;(!9U|A%tVl)U6T[tn%A`
+- `5j'LfICXYF~icA`
+- `WB/[a8G=8YQD9o@;')$=K$(f4aZP#x,;Hok~S?;ko`
+- `VB7+;$(LTidArDYl3n&lt;lp@Y&gt;afj&lt;6?{rk)sSpiCXEf:(3UB.0|ZgF6{]L)B]e`
+- `GNai|6H]w5p&lt;mzs'_$a4BtG]&lt;)}T+o(&quot;`
+- `AxU[#u4=+B`
+- `L)&lt;l+GkfZf0XkzPzF&gt;BVg7lsNH}*|_R`
+- `v7'(Lubl_OuH1jYX6UU[Qns6uOZ&amp;BAk&amp;xx5Lu11W`
+- `fE04l,QB8.g~B,n!&lt;L=R`
+- `mc{stubeYx+`
+- `Db!T660rxw|OXn9%ab4l&amp;zEC0@J4)7#_g})L|66).$O@^A[z#mhVf`
+- `Y7:+FwI&gt;wnUrc,wKw%Ko0Xhe3)/{AtY%)$Di)PVsU'`
+- `~$ZFy7k)4O8~FdQ!dT'LdXu!#ah&lt;i3WXkT.(5z,e`
+- `U&gt;XIQz#e`
+- `j78oMIrW+B(w#]K5O4fIpvOLtxw+97)%r%BI]]V#FU}us_Cr[Ej='`
+- `4myIDw;.$]m`
+- `|&gt;0[H[rCQ}o%4Z!V6VGT?[0CS'GU,W!'&amp;e`
+- `.~2(L]zBw1L['_VqKOBi&amp;`
+- `|ZYF$j{XWBJ?c#_!n$b$atA@R5OPe`
+- `7m8_!k/]95FL4n!Vg7Ns++!8R1p@yo`
+- `U+NR8nh![GZpn]m&amp;FE|~mPXXzf}hV,PCtLW`
+- `8NZ4bi;u^]w&lt;5XPCO$+TGP'YJGLg7;t;{~x=%t]E]1ho%tY%se`
+- `'x^+d1u!SFJi8CXV1V,DirpLb@&lt;(9wJ_5$PZL&quot;&lt;]=Y4Ce`
+- `7Z](0zLfOB&quot;=bUg_}whZM2q&gt;91=[PP:kaFNRs/D&amp;dbbb*WVjfcG$w2M`
+- `w}i[0Ipl?F|u(oUcJ5~g=vc&gt;N|(b8o?;PEVFR6(hw1h~xtPCG_ht^ZM`
+- `C&gt;NVA&gt;K'?B,&gt;)o`
+- `wn+;X?HPVbqUE;|&quot;2UM$g[8l|nqn}xF&quot;6g,@x[{XL)m?&quot;A`
+- `Mwq~l=}Yd'uok3f.%%L@&quot;gM]kw8'=,HVZ|/[ThJW`
+- `)F&gt;shXU&gt;KadErWjCdcA(Vn&gt;W`
+- `r$dSL3=]?'3+uzD&amp;174V;$[rzfm`
+- `/O{o+&quot;Y?e)~r&quot;3vVP$#=9=f.sRcUxt8;sEiFZ6$=Qn'*,ZwkalhZjEse`
+- `WFWLmPDfL$NV)wR&amp;!%5T6S7/3w5CRD7&quot;@LARfiV.Ti]?]3ECdjZ42zM`
+- `PA@s&gt;?qC]1YoCn/c&quot;A1iEI,!mUtk)wD.EM`
+- `{xcFb&quot;EBsR,{%UJ&amp;@Ot~UX*8Q}(XqjH`
+- `f&gt;E@kc/B3b%A2Ai!s+SL~gi%5xPoiU+c&amp;E?gL3]'D.`
+- `g1(s'6gelUKUcnVj1A(V:)z?h.=G#P&quot;zWocK/t&amp;#1xYe)o|&amp;g7?T`
+- `u%c$j80rh.`
+- `cI0VG*RCF}(67;x}:7#4;c*f(Hna*zAj#rO$EXqcF]t|]&amp;7_Z|pDJj|e`
+- `$UsSY7/EU&lt;tV;Ud}E10=ArpkAwsF|3F&quot;5_H0M&quot;'POx*xJnf;TkqL{`
+- `S$8[_83c4aN7V3KX1nEslkFfxwG|&lt;6&lt;j[1[s_`
+- `~T&lt;HJu;@b'?pVUd}{~c+yvS!rwzRN7OCa%K49SM`
+- `krOT,n]csR1'&gt;fDz2&amp;mv&quot;bLfnGBuqW`
+- `.BP[H*~B1'G`
+- `9N#g')ZhOxg&gt;GA=r5cfRsi;h6Fx1r&amp;bjrIfRlZ6L#GYkP&amp;jC]UvT`
+- `Ax}ILGM`
+- `Q7ws}1bLHf8xA_K%A%3H2N@l'wW;ZUDCCZe`
+- `j7&gt;i1r88#@By}AVlnA%[Ei|.lUup&amp;db5@ZAIxZ'W`
+- `{}uD#]*!OxE|GAwlOAzoy7Of*B7|BAF&quot;Bjhs$3beJOC}BxZ.A_yiqjzKT`
+- `3UST^tlkSB^YvA_XJc4Il`
+- `ZT~g_,eu#bknvAJ&quot;iUjsdz7KJ|?wu_*&quot;&lt;LxK](f@D`
+- `]jdKuzdXebPP7v|&quot;Bc'v.Zx6A.?+BnnqzZ,IG2ifnO~re`
+- `u|b=WvAb_U+Gs3D.MwdSz#X=?FJAgw0cZ5u('`
+- `M$G$G&quot;Fh=$kiOwHzU)ZoG&quot;)lBa$[!y%k&quot;m=@)@G]+)ta]+jjJOdK,,7=ABoue`
+- `7OH;*t@s)1*GF7,;'Z.I:tECG]((M`
+- `&amp;$f=y*|!{.6w{jT'&amp;e`
+- `e)oI#&quot;yf|}5hs_g&amp;{Lqu(Xe&amp;&gt;'cg'y9k%%A`
+- `km}(qj2IFi9l^A`
+- `%)g~tG^B|n2P.,d}v%rLc+@kj]mUe`
+- `IG~+Uiff#'8wB#%k$U&quot;Fei.lb'kCzyT`
+- `&quot;B(VVgZeSw'TK+7_aE)T`
+- `0Ek~CZ?&gt;mn7+Vtej]r^+Yrsf|}DF(v]qOTGFHwM`
+- `8NBV@u|.#&lt;Js'6+&quot;37#FC=8)Y'f5?;MC(j145[95;1MuN&amp;R`
+- `_OID,6C&gt;bb;]k]bjY%bg:))%bwlv,xKXyn~T`
+- `el9$~ZG=QOUuGnCk`
+- `~EC$7G[c}fE4OC1k0M`
+- `j$_(%=2In5;f#WzCqEFLB/eb8.1gx;[_jxWupI4H,)]a'yB&quot;owEZVg0cN|S`
+- `1ER~PvtWNH4*XvH`
+- `:qK=C)8%r.8p/+EzuN}l0IoY1'E?.tq&amp;_&gt;xK%)B]Ox`
+- `Wb^gH1{=;}Ns2ANz;e`
+- `Qri+1]*L^]RE)6#&quot;&lt;q_;(I(!/]@k&quot;zd&quot;hFRumbGW`
+- `[5^gS$G'&gt;ngPBXM'/gZFKy%ls`
+
+## チャンク
+- 追加: 754
+- 追加: 755
+- 追加: touchAudit
+- 削除: 93
+- 変更: 94
+- 変更: 95
+- 変更: 96
+- 変更: 97
+- 変更: 98
+- 変更: 99
+- 変更: 100
+- 変更: 101
+- 変更: 102
+- 変更: 103
+- 変更: 104
+- 変更: 105
+- 変更: 106
+- 変更: 107
+- 変更: 108
+- 変更: 109
+- 変更: 110
+- 変更: 111
+- 変更: 112
+- 変更: 113
+- 変更: 114
+- 変更: 115
+- 変更: 116
+- 変更: 117
+- 変更: 118
+- 変更: 119
+- 変更: 120
+- 変更: 121
+- 変更: 122
+- 変更: 123
+- 変更: 124
+- 変更: 125
+- 変更: 126
+- 変更: 127
+- 変更: 128
+- 変更: 129
+- 変更: 130
+- 変更: 131
+- 変更: 132
+- 変更: 133
+- 変更: 134
+- 変更: 135
+- 変更: 136
+- 変更: 137
+- 変更: 138
+- 変更: 139
+- 変更: 140
+- 変更: 141
+- 変更: 142
+- 変更: 143
+- 変更: 144
+- 変更: 145
+- 変更: 146
+- 変更: 147
+- 変更: 148
+- 変更: 149
+- 変更: 150
+- 変更: 151
+- 変更: 152
+- 変更: 153
+- 変更: 154
+- 変更: 155
+- 変更: 156
+- 変更: 157
+- 変更: 158
+- 変更: 159
+- 変更: 160
+- 変更: 161
+- 変更: 162
+- 変更: 163
+- 変更: 164
+- 変更: 165
+- 変更: 166
+- 変更: 167
+- 変更: 168
+- 変更: 169
+- 変更: 170
+- 変更: 171
+- 変更: 172
+- 変更: 173
+- 変更: 174
+- 変更: 175
+- 変更: 176
+- 変更: 177
+- 変更: 178
+- 変更: 179
+- 変更: 180
+- 変更: 181
+- 変更: 182
+- 変更: 183
+- 変更: 184
+- 変更: 185
+- 変更: 186
+- 変更: 187
+- 変更: 188
+- 変更: 189
+- 変更: 190
+- 変更: 191
+- 変更: 192
+- 変更: 193
+- 変更: 194
+- 変更: 195
+- 変更: 196
+- 変更: 197
+- 変更: 198
+- 変更: 199
+- 変更: 200
+- 変更: 201
+- 変更: 202
+- 変更: 203
+- 変更: 204
+- 変更: 205
+- 変更: 206
+- 変更: 207
+- 変更: 208
+- 変更: 209
+- 変更: 210
+- 変更: 211
+- 変更: 212
+- 変更: 213
+- 変更: 214
+- 変更: 215
+- 変更: 216
+- 変更: 217
+- 変更: 218
+- 変更: 219
+- 変更: 220
+- 変更: 221
+- 変更: 222
+- 変更: 223
+- 変更: 224
+- 変更: 225
+- 変更: 226
+- 変更: 227
+- 変更: 228
+- 変更: 229
+- 変更: 230
+- 変更: 231
+- 変更: 232
+- 変更: 233
+- 変更: 234
+- 変更: 235
+- 変更: 236
+- 変更: 237
+- 変更: 238
+- 変更: 239
+- 変更: 240
+- 変更: 241
+- 変更: 242
+- 変更: 243
+- 変更: 244
+- 変更: 245
+- 変更: 246
+- 変更: 247
+- 変更: 248
+- 変更: 249
+- 変更: 250
+- 変更: 251
+- 変更: 252
+- 変更: 253
+- 変更: 254
+- 変更: 255
+- 変更: 256
+- 変更: 257
+- 変更: 258
+- 変更: 259
+- 変更: 260
+- 変更: 261
+- 変更: 262
+- 変更: 263
+- 変更: 264
+- 変更: 265
+- 変更: 266
+- 変更: 267
+- 変更: 268
+- 変更: 269
+- 変更: 270
+- 変更: 271
+- 変更: 272
+- 変更: 273
+- 変更: 274
+- 変更: 275
+- 変更: 276
+- 変更: 277
+- 変更: 278
+- 変更: 279
+- 変更: 280
+- 変更: 281
+- 変更: 282
+- 変更: 283
+- 変更: 284
+- 変更: 285
+- 変更: 286
+- 変更: 287
+- 変更: 288
+- 変更: 289
+- 変更: 290
+- 変更: 291
+- 変更: 292
+- 変更: 293
+- 変更: 294
+- 変更: 295
+- 変更: 296
+- 変更: 297
+- 変更: 298
+- 変更: 299
+- 変更: 300
+- 変更: 301
+- 変更: 302
+- 変更: 303
+- 変更: 304
+- 変更: 305
+- 変更: 306
+- 変更: 307
+- 変更: 308
+- 変更: 309
+- 変更: 310
+- 変更: 311
+- 変更: 312
+- 変更: 313
+- 変更: 314
+- 変更: 315
+- 変更: 316
+- 変更: 317
+- 変更: 318
+- 変更: 319
+- 変更: 320
+- 変更: 321
+- 変更: 322
+- 変更: 323
+- 変更: 324
+- 変更: 325
+- 変更: 326
+- 変更: 327
+- 変更: 328
+- 変更: 329
+- 変更: 330
+- 変更: 331
+- 変更: 332
+- 変更: 333
+- 変更: 334
+- 変更: 335
+- 変更: 336
+- 変更: 337
+- 変更: 338
+- 変更: 339
+- 変更: 340
+- 変更: 341
+- 変更: 342
+- 変更: 343
+- 変更: 344
+- 変更: 345
+- 変更: 346
+- 変更: 347
+- 変更: 348
+- 変更: 349
+- 変更: 350
+- 変更: 351
+- 変更: 352
+- 変更: 353
+- 変更: 354
+- 変更: 355
+- 変更: 356
+- 変更: 357
+- 変更: 358
+- 変更: 359
+- 変更: 360
+- 変更: 361
+- 変更: 362
+- 変更: 363
+- 変更: 364
+- 変更: 365
+- 変更: 366
+- 変更: 367
+- 変更: 368
+- 変更: 369
+- 変更: 370
+- 変更: 371
+- 変更: 372
+- 変更: 373
+- 変更: 374
+- 変更: 375
+- 変更: 376
+- 変更: 377
+- 変更: 378
+- 変更: 379
+- 変更: 380
+- 変更: 381
+- 変更: 382
+- 変更: 383
+- 変更: 384
+- 変更: 385
+- 変更: 386
+- 変更: 387
+- 変更: 388
+- 変更: 389
+- 変更: 390
+- 変更: 391
+- 変更: 392
+- 変更: 393
+- 変更: 394
+- 変更: 395
+- 変更: 396
+- 変更: 397
+- 変更: 398
+- 変更: 399
+- 変更: 400
+- 変更: 401
+- 変更: 402
+- 変更: 403
+- 変更: 404
+- 変更: 405
+- 変更: 406
+- 変更: 407
+- 変更: 408
+- 変更: 409
+- 変更: 410
+- 変更: 411
+- 変更: 412
+- 変更: 413
+- 変更: 414
+- 変更: 415
+- 変更: 416
+- 変更: 417
+- 変更: 418
+- 変更: 419
+- 変更: 420
+- 変更: 421
+- 変更: 422
+- 変更: 423
+- 変更: 424
+- 変更: 425
+- 変更: 426
+- 変更: 427
+- 変更: 428
+- 変更: 429
+- 変更: 430
+- 変更: 431
+- 変更: 432
+- 変更: 433
+- 変更: 434
+- 変更: 435
+- 変更: 436
+- 変更: 437
+- 変更: 438
+- 変更: 439
+- 変更: 440
+- 変更: 441
+- 変更: 442
+- 変更: 443
+- 変更: 444
+- 変更: 445
+- 変更: 446
+- 変更: 447
+- 変更: 448
+- 変更: 449
+- 変更: 450
+- 変更: 451
+- 変更: 452
+- 変更: 453
+- 変更: 454
+- 変更: 455
+- 変更: 456
+- 変更: 457
+- 変更: 458
+- 変更: 459
+- 変更: 460
+- 変更: 461
+- 変更: 462
+- 変更: 463
+- 変更: 464
+- 変更: 465
+- 変更: 466
+- 変更: 467
+- 変更: 468
+- 変更: 469
+- 変更: 470
+- 変更: 471
+- 変更: 472
+- 変更: 473
+- 変更: 474
+- 変更: 475
+- 変更: 476
+- 変更: 477
+- 変更: 478
+- 変更: 479
+- 変更: 480
+- 変更: 481
+- 変更: 482
+- 変更: 483
+- 変更: 484
+- 変更: 485
+- 変更: 486
+- 変更: 487
+- 変更: 488
+- 変更: 489
+- 変更: 490
+- 変更: 491
+- 変更: 492
+- 変更: 493
+- 変更: 494
+- 変更: 495
+- 変更: 496
+- 変更: 497
+- 変更: 498
+- 変更: 499
+- 変更: 500
+- 変更: 501
+- 変更: 502
+- 変更: 503
+- 変更: 504
+- 変更: 505
+- 変更: 506
+- 変更: 507
+- 変更: 508
+- 変更: 509
+- 変更: 510
+- 変更: 511
+- 変更: 512
+- 変更: 513
+- 変更: 514
+- 変更: 515
+- 変更: 516
+- 変更: 517
+- 変更: 518
+- 変更: 519
+- 変更: 520
+- 変更: 521
+- 変更: 522
+- 変更: 523
+- 変更: 524
+- 変更: 525
+- 変更: 526
+- 変更: 527
+- 変更: 528
+- 変更: 529
+- 変更: 530
+- 変更: 531
+- 変更: 532
+- 変更: 533
+- 変更: 534
+- 変更: 535
+- 変更: 536
+- 変更: 537
+- 変更: 538
+- 変更: 539
+- 変更: 540
+- 変更: 541
+- 変更: 542
+- 変更: 543
+- 変更: 544
+- 変更: 545
+- 変更: 546
+- 変更: 547
+- 変更: 548
+- 変更: 549
+- 変更: 550
+- 変更: 551
+- 変更: 552
+- 変更: 553
+- 変更: 554
+- 変更: 555
+- 変更: 556
+- 変更: 557
+- 変更: 558
+- 変更: 559
+- 変更: 560
+- 変更: 561
+- 変更: 562
+- 変更: 563
+- 変更: 564
+- 変更: 565
+- 変更: 566
+- 変更: 567
+- 変更: 568
+- 変更: 569
+- 変更: 570
+- 変更: 571
+- 変更: 572
+- 変更: 573
+- 変更: 574
+- 変更: 575
+- 変更: 576
+- 変更: 577
+- 変更: 578
+- 変更: 579
+- 変更: 580
+- 変更: 581
+- 変更: 582
+- 変更: 583
+- 変更: 584
+- 変更: 585
+- 変更: 586
+- 変更: 587
+- 変更: 588
+- 変更: 589
+- 変更: 590
+- 変更: 591
+- 変更: 592
+- 変更: 593
+- 変更: 594
+- 変更: 595
+- 変更: 596
+- 変更: 597
+- 変更: 598
+- 変更: 599
+- 変更: 600
+- 変更: 601
+- 変更: 602
+- 変更: 603
+- 変更: 604
+- 変更: 605
+- 変更: 606
+- 変更: 607
+- 変更: 608
+- 変更: 609
+- 変更: 610
+- 変更: 611
+- 変更: 612
+- 変更: 613
+- 変更: 614
+- 変更: 615
+- 変更: 616
+- 変更: 617
+- 変更: 618
+- 変更: 619
+- 変更: 620
+- 変更: 621
+- 変更: 622
+- 変更: 623
+- 変更: 624
+- 変更: 625
+- 変更: 626
+- 変更: 627
+- 変更: 628
+- 変更: 629
+- 変更: 630
+- 変更: 631
+- 変更: 632
+- 変更: 633
+- 変更: 634
+- 変更: 635
+- 変更: 636
+- 変更: 637
+- 変更: 638
+- 変更: 639
+- 変更: 640
+- 変更: 641
+- 変更: 642
+- 変更: 643
+- 変更: 644
+- 変更: 645
+- 変更: 646
+- 変更: 647
+- 変更: 648
+- 変更: 649
+- 変更: 650
+- 変更: 651
+- 変更: 652
+- 変更: 653
+- 変更: 654
+- 変更: 655
+- 変更: 656
+- 変更: 657
+- 変更: 658
+- 変更: 659
+- 変更: 660
+- 変更: 661
+- 変更: 662
+- 変更: 663
+- 変更: 664
+- 変更: 665
+- 変更: 666
+- 変更: 667
+- 変更: 668
+- 変更: 669
+- 変更: 670
+- 変更: 671
+- 変更: 672
+- 変更: 673
+- 変更: 674
+- 変更: 675
+- 変更: 676
+- 変更: 677
+- 変更: 678
+- 変更: 679
+- 変更: 680
+- 変更: 681
+- 変更: 682
+- 変更: 683
+- 変更: 684
+- 変更: 685
+- 変更: 686
+- 変更: 687
+- 変更: 688
+- 変更: 689
+- 変更: 690
+- 変更: 691
+- 変更: 692
+- 変更: 693
+- 変更: 694
+- 変更: 695
+- 変更: 696
+- 変更: 697
+- 変更: 698
+- 変更: 699
+- 変更: 700
+- 変更: 701
+- 変更: 702
+- 変更: 703
+- 変更: 704
+- 変更: 705
+- 変更: 706
+- 変更: 707
+- 変更: 708
+- 変更: 709
+- 変更: 710
+- 変更: 711
+- 変更: 712
+- 変更: 713
+- 変更: 714
+- 変更: 715
+- 変更: 716
+- 変更: 717
+- 変更: 718
+- 変更: 719
+- 変更: 720
+- 変更: 721
+- 変更: 722
+- 変更: 723
+- 変更: 724
+- 変更: 725
+- 変更: 726
+- 変更: 727
+- 変更: 728
+- 変更: 729
+- 変更: 730
+- 変更: 731
+- 変更: 732
+- 変更: 733
+- 変更: 734
+- 変更: 735
+- 変更: 736
+- 変更: 737
+- 変更: 738
+- 変更: 739
+- 変更: 740
+- 変更: 741
+- 変更: 742
+- 変更: 743
+- 変更: 744
+- 変更: 745
+- 変更: 746
+- 変更: 747
+- 変更: 748
+- 変更: 749
+- 変更: 750
+- 変更: 751
+- 変更: 752
+- 変更: 753
+- 変更: babylon-backend
+- 変更: blockFaceTable
+- 変更: blockIconDrawing
+- 変更: blockIconWorker
+- 変更: blockModelIcons
+- 変更: bloxd-wasm-anim
+- 変更: bloxd-wasm-webgl
+- 変更: bloxd-wasm-webgl1
+- 変更: bloxd-wasm-webgpu
+- 変更: boardRasterDebug
+- 変更: clientGame-bedwars-bedwarsClient
+- 変更: clientGame-bridgeBattle-bridgeBattleClient
+- 変更: clientGame-buildAFactory2-buildAFactory2Client
+- 変更: clientGame-carDash-carDashClient
+- 変更: clientGame-classic-classicClient
+- 変更: clientGame-classic-smp2-smp2Client
+- 変更: clientGame-clutch-clutchClient
+- 変更: clientGame-containmentBreach-containmentBreachClient
+- 変更: clientGame-cooking-cookingClient
+- 変更: clientGame-defusal-defusalClient
+- 変更: clientGame-frontline-frontlineClient
+- 変更: clientGame-goalRush-goalRushClient
+- 変更: clientGame-greenville-greenvilleClient
+- 変更: clientGame-hideseek-hideseekClient
+- 変更: clientGame-luckyBedwars-luckyBedwarsClient
+- 変更: clientGame-murderMystery-murderMysteryClient
+- 変更: clientGame-ninetyNineNights-ninetyNineNightsClient
+- 変更: clientGame-oneBlock-oneBlockClient
+- 変更: clientGame-plots-plotsClient
+- 変更: clientGame-pvpCiv-pvpCivClient
+- 変更: clientGame-secretSanta-secretSantaClient
+- 変更: clientGame-shooting-shootingClient
+- 変更: clientGame-skyIslands-skyIslandsClient
+- 変更: clientGame-skyblock-skyblockClient
+- 変更: clientGame-snowballForts-snowballFortsClient
+- 変更: clientGame-tsunami-tsunamiClient
+- 変更: clientGamePlugins
+- 変更: controller
+- 変更: debugDeviceHeader
+- 変更: defaultTexturePack
+- 変更: diagSink
+- 変更: errorLogging
+- 変更: fa-renderer
+- 変更: figurePictureWorker
+- 変更: frameDebug
+- 変更: icons-brands
+- 変更: icons-duotone
+- 変更: icons-regular
+- 変更: icons-solid
+- 変更: itemSprites
+- 変更: leaveCoverDebug
+- 変更: memoryDebug
+- 変更: menuDebug
+- 変更: meshWorkerLoader
+- 変更: modelCatalogue
+- 変更: modelPool
+- 変更: modelWorkerLoader
+- 変更: packAssets
+- 変更: packTerrain
+- 変更: playGameSources
+- 変更: playerCountDebug
+- 変更: procGenWorker
+- 変更: renderDebug
+- 変更: renderLite
+- 変更: renderProbe
+- 変更: replayHookSkyblock
+- 変更: scrollDebug
+- 変更: sessionReplayPostHog
+- 変更: sessionReplayPostHogRecorder
+- 変更: sessionReplayRecorder
+- 変更: sessionReplayTailRecovery
+- 変更: spawnDebug
+- 変更: stallDebug
+- 変更: textureNameTable
+- 変更: texturePackFeed
+- 変更: texturePackStorage
+- 変更: wasmClientGame
+- 変更: wasmClientJoin
+- 変更: wasmClientLoad
+- 変更: wasmClientPreviews
+- 変更: wasmClientReplayViewer
+- 変更: wasmClientTextIcons
+- 変更: wasmMatchmaking
+- 変更: wasmPlay
+- 変更: wasmRecorder
+- 変更: wasmReplay
+- 変更: wasmReplayVideoExport
+- 変更: wasmZstdDecoder
+- 変更: webGpuLossDebug
+- 変更: worldgenWorker
+- 変更: worldgenWorkerLoader
+
+注: 文字列は main.js のみ比較。チャンク内の変化は、変更されたチャンクを `run_a_fetch_chunks.js` で取り直して調べる。</pre></details></details></article>
+<article class="upd">
+<div class="meta"><time>2026年12月8日 03:47</time><span class="build">c6caxy → 0b7cto</span></div>
 <h3>ゲーム内の文言は変化なし。コードの作り直し。ビルド c6caxy → 0b7cto。</h3>
 <div class="chips"></div>
 <div class="pts"><div class="pt player"><div class="ico">🔍</div><div class="ptb">
@@ -26122,612 +27077,22 @@ pre{white-space:pre-wrap;word-break:break-word;font:12px/1.55 ui-monospace,Conso
 - 変更: worldgenWorkerLoader
 
 注: 文字列は main.js のみ比較。チャンク内の変化は、変更されたチャンクを `run_a_fetch_chunks.js` で取り直して調べる。</pre></details></details></article>
-<article class="upd">
-<div class="meta"><time>2026年11月25日 09:30</time><span class="build">igzsf → c6gaap</span></div>
-<h3>ゲーム内の文言の変化はなし。1 つ前のビルド c6gaap に戻った(igzsf → c6gaap)</h3>
-<div class="chips"></div>
-<div class="pts"><div class="pt player"><div class="ico">↩️</div><div class="ptb">
-<div class="ptt"><span class="who">運営の内部</span><h4>c6gaap に戻った(巻き戻し)</h4></div>
-<p>ビルド ID と main.js のハッシュ(4d6587ec)・サイズ(2,726,672 バイト)が、00:00 の更新前の c6gaap と完全に同じ。ゲーム内の文言の変化は 0 件。00:00 に出た igzsf が、30 分で取り下げられたことになる。</p><p class="note">取り下げた理由は、分からない(不具合の巻き戻しの可能性があるが、推測)。この後 01:00 に、igzsf がまた出た。</p>
-<span class="cert">確かさ: 「同じビルドに戻った」は確実 / 理由は推測</span></div></div></div>
-
-
-
-<details class="dev"><summary>🔧 開発者向けの詳細(ふつうは見なくて大丈夫)</summary><dl>
-<dt>ビルド</dt><dd>igzsf / a0b73a5f → c6gaap / 4d6587ec</dd>
-<dt>main.js の文字列</dt><dd>追加 4374 / 削除 5527(大型更新(±4000超))。変数名の付け替えで見かけ上の差も大量に出るので、ゲーム内の変化とは別物です。</dd>
-<dt>チャンク(ファイル)</dt><dd>追加 0 / 削除 0 / 変更 396(ビルドが変わると全ファイルの名前が変わるので、「変更」の数に意味はありません)</dd></dl>
-<details><summary>元のレポート</summary><pre># bloxd.io 更新検知 2026-11-25T00:30:43.149Z
-
-- ビルドID: igzsf → c6gaap
-- main hash: a0b73a5f → 4d6587ec
-- main.js サイズ: 2734142 → 2726672
-- CSS: static/css/igzsf.main.60e4f373.css → static/css/c6gaap.main.60e4f373.css
-- main.js 文字列: 追加 4374 / 削除 5527(大型更新(±4000超))
-- チャンク: 追加 0 / 削除 0 / ハッシュ変更 396
-## ゲーム内の変化
-
-- ゲーム内テキスト: 追加 0 / 変更 0 / 削除 0
-
-
-## 追加された文字列(先頭80件)
-- `t JSON:&quot;,oB),null}if(&quot;object&quot;!==typeof IB||null===IB||!Object.prototype.hasOwnProperty.call(IB,JB.d))return null;const Z`
-- `${JB}`
-- `${IB.options.indexOf(ZB)}`
-- `${IB.options.indexOf(TB)}`
-- `${String(IB)}`
-- `${BB}`
-- `${IB}`
-- `);XB.h.discord().then((BB=&gt;{null!==BB&amp;&amp;BB.signOut()}))},[kB.c.CRAZY_GAMES]:()=&gt;{},[kB.c.APPLE]:()=&gt;{eI(kB.c.APPLE)},[kB.`
-- `,[kB.c.APPLE]:`
-- `,[kB.c.MICROSOFT]:`
-- `,[kB.c.GAME_CENTER]:`
-- `,[kB.c.PLAY_GAMES]:`
-- `};let lI=null;const AI=new class{constructor(){this.currentUserContextIsSetPromise=void 0,this.onCurrentUserContextIsSet`
-- `,(()=&gt;{if(0===this.pQueue.sizeBy({priority:mI.SET})&amp;&amp;this.shouldPublishUpdate){var BB;const IB=null!==(BB=this.userConte`
-- `,BB.getRecentlyPlayedGames()),this.updateCurrentUserContext(BB.type)},switchTo:BB=&gt;{this.updateCurrentUserContext(BB)}},`
-- `,BB.message),tB.e.reloadIfScheduled(),this.updateCurrentUserContext(null),BB})).then((BB=&gt;(this.updateCurrentUserContext`
-- `===typeof BB)throw new Error(`
-- `);return BB}));if(BB)return BB;console.warn(`
-- `,TB,`
-- `);const TB=await async function(BB,IB,ZB,TB,JB){const oB=BB.canSignIn(IB);if(!ZB||!oB){const ZB=await BB.getCurrentUser(`
-- `===typeof(null===ZB||void 0===ZB?void 0:ZB.code)&amp;&amp;(null===ZB||void 0===ZB?void 0:ZB.code.startsWith(`
-- `));let JB,oB=IB||!(0,jB.isMobileApp)(),GB=`
-- `;return TB?`
-- `===ZB.code||`
-- `===ZB.code?(oB=!1,JB=ZB.code,GB=`
-- `):(JB=(0,zI.D)(ZB.code.replace(`
-- `===ZB.code&amp;&amp;(GB=`
-- `)):JB=`
-- `,new BZ(BB,JB,{forceSignOut:!0,showPopup:oB,failure:GB})}),(()=&gt;new BZ(BB,`
-- `,{showPopup:IB})));if(null===TB)throw new BZ(BB,`
-- `,confirmText:(0,fB.t)(JB),confirmTooltip:`
-- `})}return{accessToken:JB}}(BB);ZB=IB.accessToken}const oB=await BB;return await async function(BB,IB,ZB,TB){if(!BB)throw`
-- `);let JB=null;if((0,xB.isDiscordClient)()){JB=(await XB.h.discordActivity()).getInstanceId()}const oB=IB.getMetricsCooki`
-- `:NB,whamm:gB,error:qB,superRankInfo:yB,ranksMayChange:UB,ownedCosmeticPacks:WB,dailyDrop:dB,personalWorldLobbyName:CB,re`
-- `,BB),{error:(0,yI.u)(BB,`
-- `)})));if(qB)throw new BZ(kB.c.DISCORD,qB,{forceSignOut:TB===pI.LINK,showPopup:!0,failure:`
-- `});if((0,xB.isDiscordClient)()){const IB=await XB.h.discordActivity();for(const BB of zB)IB.registerGuild(BB.id,BB.name)`
-- `);const TB=await IB.getUserLocale();null!==TB&amp;&amp;AB.h.get().setCurrentLanguage(TB)}console.log(`
-- `),(0,xB.isDiscordClient)()&amp;&amp;VB.d.holdWebGpuForAccountLoss(sB);return oB[`
-- `]=NB,new RI(kB.c.DISCORD,{authProvider:kB.f.DISCORD,accountInfo:GB},vB,cB,nB,oB,gB,hB,!(0,xB.isDiscordClient)(),yB,null!`
-- `);const[ZB,JB]=await Promise.all([JZ(),TB()]),oB=await async function(BB,IB){if(!BB)throw new BZ(kB.c.CRAZY_GAMES,`
-- `);return await GZ(kB.c.CRAZY_GAMES,`
-- `,{crazyGamesToken:BB},IB)}(ZB,JB),GB=oB.includes(kB.c.ANONYMOUS),vB=JB.availableUserContextTypes.includes(kB.c.CRAZY_GAM`
-- `),cB=!0):GB||vB?(console.log(`
-- `),cB=!0):(console.log(`
-- `),cB=await BB.doesUserWantToTieExistingAccount()),!cB)throw new BZ(kB.c.CRAZY_GAMES,`
-- `});const nB=DB.e&amp;&amp;!GB;return await async function(BB,IB,ZB,TB){if(!BB)throw new BZ(kB.c.CRAZY_GAMES,`
-- `);return await vZ(kB.c.CRAZY_GAMES,`
-- `,{crazyGamesToken:BB,preferCrazyGamesName:ZB,onlyLink:TB===pI.LINK},IB,TB)}(ZB,JB,nB,IB)}case kB.c.MSN:{const[BB,JB]=awa`
-- `,oB,JB)).includes(kB.c.ANONYMOUS);return await vZ(kB.c.MSN,`
-- `,{...oB,preferMsnName:DB.e&amp;&amp;!GB,onlyLink:IB===pI.LINK},JB,IB)}default:throw new Error('Unknown user context type: ${BB}'`
-- `,IB.getRecentlyPlayedGames()),IB))).catch((IB=&gt;{throw this.userContexts.delete(BB),new Error('Failed to create ${BB} use`
-- `,BB),null)))))&amp;&amp;void 0!==TB?TB:null)&amp;&amp;oB.push(kB.c.CRAZY_GAMES);const cB=await XB.h.discordActivity();if(null!==cB)oB.pu`
-- `,BB)})).catch((BB=&gt;{console.error(`
-- `,BB.message),cB.exit(`
-- `)}));else{(await XB.h.discord()).hasCurrentUser()&amp;&amp;oB.push(kB.c.DISCORD)}const nB=await XB.h.msn();null!==(null!==(JB=aw`
-- `,BB)}))}catch(hB){console.error('Failed to set initial user context to ${kB}:',hB)}if(0===oB.length&amp;&amp;await tI().attemptA`
-- `,(()=&gt;{bI=!0}));function EI(){return bI}const DI=new Promise((BB=&gt;{dB.l.Uy(`
-- `,(()=&gt;{BB()}))}));async function KI(){var BB;const IB=rI.getMetricsCookies(),ZB=BB=&gt;{const ZB=HB.e.getItem(BB);return(0,`
-- `)]},JB={`
-- `:ZB(`
-- `:null!==(BB=(0,DB.b)())&amp;&amp;void 0!==BB?BB:(0,TB.g)((0,GB.d)(),(0,GB.d)(),(0,GB.d)()),`
-- `)};JB[`
-- `]===IB[`
-- `]&amp;&amp;(JB[`
-- `]=(0,TB.f)((0,LB.j)(vB.b))),(0,DB.k)(JB[`
-- `]),NI.d.markHomepageLoadEnd(),bI&amp;&amp;(await DI,bI=!1),dB.l.unsubscribe(xI);const oB=await zZ('${uB.clientSideServerUrls.ind`
-- `,BB),new Error(`
-- `)})),{name:cB,cosmetics:nB,ranks:hB,availableUserContextTypes:zB,`
-- `:NB,superRankInfo:gB,ownedCosmeticPacks:qB,dailyDrop:yB,personalWorldLobbyName:UB,recentlyPlayedGames:WB,countryCode:CB,`
-- `]=NB,new RI(kB.c.ANONYMOUS,null,cB,nB,hB,JB,null,zB,!0,gB,null!==qB&amp;&amp;void 0!==qB?qB:[],null!==yB&amp;&amp;void 0!==yB?yB:null,nu`
-- `;class BZ extends UI.d{constructor(BB,IB){var ZB;let TB=arguments.length&gt;2&amp;&amp;void 0!==arguments[2]?arguments[2]:{};TB.for`
-- `)}}function IZ(BB,IB){const ZB=kB.f[BB];eB.NotificationProvider.showAlertPopup({title:`
-- `,subtitle:IB,confirmText:`
-- `});return vB}async function TZ(BB,IB,ZB,TB){let JB=arguments.length&gt;4&amp;&amp;void 0!==arguments[4]?arguments[4]:{};const{anony`
-- `:nB,whamm:hB,ranks:zB,superRankInfo:NB,ranksMayChange:gB,ownedCosmeticPacks:qB,dailyDrop:yB,personalWorldLobbyName:UB,re`
-- `]=nB,new RI(BB,{authProvider:kB.f[BB],accountInfo:oB},GB,vB,zB,QB,hB,cB,!0,NB,null!==qB&amp;&amp;void 0!==qB?qB:[],null!==yB&amp;&amp;vo`
-- `);if(null===await BB.getCurrentUser())try{await BB.signInWithPopup()}catch(IB){const BB=(0,UI.f)(IB);throw new BZ(kB.c.C`
-- `,{forceSignOut:!0,showPopup:null===BB,failure:null!==BB&amp;&amp;void 0!==BB?BB:`
-- `})}return await BB.getCurrentUserToken()}async function oZ(BB){const IB=await XB.h.msn();if(null===IB)throw Error(`
-
-## 削除された文字列(先頭80件)
-- `t JSON:&quot;,Dt),null}if(&quot;object&quot;!==typeof et||null===et||!Object.prototype.hasOwnProperty.call(et,qt.b))return null;const V`
-- `${qt}`
-- `${et.options.indexOf(Vt)}`
-- `${et.options.indexOf(Ot)}`
-- `${String(et)}`
-- `${tt}`
-- `${et}`
-- `);zt.l.discord().then((tt=&gt;{null!==tt&amp;&amp;tt.signOut()}))},[jt.c.CRAZY_GAMES]:()=&gt;{},[jt.c.APPLE]:()=&gt;{re(jt.c.APPLE)},[jt.`
-- `,[jt.c.APPLE]:`
-- `,[jt.c.MICROSOFT]:`
-- `,[jt.c.GAME_CENTER]:`
-- `,[jt.c.PLAY_GAMES]:`
-- `};let ie=null;const Ye=new class{constructor(){this.currentUserContextIsSetPromise=void 0,this.onCurrentUserContextIsSet`
-- `,(()=&gt;{if(0===this.pQueue.sizeBy({priority:Ge.SET})&amp;&amp;this.shouldPublishUpdate){var tt;const et=null!==(tt=this.userConte`
-- `,tt.getRecentlyPlayedGames()),this.updateCurrentUserContext(tt.type)},switchTo:tt=&gt;{this.updateCurrentUserContext(tt)}},`
-- `,tt.message),Bt.i.reloadIfScheduled(),this.updateCurrentUserContext(null),tt})).then((tt=&gt;(this.updateCurrentUserContext`
-- `===typeof tt)throw new Error(`
-- `);return tt}));if(tt)return tt;console.warn(`
-- `,Ot,`
-- `);const Ot=await async function(tt,et,Vt,Ot,qt){const Dt=tt.canSignIn(et);if(!Vt||!Dt){const Vt=await tt.getCurrentUser(`
-- `===typeof(null===Vt||void 0===Vt?void 0:Vt.code)&amp;&amp;(null===Vt||void 0===Vt?void 0:Vt.code.startsWith(`
-- `));let qt,Dt=et||!(0,Zt.isMobileApp)(),mt=`
-- `;return Ot?`
-- `===Vt.code||`
-- `===Vt.code?(Dt=!1,qt=Vt.code,mt=`
-- `):(qt=(0,Ee.B)(Vt.code.replace(`
-- `===Vt.code&amp;&amp;(mt=`
-- `)):qt=`
-- `,new eV(tt,qt,{forceSignOut:!0,showPopup:Dt,failure:mt})}),(()=&gt;new eV(tt,`
-- `,{showPopup:et})));if(null===Ot)throw new eV(tt,`
-- `,confirmText:(0,At.n)(qt),confirmTooltip:`
-- `})}return{accessToken:qt}}(tt);Vt=et.accessToken}const Dt=await tt;return await async function(tt,et,Vt,Ot){if(!tt)throw`
-- `);let qt=null;if((0,xt.isDiscordClient)()){qt=(await zt.l.discordActivity()).getInstanceId()}const Dt=et.getMetricsCooki`
-- `:ft,whamm:wt,error:yt,superRankInfo:Nt,ranksMayChange:Mt,ownedCosmeticPacks:bt,dailyDrop:Jt,personalWorldLobbyName:Ct,re`
-- `,tt),{error:(0,ae.w)(tt,`
-- `)})));if(yt)throw new eV(jt.c.DISCORD,yt,{forceSignOut:Ot===ce.LINK,showPopup:!0,failure:`
-- `});if((0,xt.isDiscordClient)()){const et=await zt.l.discordActivity();for(const tt of lt)et.registerGuild(tt.id,tt.name)`
-- `);const Ot=await et.getUserLocale();null!==Ot&amp;&amp;Yt.e.get().setCurrentLanguage(Ot)}console.log(`
-- `),(0,xt.isDiscordClient)()&amp;&amp;nt.b.holdWebGpuForAccountLoss(Kt);return Dt[`
-- `]=ft,new Fe(jt.c.DISCORD,{authProvider:jt.e.DISCORD,accountInfo:mt},dt,Ht,Xt,Dt,wt,Qt,!(0,xt.isDiscordClient)(),Nt,null!`
-- `);const[Vt,qt]=await Promise.all([DV(),Ot()]),Dt=await async function(tt,et){if(!tt)throw new eV(jt.c.CRAZY_GAMES,`
-- `);return await dV(jt.c.CRAZY_GAMES,`
-- `,{crazyGamesToken:tt},et)}(Vt,qt),mt=Dt.includes(jt.c.ANONYMOUS),dt=qt.availableUserContextTypes.includes(jt.c.CRAZY_GAM`
-- `),Ht=!0):mt||dt?(console.log(`
-- `),Ht=!0):(console.log(`
-- `),Ht=await tt.doesUserWantToTieExistingAccount()),!Ht)throw new eV(jt.c.CRAZY_GAMES,`
-- `});const Xt=gt.i&amp;&amp;!mt;return await async function(tt,et,Vt,Ot){if(!tt)throw new eV(jt.c.CRAZY_GAMES,`
-- `);return await jV(jt.c.CRAZY_GAMES,`
-- `,{crazyGamesToken:tt,preferCrazyGamesName:Vt,onlyLink:Ot===ce.LINK},et,Ot)}(Vt,qt,Xt,et)}case jt.c.MSN:{const[tt,qt]=awa`
-- `,Dt,qt)).includes(jt.c.ANONYMOUS);return await jV(jt.c.MSN,`
-- `,{...Dt,preferMsnName:gt.i&amp;&amp;!mt,onlyLink:et===ce.LINK},qt,et)}default:throw new Error('Unknown user context type: ${tt}'`
-- `,et.getRecentlyPlayedGames()),et))).catch((et=&gt;{throw this.userContexts.delete(tt),new Error('Failed to create ${tt} use`
-- `,tt),null)))))&amp;&amp;void 0!==Ot?Ot:null)&amp;&amp;Dt.push(jt.c.CRAZY_GAMES);const Ht=await zt.l.discordActivity();if(null!==Ht)Dt.pu`
-- `,tt)})).catch((tt=&gt;{console.error(`
-- `,tt.message),Ht.exit(`
-- `)}));else{(await zt.l.discord()).hasCurrentUser()&amp;&amp;Dt.push(jt.c.DISCORD)}const Xt=await zt.l.msn();null!==(null!==(qt=aw`
-- `,tt)}))}catch(Qt){console.error('Failed to set initial user context to ${jt}:',Qt)}if(0===Dt.length&amp;&amp;await Be().attemptA`
-- `,(()=&gt;{pe=!0}));function Te(){return pe}const ge=new Promise((tt=&gt;{Jt.j.yN(`
-- `,(()=&gt;{tt()}))}));async function se(){var tt;const et=ke.getMetricsCookies(),Vt=tt=&gt;{const Vt=It.b.getItem(tt);return(0,`
-- `)]},qt={`
-- `:Vt(`
-- `:null!==(tt=(0,gt.e)())&amp;&amp;void 0!==tt?tt:(0,Ot.i)((0,mt.b)(),(0,mt.b)(),(0,mt.b)()),`
-- `)};qt[`
-- `]===et[`
-- `]&amp;&amp;(qt[`
-- `]=(0,Ot.f)((0,ot.h)(dt.d))),(0,gt.n)(qt[`
-- `]),we.c.markHomepageLoadEnd(),pe&amp;&amp;(await ge,pe=!1),Jt.j.unsubscribe(xe);const Dt=await EV('${Ut.clientSideServerUrls.ind`
-- `,tt),new Error(`
-- `)})),{name:Ht,cosmetics:Xt,ranks:Qt,availableUserContextTypes:lt,`
-- `:ft,superRankInfo:wt,ownedCosmeticPacks:yt,dailyDrop:Nt,personalWorldLobbyName:Mt,recentlyPlayedGames:bt,countryCode:Ct,`
-- `]=ft,new Fe(jt.c.ANONYMOUS,null,Ht,Xt,Qt,qt,null,lt,!0,wt,null!==yt&amp;&amp;void 0!==yt?yt:[],null!==Nt&amp;&amp;void 0!==Nt?Nt:null,nu`
-- `;class eV extends Me.c{constructor(tt,et){var Vt;let Ot=arguments.length&gt;2&amp;&amp;void 0!==arguments[2]?arguments[2]:{};Ot.for`
-- `)}}function VV(tt,et){const Vt=jt.e[tt];rt.NotificationProvider.showAlertPopup({title:`
-- `,subtitle:et,confirmText:`
-- `});return dt}async function qV(tt,et,Vt,Ot){let qt=arguments.length&gt;4&amp;&amp;void 0!==arguments[4]?arguments[4]:{};const{anony`
-- `:Xt,whamm:Qt,ranks:lt,superRankInfo:ft,ranksMayChange:wt,ownedCosmeticPacks:yt,dailyDrop:Nt,personalWorldLobbyName:Mt,re`
-- `]=Xt,new Fe(tt,{authProvider:jt.e[tt],accountInfo:Dt},mt,dt,lt,ut,Qt,Ht,!0,ft,null!==yt&amp;&amp;void 0!==yt?yt:[],null!==Nt&amp;&amp;vo`
-- `);if(null===await tt.getCurrentUser())try{await tt.signInWithPopup()}catch(et){const tt=(0,Me.h)(et);throw new eV(jt.c.C`
-- `,{forceSignOut:!0,showPopup:null===tt,failure:null!==tt&amp;&amp;void 0!==tt?tt:`
-- `})}return await tt.getCurrentUserToken()}async function mV(tt){const et=await zt.l.msn();if(null===et)throw Error(`
-
-## チャンク
-- 変更: 73
-- 変更: 74
-- 変更: 75
-- 変更: 76
-- 変更: 77
-- 変更: 78
-- 変更: 79
-- 変更: 80
-- 変更: 81
-- 変更: 82
-- 変更: 83
-- 変更: 84
-- 変更: 85
-- 変更: 86
-- 変更: 87
-- 変更: 88
-- 変更: 89
-- 変更: 90
-- 変更: 91
-- 変更: 92
-- 変更: 93
-- 変更: 94
-- 変更: 95
-- 変更: 96
-- 変更: 97
-- 変更: 98
-- 変更: 99
-- 変更: 100
-- 変更: 101
-- 変更: 102
-- 変更: 103
-- 変更: 104
-- 変更: 105
-- 変更: 106
-- 変更: 107
-- 変更: 108
-- 変更: 109
-- 変更: 110
-- 変更: 111
-- 変更: 112
-- 変更: 113
-- 変更: 114
-- 変更: 115
-- 変更: 116
-- 変更: 117
-- 変更: 118
-- 変更: 119
-- 変更: 120
-- 変更: 121
-- 変更: 122
-- 変更: 123
-- 変更: 124
-- 変更: 125
-- 変更: 126
-- 変更: 127
-- 変更: 128
-- 変更: 129
-- 変更: 130
-- 変更: 131
-- 変更: 132
-- 変更: 133
-- 変更: 134
-- 変更: 135
-- 変更: 136
-- 変更: 137
-- 変更: 138
-- 変更: 139
-- 変更: 140
-- 変更: 141
-- 変更: 142
-- 変更: 143
-- 変更: 144
-- 変更: 145
-- 変更: 146
-- 変更: 147
-- 変更: 148
-- 変更: 149
-- 変更: 150
-- 変更: 151
-- 変更: 152
-- 変更: 153
-- 変更: 154
-- 変更: 155
-- 変更: 156
-- 変更: 157
-- 変更: 158
-- 変更: 159
-- 変更: 160
-- 変更: 161
-- 変更: 162
-- 変更: 163
-- 変更: 164
-- 変更: 165
-- 変更: 166
-- 変更: 167
-- 変更: 168
-- 変更: 169
-- 変更: 170
-- 変更: 171
-- 変更: 172
-- 変更: 173
-- 変更: 174
-- 変更: 175
-- 変更: 176
-- 変更: 177
-- 変更: 178
-- 変更: 179
-- 変更: 180
-- 変更: 181
-- 変更: 182
-- 変更: 183
-- 変更: 184
-- 変更: 185
-- 変更: 186
-- 変更: 187
-- 変更: 188
-- 変更: 189
-- 変更: 190
-- 変更: 191
-- 変更: 192
-- 変更: 193
-- 変更: 194
-- 変更: 195
-- 変更: 196
-- 変更: 197
-- 変更: 198
-- 変更: 199
-- 変更: 200
-- 変更: 201
-- 変更: 202
-- 変更: 203
-- 変更: 204
-- 変更: 205
-- 変更: 206
-- 変更: 207
-- 変更: 208
-- 変更: 209
-- 変更: 210
-- 変更: 211
-- 変更: 212
-- 変更: 213
-- 変更: 214
-- 変更: 215
-- 変更: 216
-- 変更: 217
-- 変更: 218
-- 変更: 219
-- 変更: 220
-- 変更: 221
-- 変更: 222
-- 変更: 223
-- 変更: 224
-- 変更: 225
-- 変更: 226
-- 変更: 227
-- 変更: 228
-- 変更: 229
-- 変更: 230
-- 変更: 231
-- 変更: 232
-- 変更: 233
-- 変更: 234
-- 変更: 235
-- 変更: 236
-- 変更: 237
-- 変更: 238
-- 変更: 239
-- 変更: 240
-- 変更: 241
-- 変更: 242
-- 変更: 243
-- 変更: 244
-- 変更: 245
-- 変更: 246
-- 変更: 247
-- 変更: 248
-- 変更: 249
-- 変更: 250
-- 変更: 251
-- 変更: 252
-- 変更: 253
-- 変更: 254
-- 変更: 255
-- 変更: 256
-- 変更: 257
-- 変更: 258
-- 変更: 259
-- 変更: 260
-- 変更: 261
-- 変更: 262
-- 変更: 263
-- 変更: 264
-- 変更: 265
-- 変更: 266
-- 変更: 267
-- 変更: 268
-- 変更: 269
-- 変更: 270
-- 変更: 271
-- 変更: 272
-- 変更: 273
-- 変更: 274
-- 変更: 275
-- 変更: 276
-- 変更: 277
-- 変更: 278
-- 変更: 279
-- 変更: 280
-- 変更: 281
-- 変更: 282
-- 変更: 283
-- 変更: 284
-- 変更: 285
-- 変更: 286
-- 変更: 287
-- 変更: 288
-- 変更: 289
-- 変更: 290
-- 変更: 291
-- 変更: 292
-- 変更: 293
-- 変更: 294
-- 変更: 295
-- 変更: 296
-- 変更: 297
-- 変更: 298
-- 変更: 299
-- 変更: 300
-- 変更: 301
-- 変更: 302
-- 変更: 303
-- 変更: 304
-- 変更: 305
-- 変更: 306
-- 変更: 307
-- 変更: 308
-- 変更: 309
-- 変更: 310
-- 変更: 311
-- 変更: 312
-- 変更: 313
-- 変更: 314
-- 変更: 315
-- 変更: 316
-- 変更: 317
-- 変更: 318
-- 変更: 319
-- 変更: 320
-- 変更: 321
-- 変更: 322
-- 変更: 323
-- 変更: 324
-- 変更: 325
-- 変更: 326
-- 変更: 327
-- 変更: 328
-- 変更: 329
-- 変更: 330
-- 変更: 331
-- 変更: 332
-- 変更: 333
-- 変更: 334
-- 変更: 335
-- 変更: 336
-- 変更: 337
-- 変更: 338
-- 変更: 339
-- 変更: 340
-- 変更: 341
-- 変更: 342
-- 変更: 343
-- 変更: 344
-- 変更: 345
-- 変更: 346
-- 変更: 347
-- 変更: 348
-- 変更: 349
-- 変更: 350
-- 変更: 351
-- 変更: 352
-- 変更: 353
-- 変更: 354
-- 変更: 355
-- 変更: 356
-- 変更: 357
-- 変更: 358
-- 変更: 359
-- 変更: 360
-- 変更: 361
-- 変更: 362
-- 変更: 363
-- 変更: 364
-- 変更: 365
-- 変更: 366
-- 変更: 367
-- 変更: 368
-- 変更: 369
-- 変更: 370
-- 変更: 371
-- 変更: 372
-- 変更: 373
-- 変更: 374
-- 変更: 375
-- 変更: 376
-- 変更: 377
-- 変更: 378
-- 変更: 379
-- 変更: 380
-- 変更: 381
-- 変更: 382
-- 変更: 383
-- 変更: 384
-- 変更: 385
-- 変更: 386
-- 変更: 387
-- 変更: 388
-- 変更: 389
-- 変更: 390
-- 変更: 391
-- 変更: 392
-- 変更: 393
-- 変更: 394
-- 変更: 395
-- 変更: 396
-- 変更: 397
-- 変更: babylon-backend
-- 変更: blockFaceTable
-- 変更: blockIconDrawing
-- 変更: blockIconWorker
-- 変更: blockModelIcons
-- 変更: bloxd-wasm-anim
-- 変更: bloxd-wasm-webgl
-- 変更: bloxd-wasm-webgl1
-- 変更: bloxd-wasm-webgpu
-- 変更: clientGame-bedwars-bedwarsClient
-- 変更: clientGame-bridgeBattle-bridgeBattleClient
-- 変更: clientGame-buildAFactory2-buildAFactory2Client
-- 変更: clientGame-classic-classicClient
-- 変更: clientGame-clutch-clutchClient
-- 変更: clientGame-containmentBreach-containmentBreachClient
-- 変更: clientGame-cooking-cookingClient
-- 変更: clientGame-defusal-defusalClient
-- 変更: clientGame-frontline-frontlineClient
-- 変更: clientGame-goalRush-goalRushClient
-- 変更: clientGame-luckyBedwars-luckyBedwarsClient
-- 変更: clientGame-ninetyNineNights-ninetyNineNightsClient
-- 変更: clientGame-oneBlock-oneBlockClient
-- 変更: clientGame-plots-plotsClient
-- 変更: clientGame-pvpCiv-pvpCivClient
-- 変更: clientGame-skyIslands-skyIslandsClient
-- 変更: clientGame-skyblock-skyblockClient
-- 変更: clientGame-tsunami-tsunamiClient
-- 変更: clientGamePlugins
-- 変更: controller
-- 変更: debugDeviceHeader
-- 変更: diagSink
-- 変更: errorLogging
-- 変更: fa-renderer
-- 変更: frameDebug
-- 変更: icons-brands
-- 変更: icons-duotone
-- 変更: icons-regular
-- 変更: icons-solid
-- 変更: itemSprites
-- 変更: memoryDebug
-- 変更: meshWorkerLoader
-- 変更: modelCatalogue
-- 変更: modelPool
-- 変更: modelWorkerLoader
-- 変更: packAssets
-- 変更: packTerrain
-- 変更: playGameSources
-- 変更: procGenWorker
-- 変更: renderDebug
-- 変更: renderLite
-- 変更: renderProbe
-- 変更: replayHookSkyblock
-- 変更: scrollDebug
-- 変更: textureNameTable
-- 変更: texturePackFeed
-- 変更: texturePackStorage
-- 変更: wasmClientGame
-- 変更: wasmClientJoin
-- 変更: wasmClientLoad
-- 変更: wasmClientPreviews
-- 変更: wasmClientReplayViewer
-- 変更: wasmClientTextIcons
-- 変更: wasmMatchmaking
-- 変更: wasmPlay
-- 変更: wasmRecorder
-- 変更: wasmReplay
-- 変更: wasmReplayVideoExport
-- 変更: wasmZstdDecoder
-- 変更: webGpuLossDebug
-- 変更: worldgenWorker
-- 変更: worldgenWorkerLoader
-
-注: 文字列は main.js のみ比較。チャンク内の変化は、変更されたチャンクを `run_a_fetch_chunks.js` で取り直して調べる。</pre></details></details></article>
 <details class="trace"><summary><span>🔍 サーバーまわりの痕跡(自動チェック)</summary>
-<div class="en"><p class="muted">公開されているファイルを、更新のたびに観察した記録です。サーバーの中身は見えません。確認時刻: 2026/12/9 00:31</p>
+<div class="en"><p class="muted">公開されているファイルを、更新のたびに観察した記録です。サーバーの中身は見えません。確認時刻: 2026/12/9 00:42</p>
 <dl><dt>オリジンの Server 表示</dt><dd>nginx/1.24.0 (Ubuntu)(存在しないファイルの 404 ページより)</dd>
 <dt>ソースマップ</dt><dd>配信なし(すべて 404)</dd>
 <dt>ワーカー</dt><dd>なし</dd>
 <dt>ゲーム本体のチャンク</dt><dd>見つからず 番(全 ? 個)</dd></dl>
-<p class="muted">最近の変化:</p><ul><li>2026/12/8 03:48 ビルド: c6caxy → 0b7cto</li><li>2026/12/8 00:22 ビルド: g2svyd → c6caxy</li><li>2026/12/7 06:16 ビルド: 03psyh → g2svyd</li><li>2026/12/5 03:01 ビルド: tjvbl → 03psyh</li><li>2026/12/5 02:01 ビルド: d74n7s → tjvbl</li><li>2026/12/5 00:31 ビルド: gn1nl → d74n7s</li><li>2026/12/4 01:31 ビルド: rnibpp → gn1nl</li><li>2026/12/3 01:01 ビルド: 31brog → rnibpp</li></ul></div></details>
+<p class="muted">最近の変化:</p><ul><li>2026/12/9 00:42 ビルド: 0b7cto → i61msn</li><li>2026/12/8 03:48 ビルド: c6caxy → 0b7cto</li><li>2026/12/8 00:22 ビルド: g2svyd → c6caxy</li><li>2026/12/7 06:16 ビルド: 03psyh → g2svyd</li><li>2026/12/5 03:01 ビルド: tjvbl → 03psyh</li><li>2026/12/5 02:01 ビルド: d74n7s → tjvbl</li><li>2026/12/5 00:31 ビルド: gn1nl → d74n7s</li><li>2026/12/4 01:31 ビルド: rnibpp → gn1nl</li></ul></div></details>
 <details class="trace"><summary><span>📐 ゲームの数値の変化(自動チェック)</span></summary>
 <div class="en"><p class="muted">武器・弓・防具の数値(ダメージ、射程、ノックバック、防御など)と、鉱石の出方を、ビルドが変わるたびに前回と比べた記録です。文言の変化とは別に、バランス調整を見つけます。記録は 890cfc から始まり、いま 209 個のアイテムの数値を見ています。</p>
 <p class="muted">記録を始めてから、数値が変わったことはまだありません。</p></div></details>
 <details class="trace"><summary><span>🔢 ブロック・アイテムの番号(ID)の変化</span></summary>
-<div class="en"><p class="muted">ブロックとアイテムには、ゲームの中で番号(ID)が付いています。新しい物が間に入ると、後ろの物の番号がずれます。ワールドコードや保存データで番号を直接使っている人は、ここを見てください。元データは、第三者が公開している一覧(imu31465/Bloxd-Entries-Data)で、ゲームのコードを実行して取り出したものです。いま 10218 件(相手のビルド 0b7cto、こちらの確認と同じビルド)。</p>
-<p class="muted">2026/12/8 16:01(03psyh → 0b7cto、10201 → 10218 件)</p><ul><li>追加: Glass|meta|single(8630)、Black Glass|meta|single(8631)、Blue Glass|meta|single(8632)、Brown Glass|meta|single(8633)、Cyan Glass|meta|single(8634)、Gray Glass|meta|single(8635)、Light Gray Glass|meta|single(8636)、Green Glass|meta|single(8637)、Light Blue Glass|meta|single(8638)、Lime Glass|meta|single(8639)、Magenta Glass|meta|single(8640)、Orange Glass|meta|single(8641)、Pink Glass|meta|single(8642)、Purple Glass|meta|single(8643)、Red Glass|meta|single(8644)、White Glass|meta|single(8645)、Yellow Glass|meta|single(8646)</li><li>番号がずれた物: 1571 個(多くは +17)。例: Wood Pickaxe: 8630 → 8647、Stone Pickaxe: 8631 → 8648、Iron Pickaxe: 8632 → 8649</li></ul><p class="muted">2026/12/5 03:01(tjvbl → 03psyh、10201 → 10201 件)</p><ul></ul><p class="muted">2026/12/5 02:01(d74n7s → tjvbl、10201 → 10201 件)</p><ul></ul><p class="muted">2026/12/5 00:31(gn1nl → d74n7s、10201 → 10201 件)</p><ul></ul><p class="muted">2026/12/4 01:31(rnibpp → gn1nl、10201 → 10201 件)</p><ul></ul><p class="muted">2026/12/3 01:01(31brog → rnibpp、10118 → 10201 件)</p><ul><li>追加: Dash Road 12(8579)、Dash Lane Line 12(8580)、Dash Road 14(8581)、Dash Lane Line 14(8582)、Dash Road 16(8583)、Dash Lane Line 16(8584)、Dash Road 18(8585)、Dash Lane Line 18(8586)、Dash Road 20(8587)、Dash Lane Line 20(8588)、Dash Road 22(8589)、Dash Lane Line 22(8590)、Dash Road 24(8591)、Dash Lane Line 24(8592)、Dash Road 26(8593)、Dash Lane Line 26(8594)、Dash Road 28(8595)、Dash Lane Line 28(8596)、Dash Road 30(8597)、Dash Lane Line 30(8598)、Dash Centre Line 12(8599)、Dash Centre Line 14(8600)、Dash Centre Line 16(8601)、Dash Centre Line 18(8602)、Dash Centre Line 20(8603)、Dash Centre Line 22(8604)、Dash Centre Line 24(8605)、Dash Centre Line 26(8606)、Dash Centre Line 28(8607)、Dash Centre Line 30(8608)、Dash Road 32(8609)、Dash Lane Line 32(8610)、Dash Centre Line 32(8611)、Dash Road 34(8612)、Dash Lane Line 34(8613)、Dash Centre Line 34(8614)、Dash Road 36(8615)、Dash Lane Line 36(8616)、Dash Centre Line 36(8617)、Dash Road 38(8618)、Dash Lane Line 38(8619)、Dash Centre Line 38(8620)、Dash Road 40(8621)、Dash Lane Line 40(8622)、Dash Centre Line 40(8623)、Dash Road 42(8624)、Dash Lane Line 42(8625)、Dash Centre Line 42(8626)、Dash Road 44(8627)、Dash Lane Line 44(8628)、Dash Centre Line 44(8629)、INTERNAL_MESH_Dash Off Roader Silhouette(10169)、INTERNAL_MESH_Dash Hovercraft Silhouette(10170)、INTERNAL_MESH_Dash Armored Car Silhouette(10171)、INTERNAL_MESH_Dash Motorcycle Silhouette(10172)、INTERNAL_MESH_Dash Muscle Car Silhouette(10173)、INTERNAL_MESH_Dash Truck Silhouette(10174)、INTERNAL_MESH_Dash Monster Truck Silhouette(10175)、INTERNAL_MESH_Dash F1 Racer Silhouette(10176)、INTERNAL_MESH_Dash Police Interceptor Silhouette(10177)、INTERNAL_MESH_Dash Amphibious Buggy Silhouette(10178)、INTERNAL_MESH_Dash City Mini Silhouette(10179)、INTERNAL_MESH_Dash Driver 0(10180)、INTERNAL_MESH_Dash Driver 1(10181)、INTERNAL_MESH_Dash Driver 2(10182)、INTERNAL_MESH_Dash Driver 3(10183)、INTERNAL_MESH_Dash Driver 4(10184)、City Mini(10185)、INTERNAL_MESH_City Mini(10186)、Muscle Car(10187)、INTERNAL_MESH_Muscle Car(10188)、Police Car(10189)、INTERNAL_MESH_Police Car(10190)、F1 Racer(10191)、INTERNAL_MESH_F1 Racer(10192)、Truck(10193)、INTERNAL_MESH_Truck(10194)、Monster Truck(10195)、INTERNAL_MESH_Monster Truck(10196)、Amphibious Buggy(10197)、INTERNAL_MESH_Amphibious Buggy(10198)、Motorcycle(10199)、INTERNAL_MESH_Motorcycle(10200)</li><li>番号がずれた物: 1539 個(多くは +51)。例: Wood Pickaxe: 8579 → 8630、Stone Pickaxe: 8580 → 8631、Iron Pickaxe: 8581 → 8632</li></ul><p class="muted">2026/12/2 04:01(1zrnn8 → 31brog、10118 → 10118 件)</p><ul></ul><p class="muted">2026/12/2 01:01(2goem → 1zrnn8、10114 → 10118 件)</p><ul><li>追加: Red Present(8575)、Green Present(8576)、Blue Present(8577)、Yellow Present(8578)</li><li>番号がずれた物: 1539 個(多くは +4)。例: Wood Pickaxe: 8575 → 8579、Stone Pickaxe: 8576 → 8580、Iron Pickaxe: 8577 → 8581</li></ul></div></details>
+<div class="en"><p class="muted">ブロックとアイテムには、ゲームの中で番号(ID)が付いています。新しい物が間に入ると、後ろの物の番号がずれます。ワールドコードや保存データで番号を直接使っている人は、ここを見てください。元データは、第三者が公開している一覧(imu31465/Bloxd-Entries-Data)で、ゲームのコードを実行して取り出したものです。いま 10218 件(相手のビルド i61msn、こちらの確認と同じビルド)。</p>
+<p class="muted">2026/12/9 00:42(0b7cto → i61msn、10218 → 10218 件)</p><ul></ul><p class="muted">2026/12/8 16:01(03psyh → 0b7cto、10201 → 10218 件)</p><ul><li>追加: Glass|meta|single(8630)、Black Glass|meta|single(8631)、Blue Glass|meta|single(8632)、Brown Glass|meta|single(8633)、Cyan Glass|meta|single(8634)、Gray Glass|meta|single(8635)、Light Gray Glass|meta|single(8636)、Green Glass|meta|single(8637)、Light Blue Glass|meta|single(8638)、Lime Glass|meta|single(8639)、Magenta Glass|meta|single(8640)、Orange Glass|meta|single(8641)、Pink Glass|meta|single(8642)、Purple Glass|meta|single(8643)、Red Glass|meta|single(8644)、White Glass|meta|single(8645)、Yellow Glass|meta|single(8646)</li><li>番号がずれた物: 1571 個(多くは +17)。例: Wood Pickaxe: 8630 → 8647、Stone Pickaxe: 8631 → 8648、Iron Pickaxe: 8632 → 8649</li></ul><p class="muted">2026/12/5 03:01(tjvbl → 03psyh、10201 → 10201 件)</p><ul></ul><p class="muted">2026/12/5 02:01(d74n7s → tjvbl、10201 → 10201 件)</p><ul></ul><p class="muted">2026/12/5 00:31(gn1nl → d74n7s、10201 → 10201 件)</p><ul></ul><p class="muted">2026/12/4 01:31(rnibpp → gn1nl、10201 → 10201 件)</p><ul></ul><p class="muted">2026/12/3 01:01(31brog → rnibpp、10118 → 10201 件)</p><ul><li>追加: Dash Road 12(8579)、Dash Lane Line 12(8580)、Dash Road 14(8581)、Dash Lane Line 14(8582)、Dash Road 16(8583)、Dash Lane Line 16(8584)、Dash Road 18(8585)、Dash Lane Line 18(8586)、Dash Road 20(8587)、Dash Lane Line 20(8588)、Dash Road 22(8589)、Dash Lane Line 22(8590)、Dash Road 24(8591)、Dash Lane Line 24(8592)、Dash Road 26(8593)、Dash Lane Line 26(8594)、Dash Road 28(8595)、Dash Lane Line 28(8596)、Dash Road 30(8597)、Dash Lane Line 30(8598)、Dash Centre Line 12(8599)、Dash Centre Line 14(8600)、Dash Centre Line 16(8601)、Dash Centre Line 18(8602)、Dash Centre Line 20(8603)、Dash Centre Line 22(8604)、Dash Centre Line 24(8605)、Dash Centre Line 26(8606)、Dash Centre Line 28(8607)、Dash Centre Line 30(8608)、Dash Road 32(8609)、Dash Lane Line 32(8610)、Dash Centre Line 32(8611)、Dash Road 34(8612)、Dash Lane Line 34(8613)、Dash Centre Line 34(8614)、Dash Road 36(8615)、Dash Lane Line 36(8616)、Dash Centre Line 36(8617)、Dash Road 38(8618)、Dash Lane Line 38(8619)、Dash Centre Line 38(8620)、Dash Road 40(8621)、Dash Lane Line 40(8622)、Dash Centre Line 40(8623)、Dash Road 42(8624)、Dash Lane Line 42(8625)、Dash Centre Line 42(8626)、Dash Road 44(8627)、Dash Lane Line 44(8628)、Dash Centre Line 44(8629)、INTERNAL_MESH_Dash Off Roader Silhouette(10169)、INTERNAL_MESH_Dash Hovercraft Silhouette(10170)、INTERNAL_MESH_Dash Armored Car Silhouette(10171)、INTERNAL_MESH_Dash Motorcycle Silhouette(10172)、INTERNAL_MESH_Dash Muscle Car Silhouette(10173)、INTERNAL_MESH_Dash Truck Silhouette(10174)、INTERNAL_MESH_Dash Monster Truck Silhouette(10175)、INTERNAL_MESH_Dash F1 Racer Silhouette(10176)、INTERNAL_MESH_Dash Police Interceptor Silhouette(10177)、INTERNAL_MESH_Dash Amphibious Buggy Silhouette(10178)、INTERNAL_MESH_Dash City Mini Silhouette(10179)、INTERNAL_MESH_Dash Driver 0(10180)、INTERNAL_MESH_Dash Driver 1(10181)、INTERNAL_MESH_Dash Driver 2(10182)、INTERNAL_MESH_Dash Driver 3(10183)、INTERNAL_MESH_Dash Driver 4(10184)、City Mini(10185)、INTERNAL_MESH_City Mini(10186)、Muscle Car(10187)、INTERNAL_MESH_Muscle Car(10188)、Police Car(10189)、INTERNAL_MESH_Police Car(10190)、F1 Racer(10191)、INTERNAL_MESH_F1 Racer(10192)、Truck(10193)、INTERNAL_MESH_Truck(10194)、Monster Truck(10195)、INTERNAL_MESH_Monster Truck(10196)、Amphibious Buggy(10197)、INTERNAL_MESH_Amphibious Buggy(10198)、Motorcycle(10199)、INTERNAL_MESH_Motorcycle(10200)</li><li>番号がずれた物: 1539 個(多くは +51)。例: Wood Pickaxe: 8579 → 8630、Stone Pickaxe: 8580 → 8631、Iron Pickaxe: 8581 → 8632</li></ul><p class="muted">2026/12/2 04:01(1zrnn8 → 31brog、10118 → 10118 件)</p><ul></ul></div></details>
 <h2>🕒 確認の履歴</h2>
-<div class="tablewrap"><table><tr><td>2026/12/8 09:01</td><td><span class="tag ok">変更なし</span></td><td>0b7cto</td></tr>
+<div class="tablewrap"><table><tr><td>2026/12/9 00:42</td><td><span class="tag chg">更新</span></td><td>文字列 +6590/-7432</td></tr>
+<tr><td>2026/12/8 09:01</td><td><span class="tag ok">変更なし</span></td><td>0b7cto</td></tr>
 <tr><td>2026/12/8 03:47</td><td><span class="tag chg">更新</span></td><td>文字列 +8137/-7111</td></tr>
 <tr><td>2026/12/8 00:22</td><td><span class="tag chg">更新</span></td><td>文字列 +7880/-6501</td></tr>
 <tr><td>2026/12/7 09:01</td><td><span class="tag ok">変更なし</span></td><td>g2svyd</td></tr>
@@ -26825,8 +27190,7 @@ pre{white-space:pre-wrap;word-break:break-word;font:12px/1.55 ui-monospace,Conso
 <tr><td>2026/11/11 01:30</td><td><span class="tag chg">更新</span></td><td>文字列 +4004/-26147</td></tr>
 <tr><td>2026/11/10 23:30</td><td><span class="tag chg">更新</span></td><td>文字列 +10263/-3660</td></tr>
 <tr><td>2026/11/10 09:00</td><td><span class="tag ok">変更なし</span></td><td>trkzmh</td></tr>
-<tr><td>2026/11/10 01:30</td><td><span class="tag chg">更新</span></td><td>文字列 +3747/-11455</td></tr>
-<tr><td>2026/11/9 09:00</td><td><span class="tag ok">変更なし</span></td><td>v98qt8</td></tr></table></div>
+<tr><td>2026/11/10 01:30</td><td><span class="tag chg">更新</span></td><td>文字列 +3747/-11455</td></tr></table></div>
 <footer class="muted">確認は30分おきに自動で行われ、上の「最後に確認した時刻」に出ます。履歴の表には、変化があった回と、1日1回の「変更なし」だけを残します。ゲーム内の説明は、ゲームのプログラムに入っている文言や画像の名前などから読み取ったもので、実際に遊んで確かめたものではありません。「確かさ」の欄に、どこまで確かかを書いています。</footer>
 </main>
 <script>
