@@ -76,7 +76,7 @@ pre{white-space:pre-wrap;word-break:break-word;font:12px/1.55 ui-monospace,Conso
 <h2>✨ 更新と、ゲーム内の変化</h2>
 <article class="upd latest">
 <div class="meta"><span class="new">最新</span><time>2026年12月11日 03:18</time><span class="build">u5xdw → b4ruis</span></div>
-<h3>ビルドが u5xdw から b4ruis に更新</h3>
+<h3>ゲーム内の文言は変化なし。コードの作り直し。ビルド u5xdw → b4ruis。</h3>
 <div class="chips"></div>
 
 
@@ -86,7 +86,13 @@ pre{white-space:pre-wrap;word-break:break-word;font:12px/1.55 ui-monospace,Conso
 <dt>ビルド</dt><dd>u5xdw / 1043d2f9 → b4ruis / e87503e6</dd>
 <dt>main.js の文字列</dt><dd>追加 5519 / 削除 5450(大型更新(±4000超))。変数名の付け替えで見かけ上の差も大量に出るので、ゲーム内の変化とは別物です。</dd>
 <dt>チャンク(ファイル)</dt><dd>追加 0 / 削除 0 / 変更 679(ビルドが変わると全ファイルの名前が変わるので、「変更」の数に意味はありません)</dd></dl>
-<details><summary>元のレポート</summary><pre># bloxd.io 更新検知 2026-12-10T18:18:06.384Z
+<details><summary>元のレポート</summary><pre># ゲーム内の文言は変化なし。コードの作り直し。ビルド u5xdw → b4ruis。
+
+
+(AI が差分の文言から書いた解説です。ゲームを実際に遊んで確かめたものではありません)
+
+---
+# bloxd.io 更新検知 2026-12-10T18:18:06.384Z
 
 - ビルドID: u5xdw → b4ruis
 - main hash: 1043d2f9 → e87503e6
@@ -947,12 +953,33 @@ pre{white-space:pre-wrap;word-break:break-word;font:12px/1.55 ui-monospace,Conso
 注: 文字列は main.js のみ比較。チャンク内の変化は、変更されたチャンクを `run_a_fetch_chunks.js` で取り直して調べる。</pre></details></details></article>
 <article class="upd">
 <div class="meta"><time>2026年12月11日 01:40</time><span class="build">usu52f → u5xdw</span></div>
-<h3>ビルドが usu52f から u5xdw に更新</h3>
+<h3>Super Rank 終了のお知らせ画面が追加。チャットで個人情報を送ると非表示に。ビルド usu52f → u5xdw。</h3>
 <div class="chips"><span class="chip add">＋ 新しい文言 23</span><span class="chip chg">〜 書き換え 6</span><span class="chip del">－ 削除 6</span></div>
-<div class="pts"><div class="pt player"><div class="ico">📝</div><div class="ptb">
-<div class="ptt"><span class="who">遊ぶ人</span><h4>ゲーム内の文言が変わった場所: フレンド・ソーシャル、moderation、superGemBonuses、aiHelperRefusal、gameEvents、superRankEnds、設定メニュー</h4></div>
-<p>下の「英語の原文」で、追加・変更・削除された文を見られます。</p>
-<span class="cert">確かさ: 自動判定</span></div></div></div>
+<div class="pts"><div class="pt player"><div class="ico">⏳</div><div class="ptb">
+<div class="ptt"><span class="who">遊ぶ人</span><h4>Super Rank の終了を知らせる表示</h4></div>
+<p>「あと○で終わります」「終わりました」と、終わる特典(フレンド枠、色付きの名前とマント、名前札、広告なし)の一覧が追加されました。今いるフレンドは残りますが、上限を超えては増やせません。</p><p class="note">終わる日は、文言では「○日」の形で、実際の日付は分かりません。</p>
+<span class="cert">確かさ: 表示は確実・仕組みはほぼ確実</span></div></div><div class="pt player"><div class="ico">👑</div><div class="ptb">
+<div class="ptt"><span class="who">遊ぶ人</span><h4>HyperRank への切り替えの案内</h4></div>
+<p>HyperRank なら終わる特典が全部残り、Block Pass の Hyper 報酬も付く、と案内しています。残っている Super Rank の時間は、値段に反映されると書かれています。設定画面にも案内の1行が増えます。</p><p class="note">いくら安くなるかは分かりません。</p>
+<span class="cert">確かさ: 表示は確実</span></div></div><div class="pt player"><div class="ico">🔒</div><div class="ptb">
+<div class="ptt"><span class="who">遊ぶ人</span><h4>チャットで連絡先や年齢を送ると隠される</h4></div>
+<p>「安全のため、連絡先・リンク・年齢はチャットで送らないでください」と出て、メッセージが非表示になる文言が追加されました。「悪口フィルターの回避」という理由は「悪口」に変わりました。</p><p class="note">何が当てはまると判定されるかはサーバー側で、分かりません。</p>
+<span class="cert">確かさ: 表示は確実・仕組みはほぼ確実</span></div></div><div class="pt player"><div class="ico">🎄</div><div class="ptb">
+<div class="ptt"><span class="who">遊ぶ人</span><h4>クリスマスイベントの条件が「勝ち」から「3位以内」に</h4></div>
+<p>「10回勝つ」が「10回、3位以内で終える」に変わり、順位表も「勝利数」から「表彰台の回数」になりました。</p>
+<span class="cert">確かさ: 確実</span></div></div><div class="pt player"><div class="ico">💎</div><div class="ptb">
+<div class="ptt"><span class="who">遊ぶ人</span><h4>SuperGems のおまけの書き方が変わる</h4></div>
+<p>「○個を買うと+○」から「パックのおまけ: +○」という表現になりました。「先に受け取ってから、パックを買うとおまけが付く」という案内も追加されています。</p><p class="note">おまけの量が変わったかは分かりません。</p>
+<span class="cert">確かさ: 表示は確実</span></div></div><div class="pt player"><div class="ico">⚙️</div><div class="ptb">
+<div class="ptt"><span class="who">遊ぶ人</span><h4>「Hit Freeze」の設定の文言が削除</h4></div>
+<p>殴った相手が一瞬止まる演出を選ぶ設定(軽い / 強い)の文言がなくなりました。</p><p class="note">演出そのものも無くなったのかは分かりません。</p>
+<span class="cert">確かさ: 表示は確実・仕組みは推測</span></div></div><div class="pt player"><div class="ico">💬</div><div class="ptb">
+<div class="ptt"><span class="who">遊ぶ人</span><h4>パーティーの案内の追加</h4></div>
+<p>「○さんが招待を断りました」と、「パーティーのコードではありません」という文言が追加されました。</p>
+<span class="cert">確かさ: 確実</span></div></div><div class="pt maker"><div class="ico">🤖</div><div class="ptb">
+<div class="ptt"><span class="who">作る人</span><h4>AI ヘルパーが断るときの文言</h4></div>
+<p>「それは手伝えません」「コードの中に問題があるものが見つかったので送りませんでした」「このメモは保存できません」が追加されました。</p>
+<span class="cert">確かさ: 確実</span></div></div></div>
 
 
 <details class="en"><summary>📖 英語の原文を見る(追加・書き換え・削除された文)</summary><details class="sec"><summary><span>superRankEnds</span><em>＋16 〜0 －0</em></summary><ul class="diff"><li class="a"><i>＋</i><div><code>endsIn</code><p>Your Super Rank ends in {{time}}</p></div></li><li class="a"><i>＋</i><div><code>endsFriends</code><p>Your friends stay, but you can't add more past {{friends}}.</p></div></li><li class="a"><i>＋</i><div><code>ended</code><p>Your Super Rank has ended</p></div></li><li class="a"><i>＋</i><div><code>endedFriends</code><p>You keep all your friends, but can add more only while you have fewer than {{friends}}.</p></div></li><li class="a"><i>＋</i><div><code>endedFriendsHyper</code><p>You keep all your friends. Adding more needs fewer than {{friends}}, or HyperRank.</p></div></li><li class="a"><i>＋</i><div><code>popupLead</code><p>On {{date}} these end:</p></div></li><li class="a"><i>＋</i><div><code>perkFriends</code><p>{{superFriends}} friends: you keep the friends you have, but can't add more past {{friends}}</p></div></li><li class="a"><i>＋</i><div><code>perkNameCapes</code><p>Colourful name and capes</p></div></li><li class="a"><i>＋</i><div><code>perkNametag</code><p>Super Rank nametag</p></div></li><li class="a"><i>＋</i><div><code>perkNoAds</code><p>No adverts</p></div></li><li class="a"><i>＋</i><div><code>popupHyper</code><p>HyperRank keeps all of these and adds Block Pass Hyper rewards. Your Super Rank time left counts toward its price.</p></div></li><li class="a"><i>＋</i><div><code>popupEndedLead</code><p>On {{date}} these ended:</p></div></li><li class="a"><i>＋</i><div><code>perkFriendsEnded</code><p>{{superFriends}} friends: you keep all your friends, but can add more only while you have fewer than {{friends}}</p></div></li><li class="a"><i>＋</i><div><code>popupHyperEnded</code><p>HyperRank brings all of these back and adds Block Pass Hyper rewards.</p></div></li><li class="a"><i>＋</i><div><code>notNow</code><p>Not now</p></div></li><li class="a"><i>＋</i><div><code>settingsLine</code><p>Super Rank (retired) ends on {{date}}, in {{time}}. Upgrade to HyperRank</p></div></li></ul></details><details class="sec"><summary><span>superGemBonuses</span><em>＋1 〜3 －0</em></summary><ul class="diff"><li class="a"><i>＋</i><div><code>previewClaimable</code><p>Claim it, then buy the pack to get your bonus</p></div></li><li class="c"><i>〜</i><div><code>reward</code><p class="from">+{{bonus}} bonus when you buy {{amount}} SuperGems</p><p>Pack bonus: +{{bonus}} SuperGems with the {{amount}} SuperGem pack</p></div></li><li class="c"><i>〜</i><div><code>shortReward</code><p class="from">+{{bonus}} when you buy {{amount}}</p><p>Pack bonus +{{bonus}}</p></div></li><li class="c"><i>〜</i><div><code>toastReward</code><p class="from">+{{bonus}} SuperGems when you buy {{amount}}</p><p>Pack bonus: +{{bonus}} SuperGems with the {{amount}} pack</p></div></li></ul></details><details class="sec"><summary><span>aiHelperRefusal</span><em>＋3 〜0 －1</em></summary><ul class="diff"><li class="a"><i>＋</i><div><code>questionRefused</code><p>I can't help with that.</p></div></li><li class="a"><i>＋</i><div><code>codeRefused</code><p>Something in your code was flagged, so it wasn't sent.</p></div></li><li class="a"><i>＋</i><div><code>noteRefused</code><p>This note can't be saved.</p></div></li><li class="d"><i>－</i><div><code>selfHarm</code><p class="from">self-harm</p></div></li></ul></details><details class="sec"><summary><span>フレンド・ソーシャル</span><em>＋2 〜0 －1</em></summary><ul class="diff"><li class="a"><i>＋</i><div><code>inviteDeclined</code><p>{{player}} declined the invite</p></div></li><li class="a"><i>＋</i><div><code>invalidPartyCode</code><p>That can't be a party code. Check it, or try another.</p></div></li><li class="d"><i>－</i><div><code>noPartyWithCode</code><p class="from">No party with that code. Check it with your friend.</p></div></li></ul></details><details class="sec"><summary><span>moderation</span><em>＋1 〜1 －0</em></summary><ul class="diff"><li class="a"><i>＋</i><div><code>privateInfoHidden</code><p>Your message was hidden: to keep you safe, don't share contact details, links or your age in chat.</p></div></li><li class="c"><i>〜</i><div><code>reasonAvoidingSwearFilter</code><p class="from">avoiding the swear filter</p><p>swearing</p></div></li></ul></details><details class="sec"><summary><span>gameEvents</span><em>＋0 〜2 －0</em></summary><ul class="diff"><li class="c"><i>〜</i><div><code>christmas2026WinsGoal</code><p class="from">Win 10 games</p><p>Finish top 3 in 10 games</p></div></li><li class="c"><i>〜</i><div><code>christmas2026LeaderboardTitle</code><p class="from">Most wins</p><p>Most podiums</p></div></li></ul></details><details class="sec"><summary><span>設定メニュー</span><em>＋0 〜0 －4</em></summary><ul class="diff"><li class="d"><i>－</i><div><code>hitFreeze</code><p class="from">Hit Freeze</p></div></li><li class="d"><i>－</i><div><code>hitFreezeInfo</code><p class="from">Light: players and mobs you hit pause for a moment. Full: they freeze completely and flash strongly. Critical hits flash gold</p></div></li><li class="d"><i>－</i><div><code>hitFreezeLight</code><p class="from">Light</p></div></li><li class="d"><i>－</i><div><code>hitFreezeFull</code><p class="from">Full</p></div></li></ul></details></details>
@@ -960,7 +987,21 @@ pre{white-space:pre-wrap;word-break:break-word;font:12px/1.55 ui-monospace,Conso
 <dt>ビルド</dt><dd>usu52f / 2792ba6c → u5xdw / 1043d2f9</dd>
 <dt>main.js の文字列</dt><dd>追加 6522 / 削除 7563(大型更新(±4000超))。変数名の付け替えで見かけ上の差も大量に出るので、ゲーム内の変化とは別物です。</dd>
 <dt>チャンク(ファイル)</dt><dd>追加 3 / 削除 82 / 変更 676(ビルドが変わると全ファイルの名前が変わるので、「変更」の数に意味はありません)</dd></dl>
-<details><summary>元のレポート</summary><pre># bloxd.io 更新検知 2026-12-10T16:40:07.623Z
+<details><summary>元のレポート</summary><pre># Super Rank 終了のお知らせ画面が追加。チャットで個人情報を送ると非表示に。ビルド usu52f → u5xdw。
+
+- ⏳ **[遊ぶ人] Super Rank の終了を知らせる表示**: 「あと○で終わります」「終わりました」と、終わる特典(フレンド枠、色付きの名前とマント、名前札、広告なし)の一覧が追加されました。今いるフレンドは残りますが、上限を超えては増やせません。(終わる日は、文言では「○日」の形で、実際の日付は分かりません。) [確かさ: 表示は確実・仕組みはほぼ確実]
+- 👑 **[遊ぶ人] HyperRank への切り替えの案内**: HyperRank なら終わる特典が全部残り、Block Pass の Hyper 報酬も付く、と案内しています。残っている Super Rank の時間は、値段に反映されると書かれています。設定画面にも案内の1行が増えます。(いくら安くなるかは分かりません。) [確かさ: 表示は確実]
+- 🔒 **[遊ぶ人] チャットで連絡先や年齢を送ると隠される**: 「安全のため、連絡先・リンク・年齢はチャットで送らないでください」と出て、メッセージが非表示になる文言が追加されました。「悪口フィルターの回避」という理由は「悪口」に変わりました。(何が当てはまると判定されるかはサーバー側で、分かりません。) [確かさ: 表示は確実・仕組みはほぼ確実]
+- 🎄 **[遊ぶ人] クリスマスイベントの条件が「勝ち」から「3位以内」に**: 「10回勝つ」が「10回、3位以内で終える」に変わり、順位表も「勝利数」から「表彰台の回数」になりました。 [確かさ: 確実]
+- 💎 **[遊ぶ人] SuperGems のおまけの書き方が変わる**: 「○個を買うと+○」から「パックのおまけ: +○」という表現になりました。「先に受け取ってから、パックを買うとおまけが付く」という案内も追加されています。(おまけの量が変わったかは分かりません。) [確かさ: 表示は確実]
+- ⚙️ **[遊ぶ人] 「Hit Freeze」の設定の文言が削除**: 殴った相手が一瞬止まる演出を選ぶ設定(軽い / 強い)の文言がなくなりました。(演出そのものも無くなったのかは分かりません。) [確かさ: 表示は確実・仕組みは推測]
+- 💬 **[遊ぶ人] パーティーの案内の追加**: 「○さんが招待を断りました」と、「パーティーのコードではありません」という文言が追加されました。 [確かさ: 確実]
+- 🤖 **[作る人] AI ヘルパーが断るときの文言**: 「それは手伝えません」「コードの中に問題があるものが見つかったので送りませんでした」「このメモは保存できません」が追加されました。 [確かさ: 確実]
+
+(AI が差分の文言から書いた解説です。ゲームを実際に遊んで確かめたものではありません)
+
+---
+# bloxd.io 更新検知 2026-12-10T16:40:07.623Z
 
 - ビルドID: usu52f → u5xdw
 - main hash: 2792ba6c → 1043d2f9
@@ -1910,7 +1951,7 @@ pre{white-space:pre-wrap;word-break:break-word;font:12px/1.55 ui-monospace,Conso
 注: 文字列は main.js のみ比較。チャンク内の変化は、変更されたチャンクを `run_a_fetch_chunks.js` で取り直して調べる。</pre></details></details></article>
 <article class="upd">
 <div class="meta"><time>2026年12月10日 21:19</time><span class="build">hvkwon → usu52f</span></div>
-<h3>ビルドが hvkwon から usu52f に更新</h3>
+<h3>ゲーム内の文言は変化なし。コードの作り直し。ビルド hvkwon → usu52f。</h3>
 <div class="chips"></div>
 
 
@@ -1920,7 +1961,13 @@ pre{white-space:pre-wrap;word-break:break-word;font:12px/1.55 ui-monospace,Conso
 <dt>ビルド</dt><dd>hvkwon / 28d2233f → usu52f / 2792ba6c</dd>
 <dt>main.js の文字列</dt><dd>追加 6543 / 削除 6844(大型更新(±4000超))。変数名の付け替えで見かけ上の差も大量に出るので、ゲーム内の変化とは別物です。</dd>
 <dt>チャンク(ファイル)</dt><dd>追加 0 / 削除 0 / 変更 758(ビルドが変わると全ファイルの名前が変わるので、「変更」の数に意味はありません)</dd></dl>
-<details><summary>元のレポート</summary><pre># bloxd.io 更新検知 2026-12-10T12:19:06.527Z
+<details><summary>元のレポート</summary><pre># ゲーム内の文言は変化なし。コードの作り直し。ビルド hvkwon → usu52f。
+
+
+(AI が差分の文言から書いた解説です。ゲームを実際に遊んで確かめたものではありません)
+
+---
+# bloxd.io 更新検知 2026-12-10T12:19:06.527Z
 
 - ビルドID: hvkwon → usu52f
 - main hash: 28d2233f → 2792ba6c
@@ -2860,7 +2907,7 @@ pre{white-space:pre-wrap;word-break:break-word;font:12px/1.55 ui-monospace,Conso
 注: 文字列は main.js のみ比較。チャンク内の変化は、変更されたチャンクを `run_a_fetch_chunks.js` で取り直して調べる。</pre></details></details></article>
 <article class="upd">
 <div class="meta"><time>2026年12月10日 19:50</time><span class="build">8wx45 → hvkwon</span></div>
-<h3>ビルドが 8wx45 から hvkwon に更新</h3>
+<h3>ゲーム内の文言は変化なし。コードの作り直し。ビルド 8wx45 → hvkwon。</h3>
 <div class="chips"></div>
 
 
@@ -2870,7 +2917,13 @@ pre{white-space:pre-wrap;word-break:break-word;font:12px/1.55 ui-monospace,Conso
 <dt>ビルド</dt><dd>8wx45 / 6e265ffb → hvkwon / 28d2233f</dd>
 <dt>main.js の文字列</dt><dd>追加 7745 / 削除 5717(大型更新(±4000超))。変数名の付け替えで見かけ上の差も大量に出るので、ゲーム内の変化とは別物です。</dd>
 <dt>チャンク(ファイル)</dt><dd>追加 0 / 削除 0 / 変更 758(ビルドが変わると全ファイルの名前が変わるので、「変更」の数に意味はありません)</dd></dl>
-<details><summary>元のレポート</summary><pre># bloxd.io 更新検知 2026-12-10T10:50:07.477Z
+<details><summary>元のレポート</summary><pre># ゲーム内の文言は変化なし。コードの作り直し。ビルド 8wx45 → hvkwon。
+
+
+(AI が差分の文言から書いた解説です。ゲームを実際に遊んで確かめたものではありません)
+
+---
+# bloxd.io 更新検知 2026-12-10T10:50:07.477Z
 
 - ビルドID: 8wx45 → hvkwon
 - main hash: 6e265ffb → 28d2233f
@@ -28215,7 +28268,7 @@ pre{white-space:pre-wrap;word-break:break-word;font:12px/1.55 ui-monospace,Conso
 
 注: 文字列は main.js のみ比較。チャンク内の変化は、変更されたチャンクを `run_a_fetch_chunks.js` で取り直して調べる。</pre></details></details></article>
 <details class="trace"><summary><span>🔍 サーバーまわりの痕跡(自動チェック)</summary>
-<div class="en"><p class="muted">公開されているファイルを、更新のたびに観察した記録です。サーバーの中身は見えません。確認時刻: 2026/12/11 06:31</p>
+<div class="en"><p class="muted">公開されているファイルを、更新のたびに観察した記録です。サーバーの中身は見えません。確認時刻: 2026/12/11 06:32</p>
 <dl><dt>オリジンの Server 表示</dt><dd>nginx/1.24.0 (Ubuntu)(存在しないファイルの 404 ページより)</dd>
 <dt>ソースマップ</dt><dd>配信なし(すべて 404)</dd>
 <dt>ワーカー</dt><dd>なし</dd>
