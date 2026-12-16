@@ -2,6 +2,28 @@
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>クライアントの作り | bloxd.io 分析ドキュメント</title>
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;700&display=swap');
+.figs{margin:14px 0 6px}.figs>b{font-size:13px;color:var(--muted)}
+.figs-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:8px;align-items:start}
+.figs figure{margin:0;min-width:0}.figs figcaption{font-size:12.5px;color:var(--muted);margin-top:4px}
+.gm{background:#394980;border:2px solid #101010;color:#fff;font:14px/1.45 "Rubik",system-ui,sans-serif;text-align:left}
+.gm-h{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#2e3a66;border-bottom:2px solid #101010;padding:7px 12px;font-weight:700;font-size:16px}
+.gm-h i{font-style:normal;color:#d2d2d2}.gm-b{padding:10px 12px 12px}.gm h5{margin:6px 0;font-size:13px;color:#d2d2d2}
+.gm p{margin:8px 0;font-size:13px}.gm .gm-c{text-align:center}.gm .gm-m{color:#d2d2d2}
+.gm-row{display:flex;gap:10px;align-items:center;background:#2e3a66;border:2px solid #101010;padding:7px;margin:6px 0}
+.gm-art{flex:none;width:38px;height:38px;display:grid;place-items:center;background:#394980;font-size:20px;font-weight:700}
+.gm-grow{flex:1;min-width:0}.gm-grow b{display:block;font-weight:600;font-size:13px}.gm-grow small{color:#d2d2d2}
+.gm-btn{display:inline-block;background:#5a6590;border:2px solid #101010;box-shadow:inset 0 -3px 0 #0004;padding:4px 14px;font-weight:700;font-size:13px}
+.gm-btn.go{background:#2e80ee}
+.gm-vs{display:flex;justify-content:center;align-items:center;gap:18px}.gm-vs span{display:grid;justify-items:center;font-size:34px;width:96px;background:#2e3a66;border:2px solid #101010;padding:4px}
+.gm-vs b{font-size:14px}.gm-vs em{font-weight:700}.sun{color:#ffc93c}.moon{color:#a9b8ff}
+.gm-bar{display:flex;margin-top:10px;border:2px solid #101010;font-size:12px;font-weight:700}.gm-bar span{background:#5b6ac9;padding:2px 8px;text-align:right;flex:1}
+.gm-bar span:first-child{background:#e0a11b;text-align:left;flex:none}
+.gm-input{background:#222b4d;border:2px solid #101010;padding:10px;text-align:center;color:#9aa3c4;letter-spacing:.06em}
+.gm.code{background:#1e1e2e;color:#cdd6f4}.gm.code .gm-h{background:#181825}.gm.code .gm-m{color:#a6adc8}.gm-tools{display:flex;gap:6px}
+.gm-tabs{display:flex;gap:6px}.gm-tabs span{padding:1px 10px;background:#313244;font-size:12px}
+.gm-water{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;font-size:11.5px}.gm-water span{display:grid;justify-items:center;gap:3px}
+.gm-water i{width:52px;height:52px;border:2px solid #101010;background:linear-gradient(to top,#3f8fd8 var(--h),#2e3a66 var(--h))}
 @import url('https://fonts.googleapis.com/css2?family=DotGothic16&display=swap');
 :root{--bg:#0b1216;--fg:#e4edef;--muted:#86a0a8;--card:#121d23;--line:#223540;--accent:#4de2d4;--accent2:#f5b83d;--ink:#06201e;
 --add:#58dc8e;--addbg:#0f2f21;--chg:#f5b83d;--chgbg:#33290d;--del:#ff7070;--delbg:#391517;--code:#192830;
